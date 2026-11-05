@@ -12,6 +12,7 @@ public sealed class DesktopMuseumController : MonoBehaviour
     private Transform view;
     private float pitch;
     private bool ready;
+    private MuseumStudy study;
 
     private void Awake()
     {
@@ -53,6 +54,7 @@ public sealed class DesktopMuseumController : MonoBehaviour
             ready = agent.Warp(hit.position);
         }
         if (!ready) Debug.LogError("Desktop museum: no walkable NavMesh at the starting point.");
+        study = gameObject.AddComponent<MuseumStudy>();
         SetCapture(true);
         if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-museum-smoke-test") >= 0)
             StartCoroutine(SmokeTest());
@@ -61,7 +63,7 @@ public sealed class DesktopMuseumController : MonoBehaviour
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape)) SetCapture(false);
-        if (Input.GetMouseButtonDown(0)) SetCapture(true);
+        if (Input.GetMouseButtonDown(0) && !study.PointerOverRequests()) SetCapture(true);
         if (Cursor.lockState != CursorLockMode.Locked || !ready) return;
 
         transform.Rotate(0f, Input.GetAxisRaw("Mouse X") * mouseSensitivity, 0f);
@@ -77,6 +79,14 @@ public sealed class DesktopMuseumController : MonoBehaviour
         if (NavMesh.Raycast(agent.nextPosition, target, out var boundary, agent.areaMask))
             target = boundary.position;
         agent.Move(target - agent.nextPosition);
+    }
+
+    public void FaceRoute(Vector3 direction)
+    {
+        direction.y = 0;
+        transform.rotation = Quaternion.LookRotation(direction);
+        pitch = 19f;
+        view.localRotation = Quaternion.Euler(pitch, 0, 0);
     }
 
     private static void SetCapture(bool capture)
