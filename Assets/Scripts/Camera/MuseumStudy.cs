@@ -57,6 +57,8 @@ public sealed class MuseumStudy : MonoBehaviour
         markerMesh = BuildChevron();
         floorHeight = FindGalleryFloor();
         LocatePaintings();
+        if (Array.IndexOf(Environment.GetCommandLineArgs(), "-formative-check") >= 0)
+            Invoke(nameof(OpenFormativeCheck), 1f);
         if (Array.IndexOf(Environment.GetCommandLineArgs(), "-study-trigger-check") >= 0) StartCoroutine(CheckTriggers());
         if (Array.IndexOf(Environment.GetCommandLineArgs(), "-study-check") >= 0) Invoke(nameof(CheckStudy), 1f);
     }
@@ -460,6 +462,43 @@ public sealed class MuseumStudy : MonoBehaviour
         Destroy(markerMaterial);
     }
     Rect RequestPanel => new Rect(Screen.width-312,Screen.height-108,296,92);
+
+    public Vector3 FormativeArtwork => centers[2];
+    public Vector3 FormativeView => FloorTarget(2);
+    public Vector3 FormativeJunction => Point(3) + Vector3.forward * 32;
+
+    public void SetFormativeRoute(bool visible)
+    {
+        if (signs != null) { signs.SetActive(false); Destroy(signs); }
+        if (!visible) return;
+        set = 0;
+        stationIndex = 2;
+        signs = new GameObject("Formative direction cue");
+        DrawRoute();
+    }
+
+    void OpenFormative()
+    {
+        var interview = GetComponent<FormativeStudy>();
+        if (interview == null) interview = gameObject.AddComponent<FormativeStudy>();
+        Panel(Stage.Setup);
+        enabled = false;
+        interview.Open(this);
+    }
+
+    void OpenFormativeCheck()
+    {
+        OpenFormative();
+        gameObject.AddComponent<FormativeStudyCheck>();
+    }
+
+    public void CloseFormative()
+    {
+        SetFormativeRoute(false);
+        setupTab = 2;
+        enabled = true;
+        Panel(Stage.Setup);
+    }
     public bool PointerOverRequests()
     {
         var mouse = Input.mousePosition;
@@ -489,18 +528,23 @@ public sealed class MuseumStudy : MonoBehaviour
         if (stage == Stage.Setup)
         {
             GUILayout.Label("TempoGuide   |   Researcher setup");
-            setupTab = GUILayout.Toolbar(setupTab,new[]{"Formal experiment","Test mode"});
+            setupTab = GUILayout.Toolbar(setupTab,new[]{"Formal experiment","Test mode","Formative interview"});
             if (setupTab == 0)
             {
                 GUILayout.Label("Anonymous participant code");
                 participant = GUILayout.TextField(participant, 32);
                 if (GUILayout.Button("Start next assigned round")) Begin();
             }
-            else
+            else if (setupTab == 1)
             {
                 testSet=GUILayout.Toolbar(testSet,new[]{"Set A","Set B","Set C"});
                 testPolicy=GUILayout.Toolbar(testPolicy,new[]{"Reactive","Fixed","Adaptive"});
                 if (GUILayout.Button("Start test")) BeginTest();
+            }
+            else
+            {
+                GUILayout.Label("Six first-person scenarios and an interviewer notebook.\nOpen response first, then compare guide reactions.");
+                if (GUILayout.Button("Open formative interview")) OpenFormative();
             }
             GUILayout.Label(error);
             if (GUILayout.Button("Return to museum")) Panel(Stage.Walk);
