@@ -7,6 +7,15 @@ using UnityEngine.AI;
 
 public static class DesktopMuseumBuild
 {
+    [MenuItem("Museum/Run Study Trigger Check", false, 20)]
+    public static void RunStudyTriggerCheck()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        EditorSceneManager.OpenScene("Assets/Scenes/DesktopMuseum.unity");
+        SessionState.SetBool(MuseumStudy.TriggerCheckSessionKey, true);
+        EditorApplication.isPlaying = true;
+    }
+
     [MenuItem("Museum/Build Windows Desktop")]
     public static void Build()
     {

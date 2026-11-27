@@ -8,6 +8,8 @@ public sealed class DesktopMuseumController : MonoBehaviour
 {
     public float moveSpeed = 20f;
     public float mouseSensitivity = 2f;
+    [SerializeField] private TempoGuide.AdaptiveTiming adaptiveTiming = new TempoGuide.AdaptiveTiming();
+    internal TempoGuide.AdaptiveTiming GuideTiming => adaptiveTiming;
     private NavMeshAgent agent;
     private Transform view;
     private float pitch;
