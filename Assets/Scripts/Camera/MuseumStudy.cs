@@ -40,24 +40,34 @@ public sealed class MuseumStudy : MonoBehaviour
     readonly HashSet<int> introduced = new HashSet<int>();
     DesktopMuseumController visitor;
     AdaptiveTourGuide adaptive;
+    GuideInteractionManager baselineNarration;
+    StudyEventLog studyEvents;
     Transform visitorView;
     AudioSource voice;
     Stage stage;
     Policy policy;
-    string participant = "", path = "", caption = "", error = "";
+    string participant = "", path = "", error = "", lastTestLog = "";
     int exhibit = -1;
+    int markerCount;
+    GuideCommand? panelCommand;
     float entered;
+    bool tourEnded;
     Vector3 startPosition;
     Material markerMaterial;
     Mesh markerMesh;
     float floorHeight;
     const float TriggerRadius = 12f;
+    const float FixedDelay = 2f;
+    bool PlaybackPaused => adaptive?.Paused ?? baselineNarration.Paused;
+    bool PlaybackActive => adaptive?.Playing ?? baselineNarration.Playing;
+    bool DirectionsVisible => arrows != null;
 
     void Awake()
     {
         visitor = GetComponent<DesktopMuseumController>();
         visitorView = Camera.main.transform;
         voice = gameObject.AddComponent<AudioSource>();
+        baselineNarration = new GuideInteractionManager(voice);
         startPosition = transform.position;
         markerMaterial = new Material(Resources.Load<Shader>("FloorMarker"));
         markerMesh = BuildChevron();
@@ -91,7 +101,7 @@ public sealed class MuseumStudy : MonoBehaviour
                     if (next == set*3) CaptureRoute();
                     foreach (string level in new[] { "intro", "detail" })
                     {
-                        string key = "StudyNarration/" + next + "_" + level;
+                        string key = GuideInteractionManager.ResourceKey(next, level == "detail");
                         var audio = Resources.Load<AudioClip>(key);
                         if (audio == null || audio.length < 1 || Resources.Load<TextAsset>(key + "_script") == null)
                             throw new Exception("Missing narration: " + key);
@@ -112,23 +122,21 @@ public sealed class MuseumStudy : MonoBehaviour
     System.Collections.IEnumerator CheckTriggers()
     {
         yield return null;
-        if (!AdaptivePolicyCheck.Run()) { FinishTriggerCheck(1); yield break; }
+        if (!AdaptivePolicyCheck.Run() || !AuditNarration()) { FinishTriggerCheck(1); yield break; }
         foreach (int group in new[]{1,2})
-        foreach (Policy method in new[]{Policy.Fixed,Policy.Adaptive})
+        foreach (Policy method in new[]{Policy.Reactive,Policy.Fixed,Policy.Adaptive})
         {
             testSet=group;
             testPolicy=(int)method;
             BeginTest();
             visitor.enabled=false;
-            if (method == Policy.Adaptive)
-            {
-                if (arrows != null) { Debug.LogError("Adaptive route started with unsolicited arrows"); FinishTriggerCheck(1); yield break; }
-                UpdateAdaptive();
-                adaptive.Handle(GuideCommand.RequestNavigation);
-                if (arrows == null || arrows.transform.childCount == 0)
-                { Debug.LogError("Explicit navigation produced no arrows"); FinishTriggerCheck(1); yield break; }
-                adaptive.Handle(GuideCommand.HideNavigation);
-            }
+            if (DirectionsVisible) { Debug.LogError(method + " started with unsolicited arrows"); FinishTriggerCheck(1); yield break; }
+            if (adaptive != null) UpdateAdaptive();
+            MarkObservation();
+            HandleTourCommand(GuideCommand.RequestNavigation);
+            if (!DirectionsVisible || arrows.transform.childCount == 0)
+            { Debug.LogError(method + " did not show directions on request"); FinishTriggerCheck(1); yield break; }
+            HandleTourCommand(GuideCommand.HideNavigation);
             for (int station=0;station<3;station++)
             {
                 int index=tourOrder[group,station];
@@ -172,7 +180,16 @@ public sealed class MuseumStudy : MonoBehaviour
                     adaptive.Handle(GuideCommand.Resume);
                     yield return null;
                 }
-                else yield return new WaitForSeconds(4.5f);
+                else
+                {
+                    yield return new WaitForSecondsRealtime(FixedDelay + 0.5f);
+                    if (method == Policy.Reactive)
+                    {
+                        if (voice.isPlaying) { Debug.LogError("Reactive played before a request"); FinishTriggerCheck(1); yield break; }
+                        HandleTourCommand(GuideCommand.Overview);
+                        yield return null;
+                    }
+                }
                 if (!voice.isPlaying || visited.Contains(index)) { Debug.LogError("Playback failed: "+titles[index]+" "+method); FinishTriggerCheck(1); yield break; }
                 voice.time=voice.clip.length-0.25f;
                 yield return new WaitForSeconds(1);
@@ -192,13 +209,72 @@ public sealed class MuseumStudy : MonoBehaviour
                 adaptive.Handle(GuideCommand.Stop);
                 if (adaptive.Playing || adaptive.Paused || voice.isPlaying)
                 { Debug.LogError("Stop left a live narration"); FinishTriggerCheck(1); yield break; }
+                if (station == 2)
+                {
+                    adaptive.Handle(GuideCommand.Snooze);
+                    adaptive.Handle(GuideCommand.Overview);
+                    if (!adaptive.Playing)
+                    { Debug.LogError("A snoozed cue blocked explicitly requested narration"); FinishTriggerCheck(1); yield break; }
+                    adaptive.Handle(GuideCommand.Stop);
+                }
             }
             EndTest();
-            if (stage!=Stage.Setup || setupTab!=1)
+            if (stage!=Stage.Setup || setupTab!=1 || !CheckStudyEvents(lastTestLog, method))
             { Debug.LogError("Study did not return to test setup"); FinishTriggerCheck(1); yield break; }
         }
-        Debug.Log("TRIGGER_CHECK_OK: fixed playback and adaptive opt-in, six stations across four test sessions");
+        Debug.Log("TRIGGER_CHECK_OK: three conditions, six stations across six sessions, shared navigation and event logs");
         FinishTriggerCheck(0);
+    }
+
+    static bool CheckStudyEvents(string file, Policy method)
+    {
+        bool marker = false, navigation = false, ended = false;
+        int ownPlayback = 0, spontaneousPlayback = 0, id = 0;
+        double lastTime = 0;
+        foreach (string line in File.ReadLines(file))
+        {
+            var row = JsonUtility.FromJson<StudyEvent>(line);
+            if (row.event_id != ++id || row.time_s < lastTime || row.condition != method.ToString()) return false;
+            lastTime = row.time_s;
+            marker |= row.kind == "observer_marker";
+            navigation |= row.kind == "navigation_shown" && row.origin == "request";
+            ended |= row.kind == "tour_end";
+            if (row.kind != "narration_start") continue;
+            if (row.audio_seconds <= 0 || string.IsNullOrEmpty(row.audio_asset)) return false;
+            if (row.origin == "automatic") spontaneousPlayback++;
+            else if (row.origin == "request") ownPlayback++;
+        }
+        return marker && navigation && ended && (method == Policy.Fixed ? spontaneousPlayback == 3 && ownPlayback == 0 :
+            spontaneousPlayback == 0 && ownPlayback >= 3);
+    }
+
+    public static bool AuditNarration()
+    {
+        for (int group = 0; group < tourOrder.GetLength(0); group++)
+        {
+            float overview = 0, detail = 0;
+            for (int station = 0; station < tourOrder.GetLength(1); station++)
+            {
+                int index = tourOrder[group, station];
+                foreach (bool isDetail in new[] { false, true })
+                {
+                    string key = GuideInteractionManager.ResourceKey(index, isDetail);
+                    var audio = Resources.Load<AudioClip>(key);
+                    var script = Resources.Load<TextAsset>(key + "_script");
+                    if (audio == null || audio.length <= 0 || script == null || string.IsNullOrWhiteSpace(script.text))
+                    {
+                        Debug.LogError("Missing study narration or script: " + key);
+                        return false;
+                    }
+                    if (isDetail) detail += audio.length;
+                    else overview += audio.length;
+                    Debug.Log(FormattableString.Invariant($"STUDY_CLIP {key} {audio.length:F2}s"));
+                }
+            }
+            Debug.Log(FormattableString.Invariant($"STUDY_NARRATION_SET {(char)('A' + group)} overview={overview:F2}s detail={detail:F2}s"));
+        }
+        Debug.Log("STUDY_NARRATION_AUDIT_OK: shared assets for all conditions, nine artworks and eighteen clips");
+        return true;
     }
 
     static void FinishTriggerCheck(int exitCode)
@@ -259,20 +335,37 @@ public sealed class MuseumStudy : MonoBehaviour
         introduced.Clear();
         Array.Clear(answers, 0, answers.Length);
         exhibit = -1;
+        markerCount = 0;
+        tourEnded = false;
         error = "";
 
+        studyEvents = new StudyEventLog(Path.ChangeExtension(path, ".study.jsonl"), testing ? "TEST" : participant,
+            policy.ToString(), ((char)('A' + set)).ToString(), round + 1);
+        string configuration = policy == Policy.Adaptive ? JsonUtility.ToJson(visitor.GuideTiming) :
+            policy == Policy.Fixed ? "{\"fixed_delay_s\":" + FixedDelay.ToString(System.Globalization.CultureInfo.InvariantCulture) + "}" : "{}";
+        RecordStudy("tour_start", value: configuration);
         Log("round_start");
         Panel(Stage.Tour);
         signs = new GameObject("Study route");
         if (policy == Policy.Adaptive)
         {
-            adaptive = new AdaptiveTourGuide(voice, transform.position, visitor.GuideTiming, Path.ChangeExtension(path, ".adaptive.jsonl"),
-                testing ? "TEST" : participant);
+            adaptive = new AdaptiveTourGuide(voice, transform.position, visitor.GuideTiming, studyEvents);
             adaptive.VisitCompleted += CompleteStop;
             adaptive.DirectionsRequested += DrawRoute;
             adaptive.DirectionsCleared += ClearRoute;
         }
-        else DrawRoute();
+    }
+
+    void RecordStudy(string kind, string reason = "", string value = "", string origin = "", string channel = "",
+        string userAction = "", string audioAsset = "", float audioSeconds = 0f)
+    {
+        studyEvents?.Write(new StudyEvent
+        {
+            kind = kind, reason = reason, value = value, origin = origin, channel = channel, user_action = userAction,
+            exhibit_id = StudyEventLog.ExhibitId(exhibit), navigation_target_id = StudyEventLog.ExhibitId(next),
+            audio_asset = audioAsset, audio_seconds = audioSeconds, position = transform.position,
+            head_direction = visitorView != null ? visitorView.forward : Vector3.zero, paused = PlaybackPaused
+        });
     }
 
     void Log(string kind, string value = "")
@@ -289,14 +382,16 @@ public sealed class MuseumStudy : MonoBehaviour
         if (next < 0 || index != next || !visited.Add(index)) return;
         exhibit = index;
         Log("visited", reason);
+        RecordStudy("visited", reason);
+        if (adaptive == null) HideBaselineDirections("route_advanced");
         stationIndex++;
-        if (adaptive == null) DrawRoute();
     }
 
     void EndTest()
     {
-        EndGuide("test_end");
+        FinishTour("test_end");
         Log("test_end");
+        lastTestLog = Path.ChangeExtension(path, ".study.jsonl");
         Destroy(signs);
         arrows = null;
         setupTab = 1;
@@ -310,25 +405,39 @@ public sealed class MuseumStudy : MonoBehaviour
         adaptive = null;
     }
 
+    void FinishTour(string reason)
+    {
+        if (studyEvents == null || tourEnded) return;
+        if (adaptive == null) HideBaselineDirections(reason);
+        EndGuide(reason);
+        RecordStudy("tour_end", reason);
+        tourEnded = true;
+    }
+
     void StopVoice(string reason)
     {
-        if (caption == "") return;
-        voice.Stop();
-        caption = "";
+        if (!baselineNarration.Playing && !baselineNarration.Paused) return;
+        string level = baselineNarration.Detail ? "detail" : "overview";
+        baselineNarration.Stop();
         Log("narration_end", reason);
+        RecordStudy("narration_end", reason, level);
+        if (reason == "finished") RecordStudy("narration_completed", reason, level);
     }
 
     void Speak(bool detail, string origin)
     {
         StopVoice("replaced");
         introduced.Add(exhibit);
-        string level = detail ? "detail" : "intro";
-        string asset = "StudyNarration/" + exhibit + "_" + level;
-        voice.clip = Resources.Load<AudioClip>(asset);
-        caption = Resources.Load<TextAsset>(asset + "_script").text.Trim();
-        Log(level, origin);
-        if (voice.clip != null) voice.Play();
-        else Log("missing_audio", level);
+        string level = detail ? "detail" : "overview";
+        Log(detail ? "detail" : "intro", origin);
+        if (baselineNarration.Start(exhibit, detail))
+            RecordStudy("narration_start", origin == "automatic" ? "fixed_dwell" : "user_request", level,
+                origin, "speech", audioAsset: baselineNarration.Asset, audioSeconds: baselineNarration.Duration);
+        else
+        {
+            Log("missing_audio", level);
+            RecordStudy("narration_unavailable", value: level, origin: origin, audioAsset: baselineNarration.Asset);
+        }
     }
 
     void Update()
@@ -338,17 +447,41 @@ public sealed class MuseumStudy : MonoBehaviour
         if (testing && (Input.GetKeyDown(KeyCode.F2) || Input.GetKeyDown(KeyCode.F8))) { EndTest(); return; }
         if (Input.GetKeyDown(KeyCode.F8) && visited.Count == 3)
         {
-            EndGuide("round_end");
+            FinishTour("round_end");
             Log("tour_end");
             Destroy(signs);
             Panel(Stage.Survey);
             return;
         }
+        if (Input.GetKeyDown(KeyCode.F9)) MarkObservation();
+        var command = ReadTourCommand();
         if (adaptive != null)
         {
-            UpdateAdaptive();
+            UpdateAdaptive(command);
             return;
         }
+        UpdateBaseline(command);
+    }
+
+    void MarkObservation()
+    {
+        markerCount++;
+        RecordStudy("observer_marker", value: markerCount.ToString(System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    GuideCommand? ReadTourCommand()
+    {
+        if (Input.GetKeyDown(KeyCode.X)) return GuideCommand.Stop;
+        if (Input.GetKeyDown(KeyCode.P)) return PlaybackPaused ? GuideCommand.Resume : GuideCommand.Pause;
+        if (Input.GetKeyDown(KeyCode.E)) return GuideCommand.Overview;
+        if (Input.GetKeyDown(KeyCode.R)) return GuideCommand.Detail;
+        if (Input.GetKeyDown(KeyCode.N)) return DirectionsVisible ? GuideCommand.HideNavigation : GuideCommand.RequestNavigation;
+        if (Input.GetKeyDown(KeyCode.K)) return GuideCommand.SkipExhibit;
+        return null;
+    }
+
+    void UpdateBaseline(GuideCommand? command)
+    {
         var position = new Vector2(transform.position.x, transform.position.z);
         int nearest = -1;
         float distance = TriggerRadius;
@@ -360,37 +493,75 @@ public sealed class MuseumStudy : MonoBehaviour
         }
         if (nearest != exhibit)
         {
-            if (exhibit >= 0 && caption.Length > 0) CompleteStop("left_after_narration_started");
+            if (exhibit >= 0 && (baselineNarration.Playing || baselineNarration.Paused)) CompleteStop("left_after_narration_started");
             StopVoice("left_zone");
-            if (exhibit >= 0) Log("exit");
+            if (exhibit >= 0) { Log("exit"); RecordStudy("exhibit_departed", "left_zone"); }
             exhibit = nearest;
             entered = Time.time;
             if (exhibit >= 0)
             {
                 Log("enter", titles[exhibit].Replace(",", ""));
-
+                RecordStudy("exhibit_entered");
             }
         }
+        if (command.HasValue) HandleTourCommand(command.Value);
         if (exhibit < 0) return;
-        if (Input.GetKeyDown(KeyCode.X))
-        {
-            introduced.Add(exhibit);
-            Log("silence_requested");
-            StopVoice("user");
-            CompleteStop("user_skip");
-        }
-        else if (Input.GetKeyDown(KeyCode.E)) Speak(false, "request");
-        else if (Input.GetKeyDown(KeyCode.R)) Speak(true, "request");
-        else if (policy == Policy.Fixed && !introduced.Contains(exhibit) && Time.time - entered >= 2f)
-            Speak(false, "automatic");
-        else if (caption != "" && voice.clip != null && !voice.isPlaying)
+        if (baselineNarration.Finished)
         {
             StopVoice("finished");
             CompleteStop("narration_finished");
         }
+        else if (policy == Policy.Fixed && !introduced.Contains(exhibit) && Time.time - entered >= FixedDelay)
+            Speak(false, "automatic");
     }
 
-    void UpdateAdaptive()
+    void HandleTourCommand(GuideCommand command)
+    {
+        if (adaptive != null) { adaptive.Handle(command); return; }
+        RecordStudy("user_action", userAction: command.ToString());
+        switch (command)
+        {
+            case GuideCommand.Overview:
+            case GuideCommand.Detail:
+                if (exhibit >= 0) Speak(command == GuideCommand.Detail, "request");
+                break;
+            case GuideCommand.Pause:
+                if (baselineNarration.Pause()) RecordStudy("narration_pause", "user_pause");
+                break;
+            case GuideCommand.Resume:
+                if (baselineNarration.Resume()) RecordStudy("narration_resume", "user_resume");
+                break;
+            case GuideCommand.Stop:
+                if (exhibit >= 0) introduced.Add(exhibit);
+                StopVoice("user_stop");
+                break;
+            case GuideCommand.SkipExhibit:
+                if (exhibit < 0 || exhibit != next) break;
+                introduced.Add(exhibit);
+                Log("silence_requested");
+                StopVoice("user_skip");
+                CompleteStop("user_skip");
+                break;
+            case GuideCommand.RequestNavigation:
+                if (next < 0) break;
+                bool shown = DrawRoute();
+                RecordStudy(shown ? "navigation_shown" : "navigation_unavailable", "user_request",
+                    "navigation", "request", shown ? "visual" : "");
+                break;
+            case GuideCommand.HideNavigation:
+                HideBaselineDirections("user_request");
+                break;
+        }
+    }
+
+    void HideBaselineDirections(string reason)
+    {
+        if (!DirectionsVisible) return;
+        ClearRoute();
+        RecordStudy("navigation_hidden", reason);
+    }
+
+    void UpdateAdaptive(GuideCommand? command = null)
     {
         int nearby = -1;
         if (adaptive.Exhibit < 0)
@@ -405,13 +576,6 @@ public sealed class MuseumStudy : MonoBehaviour
             }
         }
 
-        GuideCommand? command = null;
-        if (Input.GetKeyDown(KeyCode.X)) command = GuideCommand.Stop;
-        else if (Input.GetKeyDown(KeyCode.P)) command = adaptive.Paused ? GuideCommand.Resume : GuideCommand.Pause;
-        else if (Input.GetKeyDown(KeyCode.E)) command = GuideCommand.Overview;
-        else if (Input.GetKeyDown(KeyCode.R)) command = GuideCommand.Detail;
-        else if (Input.GetKeyDown(KeyCode.N)) command = adaptive.DirectionsVisible ? GuideCommand.HideNavigation : GuideCommand.RequestNavigation;
-        else if (Input.GetKeyDown(KeyCode.K)) command = GuideCommand.SkipExhibit;
         int previous = exhibit;
         adaptive.Tick(visitorView, transform.position, nearby, viewingAnchors, centers, next,
             Time.realtimeSinceStartup, Time.unscaledDeltaTime, command);
@@ -601,7 +765,7 @@ public sealed class MuseumStudy : MonoBehaviour
 
     void OnDestroy()
     {
-        EndGuide("scene_closed");
+        FinishTour("scene_closed");
         Destroy(markerMesh);
         Destroy(markerMaterial);
     }
@@ -615,7 +779,6 @@ public sealed class MuseumStudy : MonoBehaviour
     {
         if (paused) adaptive?.DisableVad("application_paused");
     }
-    Rect RequestPanel => new Rect(Screen.width-312,Screen.height-108,296,92);
 
     public Vector3 FormativeArtwork => centers[2];
     public Vector3 FormativeView => FloorTarget(2);
@@ -657,56 +820,62 @@ public sealed class MuseumStudy : MonoBehaviour
     {
         var mouse = Input.mousePosition;
         var pointer = new Vector2(mouse.x, Screen.height - mouse.y);
-        return stage == Stage.Tour && (adaptive != null ? AdaptivePanel.Contains(pointer) :
-            policy == Policy.Reactive && RequestPanel.Contains(pointer));
+        return stage == Stage.Tour && GuidePanel.Contains(pointer);
     }
 
-    Rect AdaptivePanel => new Rect(Screen.width - Mathf.Min(350, Screen.width - 24) - 12, 80,
-        Mathf.Min(350, Screen.width - 24), Mathf.Min(320, Screen.height - 92));
+    Rect GuidePanel => new Rect(Screen.width - Mathf.Min(350, Screen.width / 2f) - 12, 80,
+        Mathf.Min(350, Screen.width / 2f), Mathf.Min(adaptive == null ? 120 : 320, Screen.height - 92));
+
+    void DrawGuideControls()
+    {
+        GUILayout.BeginArea(GuidePanel);
+        GUILayout.BeginVertical(GUI.skin.box);
+        GUILayout.Label("TempoGuide");
+        GUILayout.BeginHorizontal();
+        GUI.enabled = adaptive?.CanRequestExhibit ?? exhibit >= 0;
+        if (GUILayout.Button("Overview [E]")) panelCommand = GuideCommand.Overview;
+        if (GUILayout.Button(adaptive?.Brief == true ? "Brief recap [R]" : "Detail [R]")) panelCommand = GuideCommand.Detail;
+        GUI.enabled = true;
+        GUILayout.EndHorizontal();
+
+        GUILayout.BeginHorizontal();
+        GUI.enabled = PlaybackActive || PlaybackPaused;
+        if (GUILayout.Button(PlaybackPaused ? "Resume [P]" : "Pause [P]"))
+            panelCommand = PlaybackPaused ? GuideCommand.Resume : GuideCommand.Pause;
+        if (GUILayout.Button("Stop [X]")) panelCommand = GuideCommand.Stop;
+        GUI.enabled = true;
+        GUILayout.EndHorizontal();
+
+        GUILayout.BeginHorizontal();
+        GUI.enabled = next >= 0 && adaptive?.GuideOff != true;
+        if (GUILayout.Button(DirectionsVisible ? "Hide directions [N]" : "Directions [N]"))
+            panelCommand = DirectionsVisible ? GuideCommand.HideNavigation : GuideCommand.RequestNavigation;
+        GUI.enabled = adaptive?.CanSkipExhibit ?? (exhibit >= 0 && exhibit == next);
+        if (GUILayout.Button("Skip exhibit [K]")) panelCommand = GuideCommand.SkipExhibit;
+        GUI.enabled = true;
+        GUILayout.EndHorizontal();
+
+        if (adaptive != null) DrawAdaptiveControls();
+        GUILayout.EndVertical();
+        GUILayout.EndArea();
+    }
 
     void DrawAdaptiveControls()
     {
-        GUILayout.BeginArea(AdaptivePanel);
-        GUILayout.BeginVertical(GUI.skin.box);
-        GUILayout.Label("TempoGuide");
         switch (adaptive.Cue)
         {
             case GuideAction.OfferOverview: GUILayout.Label("Would you like a brief introduction?"); break;
             case GuideAction.OfferDetail: GUILayout.Label("Would you like to hear more about this artwork?"); break;
             case GuideAction.OfferNavigation: GUILayout.Label("Would you like directions to the next artwork?"); break;
         }
-        if (adaptive.Cue != GuideAction.Silent && GUILayout.Button("Dismiss")) adaptive.Handle(GuideCommand.DismissCue);
-
-        GUILayout.BeginHorizontal();
-        GUI.enabled = adaptive.CanRequestExhibit;
-        if (GUILayout.Button("Overview [E]")) adaptive.Handle(GuideCommand.Overview);
-        if (GUILayout.Button(adaptive.Brief ? "Brief recap [R]" : "Detail [R]")) adaptive.Handle(GuideCommand.Detail);
-        GUI.enabled = true;
-        GUILayout.EndHorizontal();
-
-        GUILayout.BeginHorizontal();
-        GUI.enabled = adaptive.Playing || adaptive.Paused;
-        if (GUILayout.Button(adaptive.Paused ? "Resume [P]" : "Pause [P]"))
-            adaptive.Handle(adaptive.Paused ? GuideCommand.Resume : GuideCommand.Pause);
-        if (GUILayout.Button("Stop [X]")) adaptive.Handle(GuideCommand.Stop);
-        GUI.enabled = true;
-        GUILayout.EndHorizontal();
-
-        GUILayout.BeginHorizontal();
-        GUI.enabled = next >= 0 && !adaptive.GuideOff;
-        if (GUILayout.Button(adaptive.DirectionsVisible ? "Hide directions [N]" : "Directions [N]"))
-            adaptive.Handle(adaptive.DirectionsVisible ? GuideCommand.HideNavigation : GuideCommand.RequestNavigation);
-        GUI.enabled = adaptive.CanSkipExhibit;
-        if (GUILayout.Button("Skip exhibit [K]")) adaptive.Handle(GuideCommand.SkipExhibit);
-        GUI.enabled = true;
-        GUILayout.EndHorizontal();
+        if (adaptive.Cue != GuideAction.Silent && GUILayout.Button("Dismiss")) panelCommand = GuideCommand.DismissCue;
 
         GUILayout.BeginHorizontal();
         GUI.enabled = !adaptive.Brief;
-        if (GUILayout.Button(adaptive.Brief ? "Brief mode" : "Less detail")) adaptive.Handle(GuideCommand.LessDetail);
+        if (GUILayout.Button(adaptive.Brief ? "Brief mode" : "Less detail")) panelCommand = GuideCommand.LessDetail;
         GUI.enabled = exhibit >= 0 && !adaptive.OptedOut;
         if (GUILayout.Button(adaptive.OptedOut ? "Exhibit reminders off" : "Never for this exhibit"))
-            adaptive.Handle(GuideCommand.ExhibitOptOut);
+            panelCommand = GuideCommand.ExhibitOptOut;
         GUI.enabled = true;
         GUILayout.EndHorizontal();
 
@@ -714,40 +883,23 @@ public sealed class MuseumStudy : MonoBehaviour
         string snoozeLabel = adaptive.SnoozeRemaining > 0f
             ? "Snoozed (" + Mathf.CeilToInt(adaptive.SnoozeRemaining) + "s)" :
                 "Snooze cues (" + Mathf.CeilToInt(adaptive.Timing.SnoozeDuration) + "s)";
-        if (GUILayout.Button(snoozeLabel)) adaptive.Handle(GuideCommand.Snooze);
-        if (GUILayout.Button(adaptive.GuideOff ? "Turn guide on" : "Turn guide off")) adaptive.Handle(GuideCommand.ToggleGuide);
+        if (GUILayout.Button(snoozeLabel)) panelCommand = GuideCommand.Snooze;
+        if (GUILayout.Button(adaptive.GuideOff ? "Turn guide on" : "Turn guide off")) panelCommand = GuideCommand.ToggleGuide;
         GUILayout.EndHorizontal();
 
         GUILayout.Label("Optional microphone. Detects local voice activity. Only activity and timing are logged.");
         if (GUILayout.Button(adaptive.VadEnabled ? "Turn microphone off" : "Enable voice activity detection"))
-            adaptive.Handle(adaptive.VadEnabled ? GuideCommand.DisableVad : GuideCommand.EnableVad);
+            panelCommand = adaptive.VadEnabled ? GuideCommand.DisableVad : GuideCommand.EnableVad;
         GUILayout.Label(adaptive.MicrophoneStatus);
-        GUILayout.EndVertical();
-        GUILayout.EndArea();
-    }
-
-    void DrawRequests()
-    {
-        GUILayout.BeginArea(RequestPanel,GUI.skin.box);
-        GUILayout.Label(exhibit < 0 ? "Approach a study painting" : "Esc: use pointer    |    E / R: play");
-        GUILayout.BeginHorizontal();
-        GUI.enabled = exhibit >= 0;
-        var style = new GUIStyle(GUI.skin.button) { fontSize = 20, fontStyle = FontStyle.Bold };
-        if (GUILayout.Button("Intro",style,GUILayout.Height(48))) Speak(false,"request");
-        if (GUILayout.Button("Detail",style,GUILayout.Height(48))) Speak(true,"request");
-        GUI.enabled = true;
-        GUILayout.EndHorizontal();
-        GUILayout.EndArea();
     }
 
     void OnGUI()
     {
         if (stage == Stage.Walk) { GUI.Box(new Rect(12, 105, 210, 30), "F2  |  Experiment setup"); return; }
-        if (stage == Stage.Tour && policy == Policy.Reactive) DrawRequests();
-        bool drawAdaptive = stage == Stage.Tour && adaptive != null;
-        float panelWidth = !drawAdaptive ? Mathf.Min(570, Screen.width - 24) :
-            Mathf.Min(570, Mathf.Max(130, AdaptivePanel.xMin - 24));
-        GUILayout.BeginArea(new Rect(12, stage == Stage.Tour ? 80 : 12, panelWidth, 470), GUI.skin.box);
+        bool drawGuide = stage == Stage.Tour;
+        float panelWidth = drawGuide ? Mathf.Min(570, Mathf.Max(130, GuidePanel.xMin - 24)) : Mathf.Min(570, Screen.width - 24);
+        GUILayout.BeginArea(new Rect(12, drawGuide ? 80 : 12, panelWidth, 470));
+        GUILayout.BeginVertical(GUI.skin.box);
         if (stage == Stage.Setup)
         {
             GUILayout.Label("TempoGuide   |   Researcher setup");
@@ -763,6 +915,11 @@ public sealed class MuseumStudy : MonoBehaviour
                 testSet=GUILayout.Toolbar(testSet,new[]{"Set A","Set B","Set C"});
                 testPolicy=GUILayout.Toolbar(testPolicy,new[]{"Reactive","Fixed","Adaptive"});
                 if (GUILayout.Button("Start test")) BeginTest();
+                if (lastTestLog.Length > 0)
+                {
+                    GUILayout.Label("Last test log: " + Path.GetFileName(lastTestLog));
+                    if (GUILayout.Button("Copy log path")) GUIUtility.systemCopyBuffer = lastTestLog;
+                }
             }
             else
             {
@@ -774,21 +931,13 @@ public sealed class MuseumStudy : MonoBehaviour
         }
         else if (stage == Stage.Tour)
         {
-            if (testing) GUILayout.Label("TEST   " + (char)(65+set) + " / " + policy + "    F2: switch test");
-            string routeLabel = adaptive == null ? "Follow the blue floor arrows.  " : "";
-            GUILayout.Label(routeLabel + visited.Count + "/3 visited" + (visited.Count == 3 ? "   F8: finish round" : ""));
-            if (adaptive != null)
-            {
-                if (next >= 0) GUILayout.Label((adaptive.DirectionsVisible ? "Follow the blue arrows to " : "Next artwork: ") + titles[next]);
-                if (exhibit >= 0) GUILayout.Label(titles[exhibit]);
-                if (adaptive.Paused) GUILayout.Label("Narration paused");
-                if (adaptive.Caption.Length > 0) GUILayout.Label(adaptive.Caption);
-            }
-            else
-            {
-                GUILayout.Label(exhibit < 0 ? "Approach a study painting." : titles[exhibit] + "   |   E: introduction   R: more detail   X: stop / skip");
-                if (caption.Length > 0) GUILayout.Label(caption);
-            }
+            if (testing) GUILayout.Label("TEST   " + (char)(65+set) + " / " + policy + "    F2: switch test    F9: mark observation (" + markerCount + ")");
+            GUILayout.Label(visited.Count + "/3 visited" + (visited.Count == 3 ? "   F8: finish round" : ""));
+            if (next >= 0) GUILayout.Label((DirectionsVisible ? "Follow the blue arrows to " : "Next artwork: ") + titles[next]);
+            if (exhibit >= 0) GUILayout.Label(titles[exhibit]);
+            if (PlaybackPaused) GUILayout.Label("Narration paused");
+            string caption = adaptive?.Caption ?? baselineNarration.Caption;
+            if (caption.Length > 0) GUILayout.Label(caption);
         }
         else if (stage == Stage.Survey)
         {
@@ -802,6 +951,7 @@ public sealed class MuseumStudy : MonoBehaviour
             if (GUILayout.Button("Submit"))
             {
                 Log("ratings", string.Join("|", answers));
+                RecordStudy("ratings", value: string.Join("|", answers));
                 File.AppendAllText(studyFile, Path.GetFileName(path) + Environment.NewLine);
                 Panel(Stage.Saved);
             }
@@ -813,7 +963,13 @@ public sealed class MuseumStudy : MonoBehaviour
             if (GUILayout.Button("Next round")) Panel(Stage.Setup);
             if (GUILayout.Button("Return to museum")) Panel(Stage.Walk);
         }
+        GUILayout.EndVertical();
         GUILayout.EndArea();
-        if (drawAdaptive) DrawAdaptiveControls();
+        if (drawGuide)
+        {
+            panelCommand = null;
+            DrawGuideControls();
+            if (panelCommand.HasValue) HandleTourCommand(panelCommand.Value);
+        }
     }
 }

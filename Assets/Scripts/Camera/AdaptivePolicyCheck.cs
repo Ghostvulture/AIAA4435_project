@@ -102,6 +102,10 @@ namespace TempoGuide
             var preferences = new PreferenceManager();
             Require(policy.Decide(context, preferences, -1, 0f, false, false, false, false, false, false).Action ==
                 GuideAction.OfferNavigation, "possible lost offers silent directions");
+            var duringConversation = context;
+            duringConversation.Social = SocialActivity.Speaking;
+            Require(policy.Decide(duringConversation, preferences, -1, 0f, false, false, false, false, false, false).Reason ==
+                "speech_activity", "speech activity wins over inferred navigation need");
             Require(policy.Decide(context, preferences, -1, 0f, false, false, false, false, true, false).Action ==
                 GuideAction.Silent, "navigation is offered once per route leg");
             signals.RouteDistance = 7f;

@@ -7,6 +7,9 @@ using UnityEngine.AI;
 
 public static class DesktopMuseumBuild
 {
+    [MenuItem("Museum/Audit Study Narration", false, 21)]
+    public static void AuditStudyNarration() => MuseumStudy.AuditNarration();
+
     [MenuItem("Museum/Run Study Trigger Check", false, 20)]
     public static void RunStudyTriggerCheck()
     {

@@ -20,7 +20,29 @@
 
 麦克风默认关闭。**Enable voice activity detection** 可在本轮显式启用本地语音活动检测，使用约 1 秒的内存缓冲区。它只检测语音活动，日志只保留状态和时间。关闭功能、结束导览或切出应用时停止捕获。讲解播放和紧随其后的短窗口内，检测器丢弃采样以减小扬声器回授。普通走动与听讲解全程可在麦克风关闭时完成。
 
-每轮 Adaptive 在 `Application.persistentDataPath` 下的 `TempoGuide` 或 `TempoGuide-Test` 写入与研究 CSV 同名的 `.adaptive.jsonl`，包含匿名编号、情境状态、决策原因、提示、用户操作和播放事件。重新开始一轮会重置导览偏好。用 Unity 菜单 `Museum > Run Study Trigger Check` 或构建参数 `-study-trigger-check` 可验证策略时序、既有 Fixed 自动播放和 Adaptive 点播流程。真实交谈与环境噪声下的识别效果需要现场验证。
+## Stage 3 试测与标注
+
+三种条件共用 `E` 简介、`R` 细节、`P` 暂停或恢复、`X` 停止、`N` 导航和 `K` 跳过。Reactive 等待点播，Fixed 在展品区停留 2 秒后播放简介，Adaptive 依据情境提供无声提示。三种条件都在用户请求导航时显示蓝色箭头。正式实验使用原先按匿名编号分配的条件和展品顺序，每组展品可以匹配到三种条件。导览播放同一展品时复用同一个音频和脚本。
+
+1. 在 **Test mode** 选条件和展品组。让访客试走，观察员在情境变化时按 `F9`，结束按 `F2` 或 `F8`。返回 Test mode 后点 **Copy log path**。默认文件夹在 Windows 的 `%USERPROFILE%\AppData\LocalLow\DefaultCompany\CamLLM\TempoGuide-Test`，正式实验写入旁边的 `TempoGuide`。
+2. 用下列 `template` 命令按标记生成标注表。`start_s` 和 `end_s` 从本轮导览开始计时，可以按观察记录修改。区间采用 `[start_s, end_s)`，同一时段如同时出现细看和交谈，可在同一行标记两列。用 `1`、`0` 或留空分别表示发生、未发生和未知。`left=1` 标在持续离开的那一段，把可能的系统停止延迟也包含在时间范围内。
+3. `wanted_help` 填 `overview`、`detail`、`navigation`、`none`，或在不清楚时留空。向访客核实当时的意图。`unwanted_channels` 填 `visual`、`speech`、`both` 或 `none`，表示该片段内哪些主动打扰不受欢迎，未知时留空。只填写实际观察或核实的片段，`note` 可记录细节。
+4. 用 `report` 对齐人工标注和系统日志，查看情境误判、漏判、主动打扰、漏掉的帮助机会和响应延迟。报告会列出对应时间和决策原因。调整 `DesktopMuseumController` 的 **Adaptive Timing** 后用另一轮试走复核，报告会注明每轮的阈值配置。
+
+试走可从 Set B 或 C 开始。让访客先路过一件画作，再停下安静观赏，随后按 `E` 点播并短暂走开、返回，最后持续离开。用另一段测试在展品区外找路，先等提示再按 `N`。交谈场景单独测试，征得同意后在 Adaptive 面板开启语音活动检测，依次观察交谈、短暂停顿和交谈中按 `E` 的响应。观察员在每个阶段开始和结束时按 `F9`，走完后向访客确认关键时刻的意图。
+
+在项目根目录运行，替换 `$run` 为复制的路径。只需 Python 3.10 或更新版本。
+
+```powershell
+$run = 'C:\path\to\run.study.jsonl'
+python Service/study_validation.py template $run "$env:TEMP\annotations.csv"
+# 填写并保存 annotations.csv 后运行
+python Service/study_validation.py report $run "$env:TEMP\annotations.csv" --output "$env:TEMP\pilot-report.md"
+```
+
+`.study.jsonl` 使用轮内时间，三种条件都记录提示、点播、导航和问卷结果，Adaptive 还记录情境和策略依据。旧 `.adaptive.jsonl` 与研究 CSV 可以保留用于历史分析。用 `Museum > Audit Study Narration` 查看各组音频长度，用 `Museum > Run Study Trigger Check` 或 `-study-trigger-check` 检查三条件的播放、导航、日志和相互冲突的情境。真实语音与环境噪声下的识别效果需要现场试测。
+
+当前音频审计中，A/B/C 三组简介总长为 69.83 / 81.95 / 70.92 秒，细节总长为 146.02 / 73.22 / 65.70 秒。正式实验若比较收听时长或内容记忆，应记录并纳入展品组差异。任意一个完整的六人分配区块里，每组展品与每种条件各配对两次。
 
 ## 可选 Python AI 服务
 
