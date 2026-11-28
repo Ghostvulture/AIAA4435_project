@@ -129,6 +129,8 @@ public sealed class MuseumStudy : MonoBehaviour
             testSet=group;
             testPolicy=(int)method;
             BeginTest();
+            if (stage != Stage.Tour)
+            { Debug.LogError("Could not start " + method + " test: " + error); FinishTriggerCheck(1); yield break; }
             visitor.enabled=false;
             if (DirectionsVisible) { Debug.LogError(method + " started with unsolicited arrows"); FinishTriggerCheck(1); yield break; }
             if (adaptive != null) UpdateAdaptive();
@@ -327,6 +329,23 @@ public sealed class MuseumStudy : MonoBehaviour
 
     void StartRoute(string folder)
     {
+        AdaptiveTiming timing = null;
+        if (policy == Policy.Adaptive)
+        {
+            try
+            {
+                string timingPath = Path.Combine(Application.streamingAssetsPath, AdaptiveTimingFile.FileName);
+                timing = AdaptiveTimingFile.Load(timingPath, visitor.GuideTiming);
+            }
+            catch (Exception failure) when (failure is IOException || failure is UnauthorizedAccessException ||
+                failure is Newtonsoft.Json.JsonException || failure is OverflowException)
+            {
+                error = AdaptiveTimingFile.FileName + ": " + failure.Message;
+                Debug.LogWarning(error);
+                return;
+            }
+        }
+
         visited.Clear();
         stationIndex = 0;
         if (!PlaceAtStart()) { error = "The start of this route is unavailable."; return; }
@@ -341,15 +360,15 @@ public sealed class MuseumStudy : MonoBehaviour
 
         studyEvents = new StudyEventLog(Path.ChangeExtension(path, ".study.jsonl"), testing ? "TEST" : participant,
             policy.ToString(), ((char)('A' + set)).ToString(), round + 1);
-        string configuration = policy == Policy.Adaptive ? JsonUtility.ToJson(visitor.GuideTiming) :
+        string configuration = timing != null ? JsonUtility.ToJson(timing) :
             policy == Policy.Fixed ? "{\"fixed_delay_s\":" + FixedDelay.ToString(System.Globalization.CultureInfo.InvariantCulture) + "}" : "{}";
         RecordStudy("tour_start", value: configuration);
         Log("round_start");
         Panel(Stage.Tour);
         signs = new GameObject("Study route");
-        if (policy == Policy.Adaptive)
+        if (timing != null)
         {
-            adaptive = new AdaptiveTourGuide(voice, transform.position, visitor.GuideTiming, studyEvents);
+            adaptive = new AdaptiveTourGuide(voice, transform.position, timing, studyEvents);
             adaptive.VisitCompleted += CompleteStop;
             adaptive.DirectionsRequested += DrawRoute;
             adaptive.DirectionsCleared += ClearRoute;

@@ -16,7 +16,9 @@
 
 运行 `DesktopMuseum` 后按 `F2`，选择 **Test mode → Adaptive → Start test**。自主靠近画作，停下并面向画作时会出现一次无声简介提示。`E` 播放简介，`R` 请求细节，`P` 暂停或恢复，`X` 停止。简介播放完毕只显示可选的细节提示。`Esc` 释放鼠标后可直接点选面板控制，包括 **Less detail**、**Snooze cues** 和 **Never for this exhibit**。想安静看完时，可在画作前按 `K` 跳过讲解并继续，也可停留后离开，系统确认离开时记录到访。
 
-`N` 显示或隐藏通往下一件画作的 NavMesh 箭头。只有在访客请求方向后才绘制箭头。长时间没有路线进展且反复折返或转向时，系统可能显示一次无声导航提示。自适应阈值可以在 `DesktopMuseumController` 的 **Adaptive Timing** 中设置。默认将旧场景的 12 个坐标单位视为约 2 米的观看半径。初始时序为 3 秒停留后可提示，8 秒进入细看，离开额外缓冲区 3 秒标记可能离开，连续 8 秒确认离开。
+`N` 显示或隐藏通往下一件画作的 NavMesh 箭头。只有在访客请求方向后才绘制箭头。长时间没有路线进展且反复折返或转向时，系统可能显示一次无声导航提示。默认将旧场景的 12 个坐标单位视为约 2 米的观看半径。初始时序为 3 秒停留后可提示，8 秒进入细看，离开额外缓冲区 3 秒标记可能离开，连续 8 秒确认离开。
+
+直接编辑 `Assets/StreamingAssets/TempoGuideAdaptiveTiming.json` 中的数字。每次开始 Adaptive 导览时重新读取，并把实际使用的参数写入本轮日志。试测中按 `F2` 返回 **Test mode** 后重新点 **Start test** 即可应用新值。缺少的字段取 `DesktopMuseumController` 的 **Adaptive Timing** 值。如果 JSON 格式或参数有误，启动界面会显示原因。新构建的 Windows 版可直接编辑 `AIAA4435_project_Data/StreamingAssets/TempoGuideAdaptiveTiming.json`。
 
 麦克风默认关闭。**Enable voice activity detection** 可在本轮显式启用本地语音活动检测，使用约 1 秒的内存缓冲区。它只检测语音活动，日志只保留状态和时间。关闭功能、结束导览或切出应用时停止捕获。讲解播放和紧随其后的短窗口内，检测器丢弃采样以减小扬声器回授。普通走动与听讲解全程可在麦克风关闭时完成。
 
@@ -27,7 +29,7 @@
 1. 在 **Test mode** 选条件和展品组。让访客试走，观察员在情境变化时按 `F9`，结束按 `F2` 或 `F8`。返回 Test mode 后点 **Copy log path**。默认文件夹在 Windows 的 `%USERPROFILE%\AppData\LocalLow\DefaultCompany\CamLLM\TempoGuide-Test`，正式实验写入旁边的 `TempoGuide`。
 2. 用下列 `template` 命令按标记生成标注表。`start_s` 和 `end_s` 从本轮导览开始计时，可以按观察记录修改。区间采用 `[start_s, end_s)`，同一时段如同时出现细看和交谈，可在同一行标记两列。用 `1`、`0` 或留空分别表示发生、未发生和未知。`left=1` 标在持续离开的那一段，把可能的系统停止延迟也包含在时间范围内。
 3. `wanted_help` 填 `overview`、`detail`、`navigation`、`none`，或在不清楚时留空。向访客核实当时的意图。`unwanted_channels` 填 `visual`、`speech`、`both` 或 `none`，表示该片段内哪些主动打扰不受欢迎，未知时留空。只填写实际观察或核实的片段，`note` 可记录细节。
-4. 用 `report` 对齐人工标注和系统日志，查看情境误判、漏判、主动打扰、漏掉的帮助机会和响应延迟。报告会列出对应时间和决策原因。调整 `DesktopMuseumController` 的 **Adaptive Timing** 后用另一轮试走复核，报告会注明每轮的阈值配置。
+4. 用 `report` 对齐人工标注和系统日志，查看情境误判、漏判、主动打扰、漏掉的帮助机会和响应延迟。报告会列出对应时间和决策原因。编辑 `TempoGuideAdaptiveTiming.json` 后用另一轮试走复核，报告会注明每轮的阈值配置。
 
 试走可从 Set B 或 C 开始。让访客先路过一件画作，再停下安静观赏，随后按 `E` 点播并短暂走开、返回，最后持续离开。用另一段测试在展品区外找路，先等提示再按 `N`。交谈场景单独测试，征得同意后在 Adaptive 面板开启语音活动检测，依次观察交谈、短暂停顿和交谈中按 `E` 的响应。观察员在每个阶段开始和结束时按 `F9`，走完后向访客确认关键时刻的意图。
 
