@@ -17,6 +17,7 @@ namespace TempoGuide
         GuideDecision decision;
         float now, nextSample, lastAudioAt = float.NegativeInfinity;
         int routeTarget = -1;
+        int wrappingExhibit = -1;
         bool overviewOffered, detailPending, navigationOffered, engaged;
         Receptivity receptivity;
 
@@ -27,6 +28,7 @@ namespace TempoGuide
         public bool CanSkipExhibit => context.InViewingArea && Exhibit == routeTarget;
         public bool Playing => narration.Playing;
         public bool Paused => narration.Paused;
+        public bool WrappingUp => wrappingExhibit >= 0;
         public bool Brief => preferences.Brief;
         public bool GuideOff => preferences.GlobalOff;
         public bool OptedOut => preferences.ExhibitOptedOut(Exhibit);
@@ -86,7 +88,8 @@ namespace TempoGuide
 
             // A command sampled this frame precedes an inferred intervention.
             if (command.HasValue) Handle(command.Value);
-            if (narration.Finished && context.Departure != DepartureStatus.Left)
+            if (WrappingUp && narration.UpdateWrapUp()) EndNarration("confirmed_departure");
+            if (!WrappingUp && narration.Finished && context.Departure != DepartureStatus.Left)
             {
                 detailPending = !narration.Detail;
                 EndNarration("finished");
@@ -114,7 +117,17 @@ namespace TempoGuide
             {
                 case GuideAction.Stop:
                     SetCue(GuideAction.Silent, decision.Reason);
-                    EndNarration(decision.Reason);
+                    if (!WrappingUp)
+                    {
+                        var wrapUp = narration.BeginWrapUp(Timing.DepartureWrapUpMax);
+                        if (wrapUp.Remaining > 0f)
+                        {
+                            wrappingExhibit = Exhibit;
+                            Record("narration_wrap_up", wrapUp.Boundary, narration.Detail ? "detail" : "overview",
+                                audioSeconds: wrapUp.Remaining);
+                        }
+                        else EndNarration(decision.Reason);
+                    }
                     Record("exhibit_departed", decision.Reason);
                     if (engaged) VisitCompleted?.Invoke(Exhibit, "confirmed_departure");
                     Exhibit = -1;
@@ -165,7 +178,8 @@ namespace TempoGuide
                     else Record("narration_unavailable", explicitAction);
                     break;
                 case GuideCommand.Pause:
-                    if (narration.Pause()) Record("narration_pause", explicitAction);
+                    if (WrappingUp) EndNarration("user_pause_during_wrap_up");
+                    else if (narration.Pause()) Record("narration_pause", explicitAction);
                     SetCue(GuideAction.Silent, "user_pause");
                     break;
                 case GuideCommand.Resume:
@@ -247,9 +261,11 @@ namespace TempoGuide
         void EndNarration(string reason)
         {
             if (!Playing && !Paused) return;
-            Record("narration_end", reason, narration.Detail ? "detail" : "overview");
+            Record("narration_end", reason, narration.Detail ? "detail" : "overview",
+                exhibitOverride: WrappingUp ? (int?)wrappingExhibit : null);
             if (reason == "finished") Record("narration_completed", reason);
             narration.Stop();
+            wrappingExhibit = -1;
         }
 
         void ClearDirections(string reason)
@@ -275,15 +291,16 @@ namespace TempoGuide
             DisableVad("tour_ended");
         }
 
-        void Record(string kind, string reason = "", string value = "", string origin = "", string channel = "")
+        void Record(string kind, string reason = "", string value = "", string origin = "", string channel = "",
+            int? exhibitOverride = null, float audioSeconds = 0f)
         {
             bool userCommand = kind == "user_action";
             eventLog.Write(new StudyEvent
             {
                 kind = kind, origin = origin, channel = channel, context_valid = true,
-                exhibit_id = StudyEventLog.ExhibitId(Exhibit), navigation_target_id = StudyEventLog.ExhibitId(routeTarget),
-                audio_asset = kind == "narration_start" ? narration.Asset : "",
-                audio_seconds = kind == "narration_start" ? narration.Duration : 0f,
+                exhibit_id = StudyEventLog.ExhibitId(exhibitOverride ?? Exhibit), navigation_target_id = StudyEventLog.ExhibitId(routeTarget),
+                audio_asset = kind == "narration_start" || kind == "narration_wrap_up" ? narration.Asset : "",
+                audio_seconds = kind == "narration_start" ? narration.Duration : audioSeconds,
                 position = signals.Position, head_direction = signals.HeadDirection, distance_m = signals.Distance,
                 dwell_s = context.Dwell, speed_mps = signals.Speed, departure_s = context.AwayTime,
                 route_distance_m = signals.RouteDistance, voice_activity = signals.VoiceActivity,
@@ -305,6 +322,9 @@ namespace TempoGuide
     internal sealed class GuideInteractionManager
     {
         readonly AudioSource voice;
+        double fadeStart, scheduledStop;
+        float originalVolume;
+        bool fading;
         public bool Playing { get; private set; }
         public bool Paused { get; private set; }
         public bool Detail { get; private set; }
@@ -347,13 +367,39 @@ namespace TempoGuide
             return true;
         }
 
+        public NarrationWrapUp BeginWrapUp(float maximum)
+        {
+            if (!Playing || Finished || maximum <= 0f) return default;
+            float position = (float)voice.timeSamples / voice.clip.frequency;
+            var wrapUp = NarrationWrapUp.Plan(Asset, position, Duration, maximum);
+            if (wrapUp.Remaining <= 0f) return default;
+
+            fadeStart = AudioSettings.dspTime;
+            scheduledStop = fadeStart + wrapUp.Remaining;
+            if (wrapUp.Boundary != "clip_end") voice.SetScheduledEndTime(scheduledStop);
+            fading = wrapUp.Fade;
+            originalVolume = voice.volume;
+            return wrapUp;
+        }
+
+        public bool UpdateWrapUp()
+        {
+            if (Finished) return true;
+            double clock = AudioSettings.dspTime;
+            if (clock >= scheduledStop) return true;
+            if (fading) voice.volume = originalVolume * (1f - (float)((clock - fadeStart) / (scheduledStop - fadeStart)));
+            return false;
+        }
+
         public void Stop()
         {
             if (voice != null)
             {
                 voice.Stop();
                 voice.clip = null;
+                if (fading) voice.volume = originalVolume;
             }
+            fading = false;
             Playing = Paused = false;
             Caption = "";
         }

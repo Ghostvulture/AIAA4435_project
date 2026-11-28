@@ -1,6 +1,7 @@
 {
   "DirectionDwell": 3.0,
   "ConfirmedDeparture": 8.0,
+  "DepartureWrapUpMax": 2.0,
 
   "Proximity": 2.0,
   "ExitProximity": 2.4,

@@ -11,7 +11,8 @@ namespace TempoGuide
             {
                 CheckContextAndPreferences();
                 CheckNavigation();
-                Debug.Log("ADAPTIVE_POLICY_CHECK_OK: arrival, focus, social hysteresis, departure, navigation and preference scopes");
+                CheckWrapUp();
+                Debug.Log("ADAPTIVE_POLICY_CHECK_OK: arrival, focus, social hysteresis, departure, navigation, preferences and narration wrap-up");
                 return true;
             }
             catch (InvalidOperationException error)
@@ -111,6 +112,22 @@ namespace TempoGuide
             signals.RouteDistance = 7f;
             context = estimator.Estimate(signals, -1, 0, false, 1f);
             Require(context.Navigation == NavigationNeed.Normal, "progress clears navigation uncertainty");
+        }
+
+        static void CheckWrapUp()
+        {
+            var stops = new NarrationWrapUp.Stops { Sentence = new[] { 5f }, Pause = new[] { 4f } };
+            var sentence = NarrationWrapUp.Plan(stops, 3.25f, 12f, 2f);
+            Require(sentence.Boundary == "sentence_end" && Mathf.Approximately(sentence.Remaining, 1.75f),
+                "wrap-up prefers the sentence end within the time limit");
+            Require(NarrationWrapUp.Plan(stops, 3.25f, 12f, 1f).Boundary == "speech_pause",
+                "a nearby pause can finish a long sentence early");
+            Require(NarrationWrapUp.Plan(stops, 3.97f, 12f, 2f).Boundary == "speech_pause",
+                "an imminent pause can stop the transition to the next sentence");
+            var fade = NarrationWrapUp.Plan(stops, 7f, 12f, 2f);
+            Require(fade.Fade && Mathf.Approximately(fade.Remaining, 0.25f), "wrap-up fades when no suitable boundary is close");
+            Require(NarrationWrapUp.Plan(stops, 11.5f, 12f, 2f).Boundary == "clip_end", "the final phrase can reach the clip end");
+            Require(NarrationWrapUp.Plan(stops, 3.25f, 12f, 0f).Remaining == 0f, "zero wrap-up limit stops immediately");
         }
 
         static void Require(bool condition, string behavior)

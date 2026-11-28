@@ -16,6 +16,7 @@ namespace TempoGuide
         public float FocusedDwell = 8f;
         public float DepartureCandidate = 3f;
         public float ConfirmedDeparture = 8f;
+        public float DepartureWrapUpMax = 2f;
         public float NavigationWindow = 15f;
         public float NavigationProgress = 1.5f;
         public float RouteTurnAngle = 120f;

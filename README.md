@@ -20,6 +20,8 @@
 
 直接编辑 `Assets/StreamingAssets/TempoGuideAdaptiveTiming.json` 中的数字。每次开始 Adaptive 导览时重新读取，并把实际使用的参数写入本轮日志。试测中按 `F2` 返回 **Test mode** 后重新点 **Start test** 即可应用新值。缺少的字段取 `DesktopMuseumController` 的 **Adaptive Timing** 值。如果 JSON 格式或参数有误，启动界面会显示原因。新构建的 Windows 版可直接编辑 `AIAA4435_project_Data/StreamingAssets/TempoGuideAdaptiveTiming.json`。
 
+确认离开时，Adaptive 会优先在当前句尾结束正在播放的讲解。若句尾超出收尾时限，就在附近的自然停顿结束，或做约 0.25 秒的淡出。JSON 中的 `DepartureWrapUpMax` 决定确认离开后最多再播多少秒，默认 `2.0`。设为 `0` 时立即停播。`X` 仍立即停止。日志中的 `narration_wrap_up` 记录收尾方式及预计持续时间。
+
 麦克风默认关闭。**Enable voice activity detection** 可在本轮显式启用本地语音活动检测，使用约 1 秒的内存缓冲区。它只检测语音活动，日志只保留状态和时间。关闭功能、结束导览或切出应用时停止捕获。讲解播放和紧随其后的短窗口内，检测器丢弃采样以减小扬声器回授。普通走动与听讲解全程可在麦克风关闭时完成。
 
 ## Stage 3 试测与标注

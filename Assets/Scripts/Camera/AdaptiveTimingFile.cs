@@ -53,6 +53,8 @@ namespace TempoGuide
                 throw new JsonSerializationException("Use 0 <= DirectionDwell < FocusedDwell.");
             if (timing.DepartureCandidate <= 0f || timing.DepartureCandidate > timing.ConfirmedDeparture)
                 throw new JsonSerializationException("Use 0 < DepartureCandidate <= ConfirmedDeparture.");
+            if (timing.DepartureWrapUpMax < 0f)
+                throw new JsonSerializationException("DepartureWrapUpMax must be nonnegative.");
             if (timing.NavigationWindow <= 0f || timing.NavigationProgress <= 0f || timing.NavigationChanges < 1)
                 throw new JsonSerializationException("NavigationWindow and NavigationProgress must be positive, and NavigationChanges at least 1.");
             if (!IsAngle(timing.FacingAngle) || !IsAngle(timing.RouteTurnAngle) || !IsAngle(timing.ViewSweepAngle))

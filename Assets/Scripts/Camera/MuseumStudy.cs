@@ -123,6 +123,19 @@ public sealed class MuseumStudy : MonoBehaviour
     {
         yield return null;
         if (!AdaptivePolicyCheck.Run() || !AuditNarration()) { FinishTriggerCheck(1); yield break; }
+        // Verify that Unity's AudioSource reaches a scheduled sentence boundary in the actual clip.
+        if (!baselineNarration.Start(3, false)) { FinishTriggerCheck(1); yield break; }
+        yield return null;
+        voice.timeSamples = Mathf.RoundToInt(voice.clip.frequency * 4f);
+        var wrapUp = baselineNarration.BeginWrapUp(2f);
+        if (wrapUp.Boundary != "sentence_end" || !voice.isPlaying)
+        { Debug.LogError("Departure wrap-up did not schedule the sentence boundary"); FinishTriggerCheck(1); yield break; }
+        float wrapDeadline = Time.realtimeSinceStartup + 2.5f;
+        yield return new WaitUntil(() => baselineNarration.UpdateWrapUp() || Time.realtimeSinceStartup >= wrapDeadline);
+        if (!baselineNarration.UpdateWrapUp())
+        { Debug.LogError("Departure wrap-up exceeded the deadline"); FinishTriggerCheck(1); yield break; }
+        baselineNarration.Stop();
+        Debug.Log("STUDY_WRAP_UP_CHECK_OK: actual clip and scheduled sentence boundary");
         foreach (int group in new[]{1,2})
         foreach (Policy method in new[]{Policy.Reactive,Policy.Fixed,Policy.Adaptive})
         {
@@ -131,6 +144,7 @@ public sealed class MuseumStudy : MonoBehaviour
             BeginTest();
             if (stage != Stage.Tour)
             { Debug.LogError("Could not start " + method + " test: " + error); FinishTriggerCheck(1); yield break; }
+            Vector3 testStart = transform.position;
             visitor.enabled=false;
             if (DirectionsVisible) { Debug.LogError(method + " started with unsolicited arrows"); FinishTriggerCheck(1); yield break; }
             if (adaptive != null) UpdateAdaptive();
@@ -217,7 +231,18 @@ public sealed class MuseumStudy : MonoBehaviour
                     adaptive.Handle(GuideCommand.Overview);
                     if (!adaptive.Playing)
                     { Debug.LogError("A snoozed cue blocked explicitly requested narration"); FinishTriggerCheck(1); yield break; }
-                    adaptive.Handle(GuideCommand.Stop);
+                    if (!GetComponent<NavMeshAgent>().Warp(testStart))
+                    { Debug.LogError("No walkable position for the departure check"); FinishTriggerCheck(1); yield break; }
+                    float departureDeadline = Time.realtimeSinceStartup + adaptive.Timing.ConfirmedDeparture + 2f;
+                    yield return new WaitUntil(() => adaptive.Exhibit != index || Time.realtimeSinceStartup >= departureDeadline);
+                    if (adaptive.Exhibit == index || adaptive.Timing.DepartureWrapUpMax > 0f && !adaptive.WrappingUp)
+                    { Debug.LogError("Confirmed departure did not start wrapping up active narration"); FinishTriggerCheck(1); yield break; }
+                    if (adaptive.WrappingUp)
+                    {
+                        adaptive.Handle(GuideCommand.Stop);
+                        if (adaptive.Playing || adaptive.WrappingUp || voice.isPlaying)
+                        { Debug.LogError("Stop did not cancel a departure wrap-up"); FinishTriggerCheck(1); yield break; }
+                    }
                 }
             }
             EndTest();
@@ -954,7 +979,8 @@ public sealed class MuseumStudy : MonoBehaviour
             GUILayout.Label(visited.Count + "/3 visited" + (visited.Count == 3 ? "   F8: finish round" : ""));
             if (next >= 0) GUILayout.Label((DirectionsVisible ? "Follow the blue arrows to " : "Next artwork: ") + titles[next]);
             if (exhibit >= 0) GUILayout.Label(titles[exhibit]);
-            if (PlaybackPaused) GUILayout.Label("Narration paused");
+            if (adaptive?.WrappingUp == true) GUILayout.Label("Finishing narration…");
+            else if (PlaybackPaused) GUILayout.Label("Narration paused");
             string caption = adaptive?.Caption ?? baselineNarration.Caption;
             if (caption.Length > 0) GUILayout.Label(caption);
         }
