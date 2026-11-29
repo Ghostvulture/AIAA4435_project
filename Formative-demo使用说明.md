@@ -2,6 +2,23 @@
 
 依据仓库中的 `tempo_guide_formaltive_study.pdf`，本入口用于 Phase 1 的情境访谈。六个情境帮助研究者收集需求、解释和反例，再制定后续导览规则。参与者无需完成三轮作品参观，也无需按自动识别结果评分。
 
+## 从 GitHub 克隆并构建 Windows 程序
+
+准备 Git、Unity Hub 和 Unity **2022.3 LTS** 编辑器。仓库记录的版本为 **2022.3.62f3**。如果本机安装的是同一 LTS 版本的中国版 **2022.3.62f3c1**，Unity Hub 提示版本未安装时，选 **Choose another Editor version → 2022.3.62f3c1 → Open with… → Change version**。构建目标选择 **Windows 64 位**，在 Hub 的编辑器安装项里补齐缺少的 Windows 构建支持。
+
+1. 在 PowerShell 中克隆项目分支。
+
+   ```powershell
+   git clone --branch feature/tempo-guide-adaptive https://github.com/Ghostvulture/AIAA4435_project.git
+   cd AIAA4435_project
+   ```
+
+2. 用 **Unity Hub → Projects → Open** 选择刚克隆的 `AIAA4435_project` 根目录。使用上述兼容版本时，编辑器若弹出版本不匹配提示，点击 **Continue**。首次打开时保持联网，等 Unity 下载依赖并完成导入。访谈场景、配音和脚本均与项目一起克隆。运行访谈无须 Python 服务、OpenAI API 密钥或 VR 设备。
+3. 在编辑器菜单点击 **Museum → Build Windows Desktop**。脚本会打开 `Assets/Scenes/DesktopMuseum.unity`，构建到 `Builds/Windows/AIAA4435_project.exe`。如只想在编辑器试走，直接打开该场景、点击 **Play**，再点一下 **Game** 视图接收键盘输入。
+4. 构建结束后双击 `Builds/Windows/AIAA4435_project.exe`。需要在另一台 Windows 电脑上演示时，复制整个 `Builds/Windows`，包括 EXE、`AIAA4435_project_Data` 和同目录的 DLL。启动后按 **F2 → Formative interview → Open formative interview**。
+
+GitHub 克隆得到的是 Unity 源项目，EXE 由上述步骤生成。
+
 ## 研究流程
 
 邀请 6–8 名成人，兼顾参观习惯和 VR 使用经历。基础版约 19 分钟，详细追问可预留 25–30 分钟。每个情境先展示行为并停在决策时刻，主持人问自由问题并记录原话。之后展示不同 AI 反应，追问偏好、理由、可能的误判及反例。最后统一问控制方式、信号隐私、最好和最差介入时机，以及一条最重要的规则。
@@ -10,12 +27,12 @@
 
 ## 开始与操作
 
-1. 启动 `Builds/Windows/AIAA4435_project.exe`，按 F2，选择 **Formative interview**，再点 **Open formative interview**。
+1. 启动 `Builds/Windows/AIAA4435_project.exe`，按 **F2 → Formative interview → Open formative interview**。
 2. 输入 F001 等匿名编号，记录背景和访谈语言。取得参与与笔记记录同意后开始。外部录音另行征得同意并操作录音工具。
 3. 主持人点击“播放原始情境”。主持面板随即隐藏，镜头按预设路径运动后冻结。参与者此时看到纯场景或决策前的对话，不看到 Lost、Focused 等研究标签。
 4. 先让参与者回答，再接回屏幕，按 F2 打开笔记面板，记录自由回答。只有完整播放过情境且自由回答非空时，比较版本才可播放。
 5. 按面板排列的顺序展示各版本。不同 F 编号会轮换版本顺序。每个版本从同样的决策前情境重新演示，记录偏好及原因、线索的其他解释、修复建议和研究者备忘。记录三个必问问题并看过全部版本后进入下一情境。
-6. 六个情境后填写 X1–X4 和 W1–W2，点完成保存。准备下一位参与者时使用新编号。中途可以保存返回，下次用同一编号恢复。
+6. 六个情境后填写 X1–X4 和 W1–W2，点 **完成访谈并保存**。准备下一位参与者时使用新编号。中途点 **保存并返回 F2 设置**，下次输入同一编号并点 **恢复此编号的已有访谈**。
 
 F2 在播放时会中断当前演示并打开主持面板，该次播放记录为 interrupted，重新完整播放后才算展示完成。暂停回答阶段按 F2 可隐藏或显示笔记。主持面板只有一个窗口，请在打开之前接回屏幕或暂时停止屏幕共享，避免提前向参与者展示备选反应。
 
@@ -44,7 +61,7 @@ A–D 使用同一作品，情境可重播。E 使用通向该作品的可行走
 
 ## 文件和数据
 
-正式访谈写入 Unity 的 `Application.persistentDataPath/TempoGuide-Formative`。面板完成页显示完整路径。每个编号有 UTF-8 JSON 笔记、JSONL 事件记录和最近一次备份。自动回归测试写入 `TempoGuide-Formative-Test`。
+正式访谈写入 `%USERPROFILE%\AppData\LocalLow\DefaultCompany\CamLLM\TempoGuide-Formative`。可把路径粘贴到 Windows 文件资源管理器，或查看完成页显示的完整路径。每个编号会生成如 `F001.json` 的笔记、`F001.events.jsonl` 的播放记录及最近一次备份。回归测试数据写入 `TempoGuide-Formative-Test`。
 
 笔记保存背景、同意状态、访谈语言、版本展示顺序、自由回答、偏好与原因、线索解释、修复建议、研究者备忘及六个收尾回答。文本编辑后约两秒自动保存，也可立即保存。退出应用或切换窗口会尝试保存。恢复访谈会保留已有回答和顺序。
 
@@ -53,6 +70,16 @@ A–D 使用同一作品，情境可重播。E 使用通向该作品的可行走
 ## 验证和试用
 
 `-formative-check` 在独立 EXE 中依次播放六段原始情境和十六个反应版本，检查自由回答门控、未完成情境限制、顺序轮换和 JSON 保存。检查以三倍速度运行，测试数据标在独立文件夹；实际访谈按正常速度播放。
+
+从项目根目录运行以下命令。程序结束后，日志中应出现 `FORMATIVE_CHECK_OK`。
+
+```powershell
+$checkLog = Join-Path $env:TEMP 'TempoGuide-formative-check.log'
+$player = Start-Process '.\Builds\Windows\AIAA4435_project.exe' `
+  -ArgumentList ('-formative-check -logFile "{0}"' -f $checkLog) -Wait -PassThru
+Select-String -LiteralPath $checkLog -Pattern 'FORMATIVE_CHECK_OK|FORMATIVE_CHECK_FAILED'
+$player.ExitCode
+```
 
 开始招募前应由主持人完整试演一次，确认画面是否能让人理解行为、对话是否自然，以及是否来得及在 19 分钟内讨论。程序检查只能验证流程与资源，参与者是否觉得情境自然需要试访谈。
 

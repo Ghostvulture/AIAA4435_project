@@ -2,6 +2,8 @@
 
 基于 VirtuWander 的电脑端虚拟博物馆项目。
 
+从 GitHub 克隆后要运行六情境形成性访谈，请参照 [形成性访谈构建与操作手册](Formative-demo使用说明.md)。三条件正式实验的操作见 [正式实验手册](TempoGuide_Formal_Experiment_Guide.md)。
+
 ## 电脑端运行
 
 - 原项目版本：Unity 2022.3.0f1；本机安装版本：2022.3.62f3。
