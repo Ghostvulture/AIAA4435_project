@@ -20,9 +20,29 @@
 
 直接编辑 `Assets/StreamingAssets/TempoGuideAdaptiveTiming.json` 中的数字。每次开始 Adaptive 导览时重新读取，并把实际使用的参数写入本轮日志。试测中按 `F2` 返回 **Test mode** 后重新点 **Start test** 即可应用新值。缺少的字段取 `DesktopMuseumController` 的 **Adaptive Timing** 值。如果 JSON 格式或参数有误，启动界面会显示原因。新构建的 Windows 版可直接编辑 `AIAA4435_project_Data/StreamingAssets/TempoGuideAdaptiveTiming.json`。
 
-确认离开时，Adaptive 会优先在当前句尾结束正在播放的讲解。若句尾超出收尾时限，就在附近的自然停顿结束，或做约 0.25 秒的淡出。JSON 中的 `DepartureWrapUpMax` 决定确认离开后最多再播多少秒，默认 `2.0`。设为 `0` 时立即停播。`X` 仍立即停止。日志中的 `narration_wrap_up` 记录收尾方式及预计持续时间。
+确认离开时，Adaptive 会优先在当前句尾结束正在播放的讲解。若句尾超出收尾时限，就在附近的自然停顿结束，或做约 1 秒的淡出。JSON 中的 `DepartureWrapUpMax` 决定确认离开后最多再播多少秒，默认 `2.0`。设为 `0` 时立即停播。`X` 仍立即停止。日志中的 `narration_wrap_up` 记录收尾方式及预计持续时间。
 
 麦克风默认关闭。**Enable voice activity detection** 可在本轮显式启用本地语音活动检测，使用约 1 秒的内存缓冲区。它只检测语音活动，日志只保留状态和时间。关闭功能、结束导览或切出应用时停止捕获。讲解播放和紧随其后的短窗口内，检测器丢弃采样以减小扬声器回授。普通走动与听讲解全程可在麦克风关闭时完成。
+
+## 正式三条件实验
+
+用 `Museum > Build Windows Formal Study` 生成 `Builds/FormalStudy-v2/AIAA4435_project.exe`。运行后按 **F2 → Formal experiment**，按招募顺序使用匿名编号 `P001`、`P002` 等。先勾选 **Rehearse all three rounds with test data** 走一次同样的流程。
+
+1. 所有参与者先用同一幅练习画熟悉 Adaptive。按 **N** 找路，在画前停稳并面向作品约 3 秒，右侧会出现无声简介邀请。按 **E** 听英文简介，**R** 听细节，**P** 暂停或继续，**X** 停止。也可以全程安静看画。完成后按 **F8** 或 **Enter**，也可按 **Esc** 释放鼠标后点击 **Continue to Round 1**。
+2. 每轮显示三幅作品名单。任意顺序参观，可以回访。进入共同的看画区域后，停下来面向作品约 1 秒即可计为到访，也可按 **K** 明确标记安静到访。讲解与到访计数相互独立。**N** 显示到推荐作品的方向，抵达时箭头收起。
+3. 三轮各用一种策略和一套展品，由匿名编号自动配平。三种条件共用 **E/R/P/X/N/K** 和同一幅画的简介、细节、字幕与音量。Reactive 按需播放。Fixed 在区域内满 2 秒自动播一次简介。Adaptive 在稳定观看 3 秒后可提供无声简介提示，离开后按条件简短收尾。正式版采用单人协议，麦克风和主动迷路提示留在试测中。
+4. 参观三幅后按 **F8** 或 **Enter**，也可按 **Esc** 释放鼠标后点击 **Finish and answer questions**。提前按会提示还有几幅未到访。填写四项 1–7 分评分，包括使用导览看画时是否感到自在，再选择推荐作品并描述记得的细节。提交后进入下一轮。观察员可按 **F9** 插入时间标记。**Ctrl+F2** 打开中止确认，确认后用原编号重试同一轮。
+
+单测 Adaptive 可从 **F2 → Test mode → Set A → Adaptive → Start test** 进入，第一幅是《蒙娜丽莎》。默认参数下，播放中越过原画观看点 2 米又在 4 秒内返回，语音会继续。连续离开满 4 秒后，系统优先在接下来 2 秒内的句末或停顿处结束；没有合适停顿时淡出。三轮彩排界面显示本轮策略，P001 的第一轮是 Reactive。
+
+正式版参数随构建打包，源文件为 `Assets/Resources/TempoGuideFormalTiming.json`。正式日志位于 `%USERPROFILE%\AppData\LocalLow\DefaultCompany\CamLLM\TempoGuide\Formal-v1`，彩排位于 `TempoGuide-Test\Formal-v1`。提交后的日志名为 `P001-round-1.study.jsonl`。中断的尝试保留带 `.partial` 的原始日志。每轮记录版本、参数、到访、干预、实际播放秒数、评分和推荐理由。
+
+从项目根目录导出一轮一行的比较数据。新版日志标记为 `TempoGuide-formal-v2`，第四题导出为 `at_ease`。原有三题日志的 `at_ease` 留空。
+
+```powershell
+$runs = "$env:USERPROFILE\AppData\LocalLow\DefaultCompany\CamLLM\TempoGuide\Formal-v1"
+python Service/study_validation.py export $runs "$env:TEMP\tempoguide-rounds.csv"
+```
 
 ## Stage 3 试测与标注
 
@@ -44,7 +64,7 @@ python Service/study_validation.py template $run "$env:TEMP\annotations.csv"
 python Service/study_validation.py report $run "$env:TEMP\annotations.csv" --output "$env:TEMP\pilot-report.md"
 ```
 
-`.study.jsonl` 使用轮内时间，三种条件都记录提示、点播、导航和问卷结果，Adaptive 还记录情境和策略依据。旧 `.adaptive.jsonl` 与研究 CSV 可以保留用于历史分析。用 `Museum > Audit Study Narration` 查看各组音频长度，用 `Museum > Run Study Trigger Check` 或 `-study-trigger-check` 检查三条件的播放、导航、日志和相互冲突的情境。真实语音与环境噪声下的识别效果需要现场试测。
+`.study.jsonl` 使用轮内时间。Adaptive 还记录情境和策略依据。旧 `.adaptive.jsonl` 与研究 CSV 可以保留用于历史分析。用 `Museum > Audit Study Narration` 查看各组音频长度，用 `Museum > Run Study Trigger Check` 或 `-study-trigger-check` 验证练习、正式三轮、中断重试、共用导航和问卷提交。真实语音与环境噪声下的识别效果需要现场试测。
 
 当前音频审计中，A/B/C 三组简介总长为 69.83 / 81.95 / 70.92 秒，细节总长为 146.02 / 73.22 / 65.70 秒。正式实验若比较收听时长或内容记忆，应记录并纳入展品组差异。任意一个完整的六人分配区块里，每组展品与每种条件各配对两次。
 

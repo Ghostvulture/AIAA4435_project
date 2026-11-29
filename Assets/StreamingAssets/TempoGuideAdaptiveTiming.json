@@ -1,15 +1,15 @@
 {
   "DirectionDwell": 3.0,
-  "ConfirmedDeparture": 8.0,
+  "ConfirmedDeparture": 4.0,
   "DepartureWrapUpMax": 2.0,
 
-  "Proximity": 2.0,
-  "ExitProximity": 2.4,
+  "Proximity": 1.25,
+  "ExitProximity": 2.0,
   "FacingAngle": 35.0,
   "SettledSpeed": 0.25,
   "SpeedWindow": 0.35,
   "FocusedDwell": 8.0,
-  "DepartureCandidate": 3.0,
+  "DepartureCandidate": 2.0,
 
   "NavigationWindow": 15.0,
   "NavigationProgress": 1.5,

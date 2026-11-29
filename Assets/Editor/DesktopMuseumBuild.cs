@@ -20,7 +20,12 @@ public static class DesktopMuseumBuild
     }
 
     [MenuItem("Museum/Build Windows Desktop")]
-    public static void Build()
+    public static void Build() => BuildAt("Builds/Windows/AIAA4435_project.exe", BuildOptions.Development);
+
+    [MenuItem("Museum/Build Windows Formal Study")]
+    public static void BuildFormal() => BuildAt("Builds/FormalStudy-v2/AIAA4435_project.exe", BuildOptions.None);
+
+    static void BuildAt(string path, BuildOptions options)
     {
         var scene = EditorSceneManager.OpenScene("Assets/Scenes/DesktopMuseum.unity");
         if (Camera.main == null || UnityEngine.Object.FindObjectOfType<DesktopMuseumController>() == null)
@@ -36,9 +41,9 @@ public static class DesktopMuseumBuild
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
             scenes = new[] { "Assets/Scenes/DesktopMuseum.unity" },
-            locationPathName = "Builds/Windows/AIAA4435_project.exe",
+            locationPathName = path,
             target = BuildTarget.StandaloneWindows64,
-            options = BuildOptions.Development
+            options = options
         });
         if (report.summary.result != BuildResult.Succeeded)
             throw new Exception("Desktop build failed: " + report.summary.result);

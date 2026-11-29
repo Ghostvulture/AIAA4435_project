@@ -1,4 +1,6 @@
 {
+  "StudyPractice/intro": {"Sentence": [2.358, 4.225, 6.42], "Pause": []},
+  "StudyPractice/detail": {"Sentence": [1.576, 3.702, 5.559, 7.435, 9.371], "Pause": []},
   "0_intro":   { "Sentence": [5.19, 14.31], "Pause": [8.78, 18.62, 21.91] },
   "0_detail":  { "Sentence": [2.89, 13.92, 32.57], "Pause": [5.00, 8.99, 11.53, 12.89, 20.34, 26.63] },
   "1_intro":   { "Sentence": [], "Pause": [5.02, 20.60] },

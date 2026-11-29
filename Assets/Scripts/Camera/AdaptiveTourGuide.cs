@@ -12,23 +12,24 @@ namespace TempoGuide
         readonly LocalVoiceActivityDetector vad = new LocalVoiceActivityDetector();
         readonly GuideInteractionManager narration;
         readonly StudyEventLog eventLog;
+        readonly bool experimentalFeatures;
         VisitorSignals signals;
         VisitorContext context;
         GuideDecision decision;
         float now, nextSample, lastAudioAt = float.NegativeInfinity;
         int routeTarget = -1;
-        int wrappingExhibit = -1;
-        bool overviewOffered, detailPending, navigationOffered, engaged;
+        int narrationExhibit = -1;
+        float narrationAway;
+        bool overviewOffered, detailPending, navigationOffered;
         Receptivity receptivity;
 
         public AdaptiveTiming Timing { get; }
         public GuideAction Cue { get; private set; }
         public int Exhibit { get; private set; } = -1;
         public bool CanRequestExhibit => context.InViewingArea && !GuideOff;
-        public bool CanSkipExhibit => context.InViewingArea && Exhibit == routeTarget;
         public bool Playing => narration.Playing;
         public bool Paused => narration.Paused;
-        public bool WrappingUp => wrappingExhibit >= 0;
+        public bool WrappingUp { get; private set; }
         public bool Brief => preferences.Brief;
         public bool GuideOff => preferences.GlobalOff;
         public bool OptedOut => preferences.ExhibitOptedOut(Exhibit);
@@ -38,21 +39,20 @@ namespace TempoGuide
         public bool DirectionsVisible { get; private set; }
         public float SnoozeRemaining => Mathf.Max(0f, preferences.SnoozeUntil - now);
 
-        public event Action<int, string> VisitCompleted;
         public event Func<bool> DirectionsRequested;
         public event Action DirectionsCleared;
 
-        public AdaptiveTourGuide(AudioSource voice, Vector3 startPosition, AdaptiveTiming timing, StudyEventLog eventLog)
+        public AdaptiveTourGuide(AudioSource voice, Vector3 startPosition, AdaptiveTiming timing, StudyEventLog eventLog,
+            bool experimentalFeatures)
         {
             Timing = timing;
             sensors = new VisitorSensorManager(Timing, startPosition);
             estimator = new VisitorContextEstimator(Timing);
             narration = new GuideInteractionManager(voice);
             this.eventLog = eventLog;
+            this.experimentalFeatures = experimentalFeatures;
             now = Time.realtimeSinceStartup;
         }
-
-        public bool IsNear(Vector3 position, Vector3 anchor) => sensors.Distance(position, anchor) <= Timing.Proximity;
 
         public void Tick(Transform view, Vector3 position, int nearby, Vector3[] anchors, Vector3[] artworks,
             int nextExhibit, float time, float dt, GuideCommand? command = null)
@@ -61,16 +61,19 @@ namespace TempoGuide
             now = time;
             if (routeTarget != nextExhibit)
             {
+                ClearDirections("route_advanced");
                 routeTarget = nextExhibit;
                 navigationOffered = false;
-                ClearDirections("route_advanced");
                 if (Cue == GuideAction.OfferNavigation) SetCue(GuideAction.Silent, "new_route_leg");
             }
-            bool entered = Exhibit < 0 && nearby >= 0;
+            if (nearby >= 0 && nearby == routeTarget) ClearDirections("target_reached");
+            bool entered = nearby >= 0 && Exhibit != nearby;
             if (entered)
             {
+                SetCue(GuideAction.Silent, "entered_other_exhibit");
+                if (Exhibit >= 0) Record("exhibit_departed", "entered_other_exhibit");
                 Exhibit = nearby;
-                overviewOffered = detailPending = engaged = false;
+                overviewOffered = detailPending = false;
                 receptivity = Receptivity.Unknown;
             }
 
@@ -82,19 +85,13 @@ namespace TempoGuide
                 routeTarget >= 0 ? anchors[routeTarget] : (Vector3?)null, voiceActivity, dt);
             var previous = context;
             context = estimator.Estimate(signals, Exhibit, routeTarget, vad.Enabled, dt);
-            engaged |= context.Settled;
+            if (!experimentalFeatures) context.Navigation = NavigationNeed.Normal;
             if (vadWasEnabled && !vad.Enabled) Record("vad_unavailable");
             if (entered) Record("exhibit_entered", "entered_viewing_area");
 
             // A command sampled this frame precedes an inferred intervention.
             if (command.HasValue) Handle(command.Value);
-            if (WrappingUp && narration.UpdateWrapUp()) EndNarration("confirmed_departure");
-            if (!WrappingUp && narration.Finished && context.Departure != DepartureStatus.Left)
-            {
-                detailPending = !narration.Detail;
-                EndNarration("finished");
-                VisitCompleted?.Invoke(Exhibit, "narration_finished");
-            }
+            UpdateNarration(position, anchors, dt);
 
             var nextDecision = policy.Decide(context, preferences, Exhibit, now, Playing, Paused,
                 overviewOffered, detailPending, navigationOffered, DirectionsVisible);
@@ -111,25 +108,39 @@ namespace TempoGuide
             ApplyDecision();
         }
 
+        // Track departure from the artwork that owns the audio even if the visitor
+        // briefly enters another viewing zone. Explicit playback requests still take priority.
+        void UpdateNarration(Vector3 position, Vector3[] anchors, float dt)
+        {
+            if (narrationExhibit < 0) return;
+            if (WrappingUp)
+            {
+                if (narration.UpdateWrapUp()) EndNarration("confirmed_departure");
+                return;
+            }
+            if (narration.Finished)
+            {
+                detailPending = !narration.Detail && Exhibit == narrationExhibit && context.InViewingArea;
+                EndNarration("finished");
+                return;
+            }
+            narrationAway = sensors.Distance(position, anchors[narrationExhibit]) > Timing.ExitProximity
+                ? narrationAway + dt : 0f;
+            if (narrationAway < Timing.ConfirmedDeparture) return;
+            var wrapUp = narration.BeginWrapUp(Timing.DepartureWrapUpMax);
+            if (wrapUp.Remaining <= 0f) { EndNarration("confirmed_departure"); return; }
+            WrappingUp = true;
+            Record("narration_wrap_up", wrapUp.Boundary, narration.Detail ? "detail" : "overview",
+                exhibitOverride: narrationExhibit, audioSeconds: wrapUp.Remaining);
+        }
+
         void ApplyDecision()
         {
             switch (decision.Action)
             {
                 case GuideAction.Stop:
                     SetCue(GuideAction.Silent, decision.Reason);
-                    if (!WrappingUp)
-                    {
-                        var wrapUp = narration.BeginWrapUp(Timing.DepartureWrapUpMax);
-                        if (wrapUp.Remaining > 0f)
-                        {
-                            wrappingExhibit = Exhibit;
-                            Record("narration_wrap_up", wrapUp.Boundary, narration.Detail ? "detail" : "overview",
-                                audioSeconds: wrapUp.Remaining);
-                        }
-                        else EndNarration(decision.Reason);
-                    }
                     Record("exhibit_departed", decision.Reason);
-                    if (engaged) VisitCompleted?.Invoke(Exhibit, "confirmed_departure");
                     Exhibit = -1;
                     break;
                 case GuideAction.OfferOverview:
@@ -166,12 +177,13 @@ namespace TempoGuide
                     SetCue(GuideAction.Silent, "accepted_exhibit_guidance");
                     overviewOffered = true;
                     detailPending = false;
-                    engaged = true;
                     receptivity = Receptivity.OptIn;
                     EndNarration("replaced_by_request");
                     bool detail = command == GuideCommand.Detail && !Brief;
                     if (narration.Start(Exhibit, detail))
                     {
+                        narrationExhibit = Exhibit;
+                        narrationAway = 0f;
                         lastAudioAt = now;
                         Record("narration_start", explicitAction, detail ? "detail" : "overview", "request", "speech");
                     }
@@ -187,6 +199,7 @@ namespace TempoGuide
                     break;
                 case GuideCommand.Stop:
                     EndNarration("user_stop");
+                    if (context.InViewingArea) overviewOffered = true;
                     detailPending = false;
                     SetCue(GuideAction.Silent, "user_stop");
                     break;
@@ -204,7 +217,7 @@ namespace TempoGuide
                 case GuideCommand.ExhibitOptOut:
                     if (Exhibit < 0) break;
                     preferences.OptOut(Exhibit);
-                    EndNarration("exhibit_opt_out");
+                    if (experimentalFeatures) EndNarration("exhibit_opt_out");
                     detailPending = false;
                     SetCue(GuideAction.Silent, "exhibit_opt_out");
                     Record("preference_changed", explicitAction, "exhibit");
@@ -234,14 +247,14 @@ namespace TempoGuide
                     ClearDirections("user_request");
                     break;
                 case GuideCommand.SkipExhibit:
-                    if (!CanSkipExhibit) break;
+                    if (!context.InViewingArea) break;
                     EndNarration("user_skip");
                     overviewOffered = true;
                     detailPending = false;
                     SetCue(GuideAction.Silent, "user_skip");
-                    VisitCompleted?.Invoke(Exhibit, "user_skip");
                     break;
                 case GuideCommand.EnableVad:
+                    if (!experimentalFeatures) break;
                     Record(vad.Start(now) ? "vad_enabled" : "vad_unavailable", explicitAction);
                     break;
                 case GuideCommand.DisableVad:
@@ -262,10 +275,11 @@ namespace TempoGuide
         {
             if (!Playing && !Paused) return;
             Record("narration_end", reason, narration.Detail ? "detail" : "overview",
-                exhibitOverride: WrappingUp ? (int?)wrappingExhibit : null);
-            if (reason == "finished") Record("narration_completed", reason);
+                exhibitOverride: narrationExhibit, playedSeconds: narration.PlayedSeconds);
+            if (reason == "finished") Record("narration_completed", reason, exhibitOverride: narrationExhibit);
             narration.Stop();
-            wrappingExhibit = -1;
+            narrationExhibit = -1;
+            WrappingUp = false;
         }
 
         void ClearDirections(string reason)
@@ -275,6 +289,8 @@ namespace TempoGuide
             DirectionsCleared?.Invoke();
             Record("navigation_hidden", reason);
         }
+
+        public void HideDirections(string reason) => ClearDirections(reason);
 
         public void DisableVad(string reason)
         {
@@ -292,15 +308,17 @@ namespace TempoGuide
         }
 
         void Record(string kind, string reason = "", string value = "", string origin = "", string channel = "",
-            int? exhibitOverride = null, float audioSeconds = 0f)
+            int? exhibitOverride = null, float audioSeconds = 0f, float playedSeconds = 0f)
         {
+            if (eventLog == null) return; // Familiarization uses the same policy without collecting participant data.
             bool userCommand = kind == "user_action";
             eventLog.Write(new StudyEvent
             {
                 kind = kind, origin = origin, channel = channel, context_valid = true,
                 exhibit_id = StudyEventLog.ExhibitId(exhibitOverride ?? Exhibit), navigation_target_id = StudyEventLog.ExhibitId(routeTarget),
-                audio_asset = kind == "narration_start" || kind == "narration_wrap_up" ? narration.Asset : "",
+                audio_asset = kind == "narration_start" || kind == "narration_wrap_up" || kind == "narration_end" ? narration.Asset : "",
                 audio_seconds = kind == "narration_start" ? narration.Duration : audioSeconds,
+                played_seconds = playedSeconds,
                 position = signals.Position, head_direction = signals.HeadDirection, distance_m = signals.Distance,
                 dwell_s = context.Dwell, speed_mps = signals.Speed, departure_s = context.AwayTime,
                 route_distance_m = signals.RouteDistance, voice_activity = signals.VoiceActivity,
@@ -323,6 +341,7 @@ namespace TempoGuide
     {
         readonly AudioSource voice;
         double fadeStart, scheduledStop;
+        double played, resumedAt;
         float originalVolume;
         bool fading;
         public bool Playing { get; private set; }
@@ -332,10 +351,20 @@ namespace TempoGuide
         public string Caption { get; private set; } = "";
         public string Asset { get; private set; } = "";
         public float Duration => voice.clip != null ? voice.clip.length : 0f;
+        public float PlayedSeconds
+        {
+            get
+            {
+                double end = scheduledStop > 0 ? Math.Min(scheduledStop, AudioSettings.dspTime) : AudioSettings.dspTime;
+                return Mathf.Clamp((float)(played + (Playing ? Math.Max(0, end - resumedAt) : 0)), 0f, Duration);
+            }
+        }
 
         public GuideInteractionManager(AudioSource voice) => this.voice = voice;
 
-        public static string ResourceKey(int exhibit, bool detail) => $"StudyNarration/{exhibit}_{(detail ? "detail" : "intro")}";
+        public static string ResourceKey(int exhibit, bool detail) => exhibit == 9
+            ? $"StudyPractice/{(detail ? "detail" : "intro")}"
+            : $"StudyNarration/{exhibit}_{(detail ? "detail" : "intro")}";
 
         public bool Start(int exhibit, bool detail)
         {
@@ -344,6 +373,8 @@ namespace TempoGuide
             if (voice.clip == null) return false;
             Caption = Resources.Load<TextAsset>(Asset + "_script")?.text.Trim() ?? "";
             Detail = detail;
+            played = 0;
+            resumedAt = AudioSettings.dspTime;
             voice.Play();
             Playing = true;
             return true;
@@ -352,6 +383,7 @@ namespace TempoGuide
         public bool Pause()
         {
             if (!Playing || Finished) return false;
+            played = PlayedSeconds;
             voice.Pause();
             Playing = false;
             Paused = true;
@@ -361,6 +393,7 @@ namespace TempoGuide
         public bool Resume()
         {
             if (!Paused) return false;
+            resumedAt = AudioSettings.dspTime;
             voice.UnPause();
             Paused = false;
             Playing = true;
@@ -400,6 +433,7 @@ namespace TempoGuide
                 if (fading) voice.volume = originalVolume;
             }
             fading = false;
+            scheduledStop = 0;
             Playing = Paused = false;
             Caption = "";
         }

@@ -227,7 +227,10 @@ def report(events, annotations):
     ]
     rated = [event for event in events if event["kind"] == "ratings"]
     if rated:
-        lines.extend([f"Survey ratings (disruption / helpfulness / control): `{rated[-1]['value']}`", ""])
+        labels = "disruption / timely help / control"
+        if len(rated[-1].get("ratings", [])) == 4:
+            labels += " / felt at ease"
+        lines.extend([f"Survey ratings ({labels}): `{rated[-1]['value']}`", ""])
 
     unwanted = []
     assessed = 0
@@ -305,12 +308,18 @@ def main(argv=None):
     compare.add_argument("log", type=Path)
     compare.add_argument("annotations", type=Path)
     compare.add_argument("--output", type=Path)
+    export = commands.add_parser("export", help="summarize completed formal rounds for paired analysis")
+    export.add_argument("folder", type=Path, help="TempoGuide/Formal-v1 folder")
+    export.add_argument("output", type=Path)
     args = parser.parse_args(argv)
     try:
-        events = read_events(args.log)
-        if args.command == "template":
+        if args.command == "export":
+            export_rounds(args.folder, args.output)
+        elif args.command == "template":
+            events = read_events(args.log)
             make_template(events, args.output)
         else:
+            events = read_events(args.log)
             result = report(events, read_annotations(args.annotations, events))
             if args.output:
                 with args.output.open("x", encoding="utf-8") as stream:
@@ -321,6 +330,45 @@ def main(argv=None):
         print(f"TempoGuide: {error}", file=sys.stderr)
         return 1
     return 0
+
+
+def export_rounds(folder, output):
+    rows = []
+    for path in sorted(folder.glob("P*-round-?.study.jsonl")):
+        events = read_events(path)
+        initial, final = events[0], events[-1]
+        if initial.get("run_mode") != "formal":
+            continue
+        ended = tour_end(events)
+        ratings = final.get("ratings", [])
+        expected_ratings = 4 if initial.get("protocol") == "TempoGuide-formal-v2" else 3
+        if (ended["kind"] != "tour_end" or ended.get("reason") != "round_end" or
+                final["kind"] != "ratings" or len(ratings) != expected_ratings or any(score not in range(1, 8) for score in ratings)):
+            raise ValueError(f"{path.name}: a committed round must contain an end event and {expected_ratings} ratings")
+        visited = {e["exhibit_id"] for e in events if e["kind"] == "visited"}
+        if len(visited) != 3:
+            raise ValueError(f"{path.name}: expected three unique exhibit visits")
+        rows.append({
+            **{key: initial[key] for key in ("participant", "round", "condition", "exhibit_set", "protocol", "build_id", "run_id")},
+            "tour_s": round(ended["time_s"], 3),
+            "disruption": ratings[0], "timely_help": ratings[1], "agency": ratings[2],
+            "at_ease": ratings[3] if len(ratings) == 4 else None,
+            "automatic_speech": sum(e["kind"] == "narration_start" and e.get("origin") == "automatic" for e in events),
+            "silent_cues": sum(e["kind"] == "cue_shown" and e.get("origin") == "automatic" for e in events),
+            "requested_narrations": sum(e["kind"] == "narration_start" and e.get("origin") == "request" for e in events),
+            "directions_shown": sum(e["kind"] == "navigation_shown" for e in events),
+            "stops": sum(e["kind"] == "user_action" and e.get("user_action") == "Stop" for e in events),
+            "listening_s": round(sum(e["played_seconds"] for e in events if e["kind"] == "narration_end"), 3),
+            "focus_losses": sum(e["kind"] == "window_unfocused" for e in events),
+            "recommended_exhibit": final["recommended_exhibit_id"], "reported_detail": final["recall_detail"],
+        })
+    if not rows:
+        raise ValueError("no completed formal rounds were found")
+    rows.sort(key=lambda row: (int(row["participant"][1:]), row["round"]))
+    with output.open("x", newline="", encoding="utf-8-sig") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 if __name__ == "__main__":

@@ -10,33 +10,39 @@ public sealed class MuseumStudy : MonoBehaviour
 #if UNITY_EDITOR
     public const string TriggerCheckSessionKey = "TempoGuide.RunStudyTriggerCheck";
 #endif
-    enum Stage { Walk, Setup, Tour, Survey, Saved }
+    enum Stage { Walk, Setup, Briefing, Tour, Survey, Saved, Abort }
     enum Policy { Reactive, Fixed, Adaptive }
     // Camera viewing anchors and yaw from Demo/Museum.cs, grouped by exhibit set.
     readonly Vector2[] points = { new Vector2(-40,0), new Vector2(-140,0), new Vector2(-49,-64),
         new Vector2(-150,-122), new Vector2(-261,-56), new Vector2(-171,-107),
-        new Vector2(-130,-107), new Vector2(-248,67.5f), new Vector2(-238,-68) };
-    readonly float[] yaw = { -90,90,180,180,-120,-120,120,0,180 };
+        new Vector2(-130,-107), new Vector2(-248,67.5f), new Vector2(-238,-68), new Vector2(-39,60) };
+    readonly float[] yaw = { -90,90,180,180,-120,-120,120,0,180,60 };
     readonly string[] titles = { "Mona Lisa","The Last Supper","The Great Wave","The Scream",
-        "Guernica","Impression, Sunrise","Wheatfield with Crows","The Birth of Venus","Travelers Among Mountains and Streams" };
+        "Guernica","Impression, Sunrise","Wheatfield with Crows","The Birth of Venus","Travelers Among Mountains and Streams","Practice artwork" };
     static readonly int[,] orders = { {0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0} };
     static readonly int[] firstSets = {2,1,2,1,0,0};
     readonly HashSet<int> visited = new HashSet<int>();
-    static readonly int[,] tourOrder = { {0,1,2}, {3,5,4}, {6,7,8} };
-    int set, round, sequence, stationIndex;
-    int next => stationIndex < 3 ? tourOrder[set,stationIndex] : -1;
+    static readonly int[][] tourOrder = { new[]{0,1,2}, new[]{3,5,4}, new[]{6,7,8}, new[]{9} };
+    int set, round, sequence, participantNumber, practiceFor;
+    int[] Artworks => tourOrder[practice ? 3 : set];
+    int next => NextArtwork();
     int setupTab, testSet, testPolicy;
-    bool testing;
-    readonly int[] paintingIds = {0,1,13,3,6,5,4,7,9};
-    readonly Vector3[] centers = new Vector3[9];
-    readonly Vector3[] viewingAnchors = new Vector3[9];
+    bool testing, practice, rehearsal, practicedInRehearsal, tourEnded, ratingsWritten, finishRequestedEarly;
+    Stage abortFrom;
+    readonly int[] paintingIds = {0,1,13,3,6,5,4,7,9,8};
+    readonly Vector3[] centers = new Vector3[10];
+    readonly Vector3[] viewingAnchors = new Vector3[10];
     GameObject signs, arrows;
-    string studyFile;
+    string formalFolder, completedFile, eventFile, lastSavedLog, verificationFolder;
+    string DataFolder => verificationFolder ?? Application.persistentDataPath;
+    string recall = "";
+    int recommended = -1;
     Vector3 Point(int index) => new Vector3(points[index].x, startPosition.y, points[index].y);
     Vector3 Facing(int index) => Quaternion.Euler(0,yaw[index],0) * Vector3.forward;
-    readonly string[] questions = { "The guide interrupted what I wanted to do.",
-        "I could get guidance when I wanted it.", "I could control when to listen and when to look quietly." };
-    readonly int[] answers = { 0, 0, 0 };
+    static readonly string[] questions = { "The guide interrupted what I wanted to do.",
+        "I could get guidance when I wanted it.", "I could control when to listen and when to look quietly.",
+        "I felt at ease viewing the artworks with this guide." };
+    readonly int[] answers = new int[questions.Length];
     readonly HashSet<int> introduced = new HashSet<int>();
     DesktopMuseumController visitor;
     AdaptiveTourGuide adaptive;
@@ -50,14 +56,23 @@ public sealed class MuseumStudy : MonoBehaviour
     int exhibit = -1;
     int markerCount;
     GuideCommand? panelCommand;
-    float entered;
-    bool tourEnded;
+    float entered, contactDwell, nextBaselineSample;
+    VisitorSensorManager contactSensors;
+    AdaptiveTiming activeTiming;
+    string baselineDecision;
     Vector3 startPosition;
     Material markerMaterial;
     Mesh markerMesh;
     float floorHeight;
-    const float TriggerRadius = 12f;
+    const float VisitDwell = 1f;
     const float FixedDelay = 2f;
+    const string FormalProtocol = "TempoGuide-formal-v2";
+
+    int NextArtwork()
+    {
+        foreach (int index in Artworks) if (!visited.Contains(index)) return index;
+        return -1;
+    }
     bool PlaybackPaused => adaptive?.Paused ?? baselineNarration.Paused;
     bool PlaybackActive => adaptive?.Playing ?? baselineNarration.Playing;
     bool DirectionsVisible => arrows != null;
@@ -93,8 +108,9 @@ public sealed class MuseumStudy : MonoBehaviour
             for (set = 0; set < 3; set++)
             {
                 if (!PlaceAtStart()) throw new Exception("No safe start for set " + set);
+                visited.Clear();
                 signs = new GameObject("Study route");
-                for (stationIndex = 0; stationIndex < 3; stationIndex++)
+                foreach (int index in Artworks)
                 {
                     DrawRoute();
                     if (arrows.transform.childCount == 0) throw new Exception("Missing route: " + titles[next]);
@@ -108,9 +124,9 @@ public sealed class MuseumStudy : MonoBehaviour
                     }
                     if (!NavMesh.SamplePosition(Point(next),out var hit,12,NavMesh.AllAreas) ||
                         !GetComponent<NavMeshAgent>().Warp(hit.position)) throw new Exception("Unreachable " + titles[next]);
+                    visited.Add(index);
                 }
-                signs.SetActive(false);
-                Destroy(signs);
+                ClearTourRoute();
                 GetComponent<NavMeshAgent>().Warp(startPosition);
             }
             Debug.Log("STUDY_CHECK_OK: nine route legs, three safe starts, eighteen narration pairs");
@@ -136,153 +152,225 @@ public sealed class MuseumStudy : MonoBehaviour
         { Debug.LogError("Departure wrap-up exceeded the deadline"); FinishTriggerCheck(1); yield break; }
         baselineNarration.Stop();
         Debug.Log("STUDY_WRAP_UP_CHECK_OK: actual clip and scheduled sentence boundary");
-        foreach (int group in new[]{1,2})
-        foreach (Policy method in new[]{Policy.Reactive,Policy.Fixed,Policy.Adaptive})
+        verificationFolder = Path.Combine(Path.GetTempPath(), "TempoGuide-check-" + Guid.NewGuid().ToString("N"));
+        participant = "P001";
+        rehearsal = true;
+        Begin();
+        if (!Check(stage == Stage.Tour && practice && studyEvents == null, "practice is independent of formal data")) yield break;
+        visitor.enabled = false;
+        Vector3 practiceStart = transform.position;
+        yield return null;
+        HandleTourCommand(GuideCommand.RequestNavigation);
+        if (!Check(DirectionsVisible && LookAtArtwork(9), "practice route and artwork are reachable")) yield break;
+        float cueDeadline = Time.realtimeSinceStartup + activeTiming.DirectionDwell + 4f;
+        yield return new WaitUntil(() => adaptive.Cue == GuideAction.OfferOverview || Time.realtimeSinceStartup >= cueDeadline);
+        if (!Check(adaptive.Cue == GuideAction.OfferOverview && !voice.isPlaying, "practice gives a silent overview offer")) yield break;
+        HandleTourCommand(GuideCommand.Detail);
+        yield return null;
+        if (!Check(voice.isPlaying && GetComponent<NavMeshAgent>().Warp(practiceStart), "practice detail plays before departure")) yield break;
+        float beforeLeaving = voice.time;
+        yield return new WaitForSecondsRealtime(activeTiming.DepartureCandidate + 0.2f);
+        if (!Check(voice.isPlaying && voice.time > beforeLeaving && !adaptive.WrappingUp && LookAtArtwork(9),
+            "practice keeps playing throughout a brief departure")) yield break;
+        yield return null;
+        if (!Check(voice.isPlaying && voice.time > beforeLeaving, "returning preserves practice playback position")) yield break;
+        HandleTourCommand(GuideCommand.Overview);
+        yield return null;
+        if (!Check(GetComponent<NavMeshAgent>().Warp(practiceStart), "can leave the practice artwork again")) yield break;
+        float departureDeadline = Time.realtimeSinceStartup + activeTiming.ConfirmedDeparture + 1f;
+        yield return new WaitUntil(() => adaptive.WrappingUp || Time.realtimeSinceStartup >= departureDeadline);
+        if (!Check(adaptive.WrappingUp, "sustained practice departure begins a wrap-up")) yield break;
+        float stopDeadline = Time.realtimeSinceStartup + activeTiming.DepartureWrapUpMax + 0.5f;
+        yield return new WaitUntil(() => !adaptive.Playing || Time.realtimeSinceStartup >= stopDeadline);
+        if (!Check(!adaptive.Playing && !voice.isPlaying && LookAtArtwork(9), "practice completes its wrap-up within the time limit")) yield break;
+        yield return null;
+        HandleTourCommand(GuideCommand.SkipExhibit);
+        RequestTourFinish("F8");
+        if (!Check(stage == Stage.Briefing && !practice && round == 0, "practice leads to the first briefing")) yield break;
+
+        StartRoute();
+        string aborted = eventFile;
+        AbortRound("verification_abort");
+        Begin();
+        if (!Check(stage == Stage.Briefing && round == 0 && File.Exists(aborted) && !File.Exists(completedFile),
+            "an aborted attempt leaves the assigned round available")) yield break;
+
+        foreach (Policy method in new[] { Policy.Reactive, Policy.Fixed, Policy.Adaptive })
         {
-            testSet=group;
-            testPolicy=(int)method;
-            BeginTest();
-            if (stage != Stage.Tour)
-            { Debug.LogError("Could not start " + method + " test: " + error); FinishTriggerCheck(1); yield break; }
-            Vector3 testStart = transform.position;
-            visitor.enabled=false;
-            if (DirectionsVisible) { Debug.LogError(method + " started with unsolicited arrows"); FinishTriggerCheck(1); yield break; }
-            if (adaptive != null) UpdateAdaptive();
+            if (!Check(stage == Stage.Briefing && policy == method, "assigned policy " + method)) yield break;
+            StartRoute();
+            if (!Check(stage == Stage.Tour && !DirectionsVisible, "round starts without arrows")) yield break;
+            RequestTourFinish("F8");
+            if (!Check(stage == Stage.Tour && finishRequestedEarly && !tourEnded,
+                "early F8 stays in the tour and displays what to do")) yield break;
+            visitor.enabled = false;
+            yield return null;
             MarkObservation();
             HandleTourCommand(GuideCommand.RequestNavigation);
-            if (!DirectionsVisible || arrows.transform.childCount == 0)
-            { Debug.LogError(method + " did not show directions on request"); FinishTriggerCheck(1); yield break; }
-            HandleTourCommand(GuideCommand.HideNavigation);
-            for (int station=0;station<3;station++)
+            if (!Check(DirectionsVisible && arrows.transform.childCount > 0, method + " has on-request directions")) yield break;
+            int first = Artworks[0];
+            int second = Artworks[1];
+            int third = Artworks[2];
+
+            // Go to the second artwork first and use the same contact check under every policy.
+            if (!Check(LookAtArtwork(second), "can reach an out-of-order artwork")) yield break;
+            float timeout = Time.realtimeSinceStartup + 6f;
+            yield return new WaitUntil(() => visited.Contains(second) || Time.realtimeSinceStartup >= timeout);
+            if (!Check(visited.SetEquals(new[] { second }) && exhibit == second && next == first,
+                method + " counts quiet viewing in any order")) yield break;
+
+            if (method == Policy.Adaptive)
             {
-                int index=tourOrder[group,station];
-                if (!NavMesh.SamplePosition(FloorTarget(index),out var hit,12,NavMesh.AllAreas) ||
-                    !GetComponent<NavMeshAgent>().Warp(hit.position))
-                { Debug.LogError("No walkable test position for " + titles[index]); FinishTriggerCheck(1); yield break; }
-                Camera.main.transform.LookAt(centers[index]);
-                if (method == Policy.Adaptive && station > 0)
-                {
-                    if (station == 1)
-                    {
-                        yield return new WaitForSecondsRealtime(adaptive.Timing.DepartureCandidate * 0.5f);
-                        if (!adaptive.Paused)
-                        { Debug.LogError("A brief excursion discarded paused narration"); FinishTriggerCheck(1); yield break; }
-                    }
-                    float expires = Time.realtimeSinceStartup + adaptive.Timing.ConfirmedDeparture + 2f;
-                    yield return new WaitUntil(() => adaptive.Exhibit == index || Time.realtimeSinceStartup >= expires);
-                    if (adaptive.Paused || adaptive.Playing)
-                    { Debug.LogError("Confirmed departure kept the previous narration"); FinishTriggerCheck(1); yield break; }
-                }
-                yield return new WaitForSeconds(0.5f);
-                if (visited.Contains(index) || exhibit!=index) { Debug.LogError("Premature visit or missed entry: "+titles[index]); FinishTriggerCheck(1); yield break; }
-                if (method == Policy.Adaptive)
-                {
-                    float expires = Time.realtimeSinceStartup + adaptive.Timing.DirectionDwell + 4f;
-                    yield return new WaitUntil(() => adaptive.Cue == GuideAction.OfferOverview || Time.realtimeSinceStartup >= expires);
-                    if (voice.isPlaying || adaptive.Cue != GuideAction.OfferOverview)
-                    { Debug.LogError("Expected a silent overview offer for " + titles[index]); FinishTriggerCheck(1); yield break; }
-                    if (station == 0)
-                    {
-                        yield return new WaitForSecondsRealtime(adaptive.Timing.FocusedDwell - adaptive.Timing.DirectionDwell + 0.25f);
-                        if (voice.isPlaying || adaptive.Cue != GuideAction.Silent)
-                        { Debug.LogError("Focused viewing did not return to silence"); FinishTriggerCheck(1); yield break; }
-                    }
-                    adaptive.Handle(GuideCommand.Overview);
-                    yield return null;
-                    adaptive.Handle(GuideCommand.Pause);
-                    yield return null;
-                    if (!adaptive.Paused || voice.isPlaying)
-                    { Debug.LogError("Adaptive pause did not preserve the interaction"); FinishTriggerCheck(1); yield break; }
-                    adaptive.Handle(GuideCommand.Resume);
-                    yield return null;
-                }
-                else
-                {
-                    yield return new WaitForSecondsRealtime(FixedDelay + 0.5f);
-                    if (method == Policy.Reactive)
-                    {
-                        if (voice.isPlaying) { Debug.LogError("Reactive played before a request"); FinishTriggerCheck(1); yield break; }
-                        HandleTourCommand(GuideCommand.Overview);
-                        yield return null;
-                    }
-                }
-                if (!voice.isPlaying || visited.Contains(index)) { Debug.LogError("Playback failed: "+titles[index]+" "+method); FinishTriggerCheck(1); yield break; }
-                voice.time=voice.clip.length-0.25f;
-                yield return new WaitForSeconds(1);
-                if (!visited.Contains(index) || stationIndex!=station+1) { Debug.LogError("Completion failed: "+titles[index]); FinishTriggerCheck(1); yield break; }
-                if (method != Policy.Adaptive) continue;
-                if (adaptive.Cue != GuideAction.OfferDetail || voice.isPlaying)
-                { Debug.LogError("Overview completion did not leave an optional silent detail offer"); FinishTriggerCheck(1); yield break; }
-                adaptive.Handle(GuideCommand.Detail);
-                yield return null;
-                if (station == 0)
-                {
-                    adaptive.Handle(GuideCommand.Pause);
-                    if (!adaptive.Paused)
-                    { Debug.LogError("Could not pause detail before departure"); FinishTriggerCheck(1); yield break; }
-                    continue;
-                }
-                adaptive.Handle(GuideCommand.Stop);
-                if (adaptive.Playing || adaptive.Paused || voice.isPlaying)
-                { Debug.LogError("Stop left a live narration"); FinishTriggerCheck(1); yield break; }
-                if (station == 2)
-                {
-                    adaptive.Handle(GuideCommand.Snooze);
-                    adaptive.Handle(GuideCommand.Overview);
-                    if (!adaptive.Playing)
-                    { Debug.LogError("A snoozed cue blocked explicitly requested narration"); FinishTriggerCheck(1); yield break; }
-                    if (!GetComponent<NavMeshAgent>().Warp(testStart))
-                    { Debug.LogError("No walkable position for the departure check"); FinishTriggerCheck(1); yield break; }
-                    float departureDeadline = Time.realtimeSinceStartup + adaptive.Timing.ConfirmedDeparture + 2f;
-                    yield return new WaitUntil(() => adaptive.Exhibit != index || Time.realtimeSinceStartup >= departureDeadline);
-                    if (adaptive.Exhibit == index || adaptive.Timing.DepartureWrapUpMax > 0f && !adaptive.WrappingUp)
-                    { Debug.LogError("Confirmed departure did not start wrapping up active narration"); FinishTriggerCheck(1); yield break; }
-                    if (adaptive.WrappingUp)
-                    {
-                        adaptive.Handle(GuideCommand.Stop);
-                        if (adaptive.Playing || adaptive.WrappingUp || voice.isPlaying)
-                        { Debug.LogError("Stop did not cancel a departure wrap-up"); FinishTriggerCheck(1); yield break; }
-                    }
-                }
+                timeout = Time.realtimeSinceStartup + activeTiming.DirectionDwell + 2f;
+                yield return new WaitUntil(() => adaptive.Cue == GuideAction.OfferOverview || Time.realtimeSinceStartup >= timeout);
+                if (!Check(adaptive.Cue == GuideAction.OfferOverview && !voice.isPlaying,
+                    "Adaptive offers a silent overview after settled viewing")) yield break;
             }
-            EndTest();
-            if (stage!=Stage.Setup || setupTab!=1 || !CheckStudyEvents(lastTestLog, method))
-            { Debug.LogError("Study did not return to test setup"); FinishTriggerCheck(1); yield break; }
+            else
+            {
+                yield return new WaitForSecondsRealtime(FixedDelay + 0.2f);
+                if (!Check(voice.isPlaying == (method == Policy.Fixed), method + " has the assigned auto-play behavior")) yield break;
+            }
+
+            HandleTourCommand(GuideCommand.Detail);
+            yield return null;
+            HandleTourCommand(GuideCommand.Pause);
+            if (!Check(PlaybackPaused && !voice.isPlaying, method + " pauses a requested detail")) yield break;
+            if (method == Policy.Adaptive)
+            {
+                if (!Check(LookAtArtwork(first), "can briefly enter a different exhibit")) yield break;
+                yield return new WaitForSecondsRealtime(0.2f);
+                if (!Check(LookAtArtwork(second), "can return before confirmed departure")) yield break;
+                yield return null;
+                if (!Check(PlaybackPaused, "Adaptive keeps a paused clip during a brief excursion")) yield break;
+            }
+            HandleTourCommand(GuideCommand.Resume);
+            yield return null;
+            if (!Check(voice.isPlaying, method + " resumes the requested clip")) yield break;
+            if (method == Policy.Adaptive)
+            {
+                if (!Check(LookAtArtwork(first), "can enter a different viewing zone while the old clip plays")) yield break;
+                timeout = Time.realtimeSinceStartup + activeTiming.ConfirmedDeparture + 2f;
+                yield return new WaitUntil(() => adaptive.WrappingUp || Time.realtimeSinceStartup >= timeout);
+                if (!Check(adaptive.WrappingUp, "Adaptive starts a bounded wrap-up after sustained departure")) yield break;
+                HandleTourCommand(GuideCommand.Stop);
+            }
+            else HandleTourCommand(GuideCommand.Stop);
+            if (!Check(!PlaybackActive && !PlaybackPaused, method + " stops playback immediately on request")) yield break;
+
+            if (!Check(LookAtArtwork(first), "can reach the default route target")) yield break;
+            yield return null;
+            if (!Check(!DirectionsVisible && exhibit == first, method + " hides directions on target arrival")) yield break;
+            HandleTourCommand(GuideCommand.SkipExhibit);
+            if (!Check(visited.Contains(first) && LookAtArtwork(second), "quiet visit and revisit are available")) yield break;
+            yield return null;
+            HandleTourCommand(GuideCommand.Overview);
+            yield return null;
+            if (!Check(voice.isPlaying && exhibit == second && LookAtArtwork(third), "can request an overview on revisit")) yield break;
+            yield return null;
+            HandleTourCommand(GuideCommand.SkipExhibit);
+            RequestTourFinish(method == Policy.Fixed ? "Enter" : "F8");
+            if (!Check(stage == Stage.Survey && visited.Count == 3, "three visits unlock the survey")) yield break;
+            SaveRound();
+            if (!Check(!File.Exists(completedFile), "incomplete survey cannot commit a round")) yield break;
+            recall = "A verification response";
+            recommended = second;
+            for (int i = 0; i < answers.Length - 1; i++) answers[i] = i + 4;
+            SaveRound();
+            if (!Check(stage == Stage.Survey && !File.Exists(completedFile),
+                "leaving only the at-ease question blank prevents submission")) yield break;
+            answers[answers.Length - 1] = 7;
+            SaveRound();
+            if (!Check(stage == Stage.Saved && !File.Exists(eventFile) && CheckStudyEvents(lastSavedLog, method),
+                "ratings and study events are committed together for " + method)) yield break;
+            if (round < 2) Begin();
         }
-        Debug.Log("TRIGGER_CHECK_OK: three conditions, six stations across six sessions, shared navigation and event logs");
+        Begin();
+        if (!Check(round == 3 && error.Contains("complete"), "three completed logs prevent a duplicate round")) yield break;
+        testSet = 0;
+        testPolicy = (int)Policy.Adaptive;
+        BeginTest();
+        visitor.enabled = false;
+        if (!Check(stage == Stage.Tour && LookAtArtwork(0), "Test mode reaches the Mona Lisa in set A")) yield break;
+        cueDeadline = Time.realtimeSinceStartup + activeTiming.DirectionDwell + 4f;
+        yield return new WaitUntil(() => adaptive.Cue == GuideAction.OfferOverview || Time.realtimeSinceStartup >= cueDeadline);
+        if (!Check(adaptive.Cue == GuideAction.OfferOverview && !voice.isPlaying, "Test A first artwork shows the silent invitation")) yield break;
+        HandleTourCommand(GuideCommand.Overview);
+        yield return null;
+        if (!Check(voice.isPlaying && voice.clip == Resources.Load<AudioClip>("StudyNarration/0_intro") &&
+            LookAtArtwork(1), "Test A first artwork plays its own overview")) yield break;
+        beforeLeaving = voice.time;
+        yield return new WaitForSecondsRealtime(activeTiming.DepartureCandidate + 0.2f);
+        if (!Check(voice.isPlaying && voice.time > beforeLeaving && !adaptive.WrappingUp && LookAtArtwork(0),
+            "Test A preserves the overview across a brief visit to another artwork")) yield break;
+        yield return null;
+        if (!Check(voice.isPlaying && LookAtArtwork(1), "Test A continues from the same playback position on return")) yield break;
+        departureDeadline = Time.realtimeSinceStartup + activeTiming.ConfirmedDeparture + 1f;
+        yield return new WaitUntil(() => adaptive.WrappingUp || Time.realtimeSinceStartup >= departureDeadline);
+        if (!Check(adaptive.WrappingUp, "Test A confirms sustained departure before wrapping up")) yield break;
+        stopDeadline = Time.realtimeSinceStartup + activeTiming.DepartureWrapUpMax + 0.5f;
+        yield return new WaitUntil(() => !adaptive.Playing || Time.realtimeSinceStartup >= stopDeadline);
+        if (!Check(!adaptive.Playing && !voice.isPlaying, "Test A finishes the overview wrap-up")) yield break;
+        RequestTourFinish("F8");
+        if (!Check(stage == Stage.Setup && setupTab == 1 && lastTestLog == eventFile,
+            "F8 returns Test mode to setup and preserves its log")) yield break;
+        Debug.Log("TRIGGER_CHECK_OK: practice and Test A silent offers, brief departures and completed wrap-ups, three assigned policies, navigation and surveys");
+        Debug.Log("STUDY_VERIFICATION_DATA " + verificationFolder);
         FinishTriggerCheck(0);
+    }
+
+    static bool Check(bool passed, string requirement)
+    {
+        if (passed) return true;
+        Debug.LogError("STUDY_CHECK_FAILED: " + requirement);
+        FinishTriggerCheck(1);
+        return false;
+    }
+
+    bool LookAtArtwork(int index)
+    {
+        if (!NavMesh.SamplePosition(FloorTarget(index), out var hit, 12, NavMesh.AllAreas) ||
+            contactSensors.Distance(hit.position, viewingAnchors[index]) > activeTiming.Proximity ||
+            !GetComponent<NavMeshAgent>().Warp(hit.position)) return false;
+        visitorView.LookAt(centers[index]);
+        return true;
     }
 
     static bool CheckStudyEvents(string file, Policy method)
     {
-        bool marker = false, navigation = false, ended = false;
-        int ownPlayback = 0, spontaneousPlayback = 0, id = 0;
+        if (!File.Exists(file)) return false;
+        bool marker = false, navigation = false, ended = false, ratings = false, heardAudio = false;
+        int ownPlayback = 0, spontaneousPlayback = 0, visits = 0, id = 0;
         double lastTime = 0;
         foreach (string line in File.ReadLines(file))
         {
             var row = JsonUtility.FromJson<StudyEvent>(line);
-            if (row.event_id != ++id || row.time_s < lastTime || row.condition != method.ToString()) return false;
+            if (row.event_id != ++id || row.time_s < lastTime || row.condition != method.ToString() || row.run_mode != "rehearsal") return false;
             lastTime = row.time_s;
             marker |= row.kind == "observer_marker";
             navigation |= row.kind == "navigation_shown" && row.origin == "request";
-            ended |= row.kind == "tour_end";
+            ended |= row.kind == "tour_end" && row.reason == "round_end";
+            if (row.kind == "visited") visits++;
+            if (row.kind == "ratings")
+                ratings = ended && row.protocol == FormalProtocol && row.ratings.Length == questions.Length &&
+                    row.ratings[questions.Length - 1] == 7 && row.recall_detail.Length > 0;
+            if (row.kind == "narration_end") heardAudio |= row.played_seconds > 0f;
             if (row.kind != "narration_start") continue;
             if (row.audio_seconds <= 0 || string.IsNullOrEmpty(row.audio_asset)) return false;
             if (row.origin == "automatic") spontaneousPlayback++;
             else if (row.origin == "request") ownPlayback++;
         }
-        return marker && navigation && ended && (method == Policy.Fixed ? spontaneousPlayback == 3 && ownPlayback == 0 :
-            spontaneousPlayback == 0 && ownPlayback >= 3);
+        return marker && navigation && visits == 3 && ratings && heardAudio && ownPlayback >= 2 &&
+            spontaneousPlayback == (method == Policy.Fixed ? 1 : 0);
     }
 
     public static bool AuditNarration()
     {
-        for (int group = 0; group < tourOrder.GetLength(0); group++)
+        for (int group = 0; group < tourOrder.Length; group++)
         {
             float overview = 0, detail = 0;
-            for (int station = 0; station < tourOrder.GetLength(1); station++)
+            foreach (int index in tourOrder[group])
             {
-                int index = tourOrder[group, station];
                 foreach (bool isDetail in new[] { false, true })
                 {
                     string key = GuideInteractionManager.ResourceKey(index, isDetail);
@@ -298,9 +386,9 @@ public sealed class MuseumStudy : MonoBehaviour
                     Debug.Log(FormattableString.Invariant($"STUDY_CLIP {key} {audio.length:F2}s"));
                 }
             }
-            Debug.Log(FormattableString.Invariant($"STUDY_NARRATION_SET {(char)('A' + group)} overview={overview:F2}s detail={detail:F2}s"));
+            Debug.Log(FormattableString.Invariant($"STUDY_NARRATION_SET {(group == 3 ? 'P' : (char)('A' + group))} overview={overview:F2}s detail={detail:F2}s"));
         }
-        Debug.Log("STUDY_NARRATION_AUDIT_OK: shared assets for all conditions, nine artworks and eighteen clips");
+        Debug.Log("STUDY_NARRATION_AUDIT_OK: shared assets for all conditions, nine artworks and practice");
         return true;
     }
 
@@ -321,125 +409,178 @@ public sealed class MuseumStudy : MonoBehaviour
         Cursor.visible = !visitor.enabled;
     }
 
+    static bool IsFileError(Exception error) => error is IOException || error is UnauthorizedAccessException;
+
     void Begin()
     {
-        if (!System.Text.RegularExpressions.Regex.IsMatch(participant, @"\A[Pp]?[0-9]{1,8}\z"))
+        if (!System.Text.RegularExpressions.Regex.IsMatch(participant, @"\A[Pp]?[0-9]{1,8}\z") ||
+            !int.TryParse(participant.TrimStart('P','p'), out int number) || number < 1)
         { error = "Enter a sequential anonymous code such as P001."; return; }
-        if (!int.TryParse(participant.TrimStart('P','p'), out int number) || number < 1)
-        { error = "Use a sequential participant code, for example P001."; return; }
         participant = "P" + number.ToString("D3");
+        participantNumber = number;
         sequence = (number - 1) % 6;
-        var folder = Path.Combine(Application.persistentDataPath, "TempoGuide");
-        Directory.CreateDirectory(folder);
-        studyFile = Path.Combine(folder, participant + "-completed.txt");
-        round = File.Exists(studyFile) ? File.ReadAllLines(studyFile).Length : 0;
-        if (round >= 3) { error = "All three rounds are complete for this participant."; return; }
-        // Rotate sets independently across the six order rows and across blocks.
-        set = (round + firstSets[sequence] + (number - 1) / 6) % 3;
-        policy = (Policy)orders[sequence,round];
+        formalFolder = Path.Combine(DataFolder, rehearsal ? "TempoGuide-Test" : "TempoGuide", "Formal-v1");
         testing = false;
-        StartRoute(folder);
+        practice = false;
+        try
+        {
+            Directory.CreateDirectory(formalFolder);
+            for (round = 0; round < 3; round++)
+            {
+                completedFile = Path.Combine(formalFolder, $"{participant}-round-{round + 1}.study.jsonl");
+                if (!File.Exists(completedFile)) break;
+            }
+            if (round >= 3) { error = "All three rounds are complete for this participant."; return; }
+            // Each six-participant block balances both the condition orders and artwork sets.
+            set = (round + firstSets[sequence] + (number - 1) / 6) % 3;
+            policy = (Policy)orders[sequence, round];
+            error = "";
+            if (round == 0 && (practiceFor != number || practicedInRehearsal != rehearsal))
+            {
+                practice = true;
+                StartRoute();
+            }
+            else Panel(Stage.Briefing);
+        }
+        catch (Exception failure) when (IsFileError(failure)) { error = failure.Message; }
     }
 
     void BeginTest()
     {
         testing = true;
+        practice = false;
         set = testSet;
         policy = (Policy)testPolicy;
         round = 0;
-        string folder = Path.Combine(Application.persistentDataPath, "TempoGuide-Test");
-        Directory.CreateDirectory(folder);
-        StartRoute(folder);
+        StartRoute();
     }
 
-    void StartRoute(string folder)
+    static AdaptiveTiming LoadFormalTiming() =>
+        AdaptiveTimingFile.Apply(Resources.Load<TextAsset>("TempoGuideFormalTiming")?.text ??
+            throw new IOException("The packaged formal timing configuration is missing."), new AdaptiveTiming());
+
+    void StartRoute()
     {
-        AdaptiveTiming timing = null;
-        if (policy == Policy.Adaptive)
+        try
         {
-            try
+            activeTiming = testing
+                ? AdaptiveTimingFile.Load(Path.Combine(Application.streamingAssetsPath, AdaptiveTimingFile.FileName), visitor.GuideTiming)
+                : LoadFormalTiming();
+            visited.Clear();
+            if (!PlaceAtStart()) { error = "The start of this route is unavailable."; return; }
+
+            studyEvents = null;
+            path = "";
+            eventFile = "";
+            if (!practice)
             {
-                string timingPath = Path.Combine(Application.streamingAssetsPath, AdaptiveTimingFile.FileName);
-                timing = AdaptiveTimingFile.Load(timingPath, visitor.GuideTiming);
+                string folder = testing ? Path.Combine(DataFolder, "TempoGuide-Test") : formalFolder;
+                Directory.CreateDirectory(folder);
+                string id = Guid.NewGuid().ToString("N");
+                eventFile = Path.Combine(folder, testing ? id + ".study.jsonl" : $"{participant}-round-{round + 1}-{id}.partial.study.jsonl");
+                studyEvents = new StudyEventLog(eventFile, testing ? "TEST" : participant, policy.ToString(),
+                    ((char)('A' + set)).ToString(), round + 1, testing ? "test" : rehearsal ? "rehearsal" : "formal",
+                    testing ? "" : FormalProtocol);
+                if (testing)
+                {
+                    path = Path.Combine(folder, id + ".csv");
+                    File.WriteAllText(path, "participant,round,set,policy,time_s,event,exhibit,value\n");
+                }
             }
-            catch (Exception failure) when (failure is IOException || failure is UnauthorizedAccessException ||
-                failure is Newtonsoft.Json.JsonException || failure is OverflowException)
+
+            introduced.Clear();
+            Array.Clear(answers, 0, answers.Length);
+            exhibit = -1;
+            recommended = -1;
+            recall = "";
+            contactDwell = 0f;
+            nextBaselineSample = 0;
+            baselineDecision = null;
+            contactSensors = new VisitorSensorManager(activeTiming, transform.position);
+            markerCount = 0;
+            tourEnded = ratingsWritten = finishRequestedEarly = false;
+            error = "";
+
+            string timing = JsonUtility.ToJson(activeTiming);
+            string configuration = testing && policy == Policy.Adaptive ? timing :
+                FormattableString.Invariant($@"{{""timing"":{timing},""fixed_delay_s"":{FixedDelay},
+                    ""visit_dwell_s"":{VisitDwell},""proactive_navigation"":{(testing ? "true" : "false")},
+                    ""vad_available"":{(testing && policy == Policy.Adaptive ? "true" : "false")}}}");
+            RecordStudy("tour_start", value: configuration);
+            if (studyEvents?.Failed == true) { error = "The study log could not be created."; return; }
+            Log("round_start");
+            signs = new GameObject("Study route");
+            if (practice || policy == Policy.Adaptive)
             {
-                error = AdaptiveTimingFile.FileName + ": " + failure.Message;
-                Debug.LogWarning(error);
-                return;
+                adaptive = new AdaptiveTourGuide(voice, transform.position, activeTiming, studyEvents, testing);
+                adaptive.DirectionsRequested += DrawRoute;
+                adaptive.DirectionsCleared += ClearRoute;
             }
+            Panel(Stage.Tour);
         }
-
-        visited.Clear();
-        stationIndex = 0;
-        if (!PlaceAtStart()) { error = "The start of this route is unavailable."; return; }
-        path = Path.Combine(folder, Guid.NewGuid().ToString("N") + ".csv");
-        File.WriteAllText(path, "participant,round,set,policy,time_s,event,exhibit,value\n");
-        introduced.Clear();
-        Array.Clear(answers, 0, answers.Length);
-        exhibit = -1;
-        markerCount = 0;
-        tourEnded = false;
-        error = "";
-
-        studyEvents = new StudyEventLog(Path.ChangeExtension(path, ".study.jsonl"), testing ? "TEST" : participant,
-            policy.ToString(), ((char)('A' + set)).ToString(), round + 1);
-        string configuration = timing != null ? JsonUtility.ToJson(timing) :
-            policy == Policy.Fixed ? "{\"fixed_delay_s\":" + FixedDelay.ToString(System.Globalization.CultureInfo.InvariantCulture) + "}" : "{}";
-        RecordStudy("tour_start", value: configuration);
-        Log("round_start");
-        Panel(Stage.Tour);
-        signs = new GameObject("Study route");
-        if (timing != null)
+        catch (Exception failure) when (IsFileError(failure) || failure is Newtonsoft.Json.JsonException || failure is OverflowException)
         {
-            adaptive = new AdaptiveTourGuide(voice, transform.position, timing, studyEvents);
-            adaptive.VisitCompleted += CompleteStop;
-            adaptive.DirectionsRequested += DrawRoute;
-            adaptive.DirectionsCleared += ClearRoute;
+            error = failure.Message;
+            Debug.LogWarning(error);
         }
     }
 
     void RecordStudy(string kind, string reason = "", string value = "", string origin = "", string channel = "",
-        string userAction = "", string audioAsset = "", float audioSeconds = 0f)
+        string userAction = "", string audioAsset = "", float audioSeconds = 0f, float playedSeconds = 0f,
+        int? exhibitOverride = null, int? targetOverride = null)
     {
         studyEvents?.Write(new StudyEvent
         {
             kind = kind, reason = reason, value = value, origin = origin, channel = channel, user_action = userAction,
-            exhibit_id = StudyEventLog.ExhibitId(exhibit), navigation_target_id = StudyEventLog.ExhibitId(next),
-            audio_asset = audioAsset, audio_seconds = audioSeconds, position = transform.position,
+            exhibit_id = StudyEventLog.ExhibitId(exhibitOverride ?? exhibit),
+            navigation_target_id = StudyEventLog.ExhibitId(targetOverride ?? next),
+            audio_asset = audioAsset, audio_seconds = audioSeconds, played_seconds = playedSeconds, position = transform.position,
             head_direction = visitorView != null ? visitorView.forward : Vector3.zero, paused = PlaybackPaused
         });
     }
 
     void Log(string kind, string value = "")
     {
-        File.AppendAllText(path, string.Join(",", testing ? "TEST" : participant, (round+1).ToString(), ((char)(65+set)).ToString(), policy.ToString(),
-            Time.realtimeSinceStartup.ToString("F3", System.Globalization.CultureInfo.InvariantCulture),
-            kind, exhibit.ToString(), value) + "\n");
+        if (path.Length == 0) return;
+        try
+        {
+            File.AppendAllText(path, string.Join(",", "TEST", (round + 1).ToString(), ((char)('A' + set)).ToString(), policy.ToString(),
+                Time.realtimeSinceStartup.ToString("F3", System.Globalization.CultureInfo.InvariantCulture),
+                kind, exhibit.ToString(), value) + "\n");
+        }
+        catch (Exception failure) when (IsFileError(failure))
+        {
+            Debug.LogWarning(failure.Message);
+            path = "";
+        }
     }
 
-    void CompleteStop(string reason) => CompleteStop(exhibit, reason);
-
-    void CompleteStop(int index, string reason)
+    void CompleteStop(string reason)
     {
-        if (next < 0 || index != next || !visited.Add(index)) return;
-        exhibit = index;
+        int previousTarget = next;
+        if (exhibit < 0 || !visited.Add(exhibit)) return;
+        if (previousTarget == exhibit && adaptive == null) HideBaselineDirections("target_reached", previousTarget);
         Log("visited", reason);
         RecordStudy("visited", reason);
-        if (adaptive == null) HideBaselineDirections("route_advanced");
-        stationIndex++;
     }
 
     void EndTest()
     {
         FinishTour("test_end");
         Log("test_end");
-        lastTestLog = Path.ChangeExtension(path, ".study.jsonl");
-        Destroy(signs);
-        arrows = null;
+        lastTestLog = eventFile;
+        ClearTourRoute();
         setupTab = 1;
         Panel(Stage.Setup);
+    }
+
+    void ClearTourRoute()
+    {
+        ClearRoute();
+        if (signs == null) return;
+        signs.SetActive(false);
+        Destroy(signs);
+        signs = null;
     }
 
     void EndGuide(string reason)
@@ -451,21 +592,79 @@ public sealed class MuseumStudy : MonoBehaviour
 
     void FinishTour(string reason)
     {
-        if (studyEvents == null || tourEnded) return;
+        if (tourEnded) return;
         if (adaptive == null) HideBaselineDirections(reason);
         EndGuide(reason);
         RecordStudy("tour_end", reason);
         tourEnded = true;
     }
 
+    bool CanFinishRound => !testing && visited.Count == Artworks.Length;
+
+    void RequestTourFinish(string control)
+    {
+        if (stage != Stage.Tour) return;
+        if (!testing && !CanFinishRound) { finishRequestedEarly = true; return; }
+        RecordStudy("user_action", userAction: "FinishRound", value: control);
+        if (testing) { EndTest(); return; }
+        FinishTour(practice ? "practice_end" : "round_end");
+        ClearTourRoute();
+        if (practice)
+        {
+            practiceFor = participantNumber;
+            practicedInRehearsal = rehearsal;
+            practice = false;
+            Panel(Stage.Briefing);
+        }
+        else Panel(Stage.Survey);
+    }
+
+    bool SurveyComplete => recommended >= 0 && !string.IsNullOrWhiteSpace(recall) && Array.TrueForAll(answers, n => n > 0);
+
+    void SaveRound()
+    {
+        if (!SurveyComplete) return;
+        if (studyEvents == null || studyEvents.Failed)
+        { error = "A log write failed. Use Ctrl+F2 to end this attempt and restart the assigned round."; return; }
+        if (!ratingsWritten)
+        {
+            ratingsWritten = studyEvents.Write(new StudyEvent
+            {
+                kind = "ratings", value = string.Join("|", answers), ratings = answers,
+                recommended_exhibit_id = StudyEventLog.ExhibitId(recommended), recall_detail = recall.Trim()
+            });
+            if (!ratingsWritten) { error = "Could not write the ratings to this attempt."; return; }
+        }
+        try
+        {
+            File.Move(eventFile, completedFile);
+            lastSavedLog = completedFile;
+            error = "";
+            Panel(Stage.Saved);
+        }
+        catch (Exception failure) when (IsFileError(failure)) { error = "The round could not be committed: " + failure.Message; }
+    }
+
+    void AbortRound(string reason)
+    {
+        AudioListener.pause = false;
+        if (tourEnded) RecordStudy("round_aborted", reason);
+        else FinishTour(reason);
+        ClearTourRoute();
+        practice = false;
+        error = "The attempt ended. The same assigned round is available from setup.";
+        Panel(Stage.Setup);
+    }
+
     void StopVoice(string reason)
     {
         if (!baselineNarration.Playing && !baselineNarration.Paused) return;
         string level = baselineNarration.Detail ? "detail" : "overview";
-        baselineNarration.Stop();
         Log("narration_end", reason);
-        RecordStudy("narration_end", reason, level);
+        RecordStudy("narration_end", reason, level, audioAsset: baselineNarration.Asset,
+            playedSeconds: baselineNarration.PlayedSeconds);
         if (reason == "finished") RecordStudy("narration_completed", reason, level);
+        baselineNarration.Stop();
     }
 
     void Speak(bool detail, string origin)
@@ -487,24 +686,24 @@ public sealed class MuseumStudy : MonoBehaviour
     void Update()
     {
         if (stage == Stage.Walk && Input.GetKeyDown(KeyCode.F2)) Panel(Stage.Setup);
+        if (!testing && (stage == Stage.Tour || stage == Stage.Survey) &&
+            (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) && Input.GetKeyDown(KeyCode.F2))
+        {
+            abortFrom = stage;
+            AudioListener.pause = stage == Stage.Tour;
+            Panel(Stage.Abort);
+            return;
+        }
         if (stage != Stage.Tour) return;
-        if (testing && (Input.GetKeyDown(KeyCode.F2) || Input.GetKeyDown(KeyCode.F8))) { EndTest(); return; }
-        if (Input.GetKeyDown(KeyCode.F8) && visited.Count == 3)
-        {
-            FinishTour("round_end");
-            Log("tour_end");
-            Destroy(signs);
-            Panel(Stage.Survey);
-            return;
-        }
-        if (Input.GetKeyDown(KeyCode.F9)) MarkObservation();
+        if (studyEvents?.Failed == true) { AbortRound("logging_failed"); return; }
+        if (!practice && Input.GetKeyDown(KeyCode.F9)) MarkObservation();
+        UpdateExhibit();
         var command = ReadTourCommand();
-        if (adaptive != null)
-        {
-            UpdateAdaptive(command);
-            return;
-        }
-        UpdateBaseline(command);
+        if (adaptive != null) UpdateAdaptive(command);
+        else UpdateBaseline(command);
+        if (Input.GetKeyDown(KeyCode.F8)) RequestTourFinish("F8");
+        else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) RequestTourFinish("Enter");
+        else if (testing && Input.GetKeyDown(KeyCode.F2)) RequestTourFinish("F2");
     }
 
     void MarkObservation()
@@ -524,113 +723,124 @@ public sealed class MuseumStudy : MonoBehaviour
         return null;
     }
 
-    void UpdateBaseline(GuideCommand? command)
+    void UpdateExhibit()
     {
-        var position = new Vector2(transform.position.x, transform.position.z);
         int nearest = -1;
-        float distance = TriggerRadius;
-        for (int i = set * 3; i < set * 3 + 3; i++)
+        float distance = activeTiming.Proximity;
+        foreach (int index in Artworks)
         {
-            if (i != next && i != exhibit) continue;
-            float d = Vector2.Distance(position, points[i]);
-            if (d < distance) { nearest = i; distance = d; }
+            float d = contactSensors.Distance(transform.position, viewingAnchors[index]);
+            if (d > distance || (nearest >= 0 && d == distance)) continue;
+            nearest = index;
+            distance = d;
         }
         if (nearest != exhibit)
         {
-            if (exhibit >= 0 && (baselineNarration.Playing || baselineNarration.Paused)) CompleteStop("left_after_narration_started");
-            StopVoice("left_zone");
-            if (exhibit >= 0) { Log("exit"); RecordStudy("exhibit_departed", "left_zone"); }
+            if (exhibit >= 0)
+            {
+                if (adaptive == null) StopVoice("left_zone");
+                Log("exit");
+                RecordStudy("viewing_zone_exit");
+                if (adaptive == null) RecordStudy("exhibit_departed", "left_zone");
+            }
             exhibit = nearest;
-            entered = Time.time;
+            entered = Time.realtimeSinceStartup;
+            contactDwell = 0f;
             if (exhibit >= 0)
             {
                 Log("enter", titles[exhibit].Replace(",", ""));
-                RecordStudy("exhibit_entered");
+                RecordStudy("viewing_zone_enter");
+                if (adaptive == null) RecordStudy("exhibit_entered", "entered_viewing_area");
+                if (exhibit == next && DirectionsVisible)
+                {
+                    if (adaptive == null) HideBaselineDirections("target_reached");
+                    else adaptive.HideDirections("target_reached");
+                }
             }
         }
+
+        var signals = contactSensors.Sample(visitorView, transform.position, exhibit < 0 ? (Vector3?)null : viewingAnchors[exhibit],
+            exhibit < 0 ? Vector3.zero : centers[exhibit], null, false, Mathf.Max(Time.unscaledDeltaTime, 0.0001f));
+        contactDwell = signals.FacingExhibit && signals.Speed <= activeTiming.SettledSpeed ? contactDwell + Time.unscaledDeltaTime : 0f;
+        if (contactDwell >= VisitDwell) CompleteStop("viewing_contact");
+    }
+
+    void UpdateBaseline(GuideCommand? command)
+    {
         if (command.HasValue) HandleTourCommand(command.Value);
-        if (exhibit < 0) return;
-        if (baselineNarration.Finished)
+        if (baselineNarration.Finished) StopVoice("finished");
+        float now = Time.realtimeSinceStartup;
+        string decision = "available_on_request";
+        if (exhibit >= 0 && !practice && policy == Policy.Fixed && !introduced.Contains(exhibit))
         {
-            StopVoice("finished");
-            CompleteStop("narration_finished");
+            decision = "waiting_for_fixed_dwell";
+            if (now - entered >= FixedDelay)
+            {
+                decision = "fixed_dwell";
+                Speak(false, "automatic");
+            }
         }
-        else if (policy == Policy.Fixed && !introduced.Contains(exhibit) && Time.time - entered >= FixedDelay)
-            Speak(false, "automatic");
+        if (now >= nextBaselineSample || baselineDecision != decision)
+        {
+            RecordStudy(baselineDecision == decision ? "context_sample" : "decision_changed", reason: decision);
+            baselineDecision = decision;
+            nextBaselineSample = now + 1f;
+        }
     }
 
     void HandleTourCommand(GuideCommand command)
     {
-        if (adaptive != null) { adaptive.Handle(command); return; }
-        RecordStudy("user_action", userAction: command.ToString());
-        switch (command)
+        if (adaptive != null) adaptive.Handle(command);
+        else
         {
-            case GuideCommand.Overview:
-            case GuideCommand.Detail:
-                if (exhibit >= 0) Speak(command == GuideCommand.Detail, "request");
-                break;
-            case GuideCommand.Pause:
-                if (baselineNarration.Pause()) RecordStudy("narration_pause", "user_pause");
-                break;
-            case GuideCommand.Resume:
-                if (baselineNarration.Resume()) RecordStudy("narration_resume", "user_resume");
-                break;
-            case GuideCommand.Stop:
-                if (exhibit >= 0) introduced.Add(exhibit);
-                StopVoice("user_stop");
-                break;
-            case GuideCommand.SkipExhibit:
-                if (exhibit < 0 || exhibit != next) break;
-                introduced.Add(exhibit);
-                Log("silence_requested");
-                StopVoice("user_skip");
-                CompleteStop("user_skip");
-                break;
-            case GuideCommand.RequestNavigation:
-                if (next < 0) break;
-                bool shown = DrawRoute();
-                RecordStudy(shown ? "navigation_shown" : "navigation_unavailable", "user_request",
-                    "navigation", "request", shown ? "visual" : "");
-                break;
-            case GuideCommand.HideNavigation:
-                HideBaselineDirections("user_request");
-                break;
+            RecordStudy("user_action", userAction: command.ToString());
+            switch (command)
+            {
+                case GuideCommand.Overview:
+                case GuideCommand.Detail:
+                    if (exhibit >= 0) Speak(command == GuideCommand.Detail, "request");
+                    break;
+                case GuideCommand.Pause:
+                    if (baselineNarration.Pause()) RecordStudy("narration_pause", "user_pause");
+                    break;
+                case GuideCommand.Resume:
+                    if (baselineNarration.Resume()) RecordStudy("narration_resume", "user_resume");
+                    break;
+                case GuideCommand.Stop:
+                    if (exhibit >= 0) introduced.Add(exhibit);
+                    StopVoice("user_stop");
+                    break;
+                case GuideCommand.SkipExhibit:
+                    if (exhibit < 0) break;
+                    introduced.Add(exhibit);
+                    StopVoice("user_skip");
+                    break;
+                case GuideCommand.RequestNavigation:
+                    if (next < 0) break;
+                    bool shown = DrawRoute();
+                    RecordStudy(shown ? "navigation_shown" : "navigation_unavailable", "user_request",
+                        "navigation", "request", shown ? "visual" : "");
+                    break;
+                case GuideCommand.HideNavigation:
+                    HideBaselineDirections("user_request");
+                    break;
+            }
         }
+        if (command == GuideCommand.SkipExhibit) CompleteStop("user_skip");
     }
 
-    void HideBaselineDirections(string reason)
+    void HideBaselineDirections(string reason, int? target = null)
     {
         if (!DirectionsVisible) return;
         ClearRoute();
-        RecordStudy("navigation_hidden", reason);
+        RecordStudy("navigation_hidden", reason, targetOverride: target);
     }
 
     void UpdateAdaptive(GuideCommand? command = null)
     {
-        int nearby = -1;
-        if (adaptive.Exhibit < 0)
-        {
-            float nearest = float.PositiveInfinity;
-            for (int i = set * 3; i < set * 3 + 3; i++)
-            {
-                float distance = (viewingAnchors[i] - transform.position).sqrMagnitude;
-                if (distance >= nearest || !adaptive.IsNear(transform.position, viewingAnchors[i])) continue;
-                nearby = i;
-                nearest = distance;
-            }
-        }
-
-        int previous = exhibit;
-        adaptive.Tick(visitorView, transform.position, nearby, viewingAnchors, centers, next,
+        adaptive.Tick(visitorView, transform.position, exhibit, viewingAnchors, centers, next,
             Time.realtimeSinceStartup, Time.unscaledDeltaTime, command);
-        int current = adaptive.Exhibit;
-        if (previous != current)
-        {
-            exhibit = previous;
-            if (previous >= 0) Log("exit");
-            exhibit = current;
-            if (current >= 0) Log("enter", titles[current].Replace(",", ""));
-        }
+        if (command == GuideCommand.SkipExhibit) CompleteStop("user_skip");
     }
 
     void LocatePaintings()
@@ -659,7 +869,8 @@ public sealed class MuseumStudy : MonoBehaviour
         Vector3 anchor=Point(index);
         Vector3 direction=Vector3.ProjectOnPlane(centers[index]-anchor,Vector3.up);
         if (!NavMesh.SamplePosition(anchor,out var start,12,NavMesh.AllAreas)) return anchor;
-        Vector3 tip=start.position+Vector3.ClampMagnitude(direction*0.65f,6f);
+        float maxOffset = activeTiming == null ? 6f : Mathf.Min(6f, activeTiming.Proximity * activeTiming.UnitsPerMetre * 0.7f);
+        Vector3 tip=start.position+Vector3.ClampMagnitude(direction*0.65f,maxOffset);
         if (NavMesh.Raycast(start.position,tip,out var wall,NavMesh.AllAreas))
             tip=Vector3.MoveTowards(wall.position,start.position,0.6f);
         return tip;
@@ -667,7 +878,7 @@ public sealed class MuseumStudy : MonoBehaviour
 
     bool PlaceAtStart()
     {
-        int first = tourOrder[set,0];
+        int first = Artworks[0];
         if (!NavMesh.SamplePosition(Point(first),out var target,12,NavMesh.AllAreas)) return false;
         var route = new NavMeshPath();
         foreach (float angle in new[] {0f,35f,-35f,70f,-70f,110f,-110f,180f})
@@ -676,7 +887,8 @@ public sealed class MuseumStudy : MonoBehaviour
             if (!NavMesh.SamplePosition(candidate,out var hit,5,NavMesh.AllAreas)) continue;
             var horizontal = new Vector2(hit.position.x,hit.position.z);
             bool safe = true;
-            for (int i=first;i<first+3;i++) safe &= Vector2.Distance(horizontal,points[i]) > TriggerRadius+3;
+            foreach (int index in Artworks)
+                safe &= Vector2.Distance(horizontal,points[index]) > (activeTiming?.Proximity ?? 2f) * (activeTiming?.UnitsPerMetre ?? 6f) + 3f;
             if (!safe || !NavMesh.CalculatePath(hit.position,target.position,NavMesh.AllAreas,route) ||
                 route.status != NavMeshPathStatus.PathComplete || route.corners.Length < 2) continue;
             if (!GetComponent<NavMeshAgent>().Warp(hit.position)) continue;
@@ -746,16 +958,18 @@ public sealed class MuseumStudy : MonoBehaviour
         arrows = null;
     }
 
-    bool DrawRoute()
+    bool DrawRoute() => DrawRouteTo(next);
+
+    bool DrawRouteTo(int target)
     {
         ClearRoute();
-        if (next < 0) return false;
+        if (target < 0) return false;
         var route = new NavMeshPath();
-        if (!NavMesh.SamplePosition(FloorTarget(next),out var end,12,NavMesh.AllAreas) ||
+        if (!NavMesh.SamplePosition(FloorTarget(target),out var end,12,NavMesh.AllAreas) ||
             !NavMesh.CalculatePath(transform.position,end.position,NavMesh.AllAreas,route) ||
             route.status != NavMeshPathStatus.PathComplete)
         {
-            if (!string.IsNullOrEmpty(path)) Log("route_unavailable");
+            Log("route_unavailable");
             return false;
         }
         arrows = new GameObject("Floor directions");
@@ -772,8 +986,8 @@ public sealed class MuseumStudy : MonoBehaviour
                 if (Vector3.Distance(floor,end.position)>3f) AddArrow(floor,forward);
             }
         }
-        var towardArt=Vector3.ProjectOnPlane(centers[next]-end.position,Vector3.up);
-        AddArrow(end.position,towardArt.sqrMagnitude>0.01f ? towardArt : Facing(next));
+        var towardArt=Vector3.ProjectOnPlane(centers[target]-end.position,Vector3.up);
+        AddArrow(end.position,towardArt.sqrMagnitude>0.01f ? towardArt : Facing(target));
         return true;
     }
 
@@ -809,7 +1023,8 @@ public sealed class MuseumStudy : MonoBehaviour
 
     void OnDestroy()
     {
-        FinishTour("scene_closed");
+        if (stage == Stage.Abort) AudioListener.pause = false;
+        if (stage == Stage.Tour || stage == Stage.Abort) FinishTour("scene_closed");
         Destroy(markerMesh);
         Destroy(markerMaterial);
     }
@@ -817,6 +1032,7 @@ public sealed class MuseumStudy : MonoBehaviour
     void OnApplicationFocus(bool focused)
     {
         if (!focused) adaptive?.DisableVad("window_unfocused");
+        if (stage == Stage.Tour && !practice) RecordStudy(focused ? "window_focused" : "window_unfocused");
     }
 
     void OnApplicationPause(bool paused)
@@ -830,12 +1046,10 @@ public sealed class MuseumStudy : MonoBehaviour
 
     public void SetFormativeRoute(bool visible)
     {
-        if (signs != null) { signs.SetActive(false); Destroy(signs); }
+        ClearTourRoute();
         if (!visible) return;
-        set = 0;
-        stationIndex = 2;
         signs = new GameObject("Formative direction cue");
-        DrawRoute();
+        DrawRouteTo(2);
     }
 
     void OpenFormative()
@@ -868,13 +1082,14 @@ public sealed class MuseumStudy : MonoBehaviour
     }
 
     Rect GuidePanel => new Rect(Screen.width - Mathf.Min(350, Screen.width / 2f) - 12, 80,
-        Mathf.Min(350, Screen.width / 2f), Mathf.Min(adaptive == null ? 120 : 320, Screen.height - 92));
+        Mathf.Min(350, Screen.width / 2f), Mathf.Min(adaptive == null ? 145 : 345, Screen.height - 92));
 
-    void DrawGuideControls()
+    bool DrawGuideControls()
     {
         GUILayout.BeginArea(GuidePanel);
         GUILayout.BeginVertical(GUI.skin.box);
         GUILayout.Label("TempoGuide");
+        if (adaptive != null) DrawAdaptiveCue();
         GUILayout.BeginHorizontal();
         GUI.enabled = adaptive?.CanRequestExhibit ?? exhibit >= 0;
         if (GUILayout.Button("Overview [E]")) panelCommand = GuideCommand.Overview;
@@ -894,31 +1109,40 @@ public sealed class MuseumStudy : MonoBehaviour
         GUI.enabled = next >= 0 && adaptive?.GuideOff != true;
         if (GUILayout.Button(DirectionsVisible ? "Hide directions [N]" : "Directions [N]"))
             panelCommand = DirectionsVisible ? GuideCommand.HideNavigation : GuideCommand.RequestNavigation;
-        GUI.enabled = adaptive?.CanSkipExhibit ?? (exhibit >= 0 && exhibit == next);
-        if (GUILayout.Button("Skip exhibit [K]")) panelCommand = GuideCommand.SkipExhibit;
+        GUI.enabled = exhibit >= 0;
+        if (GUILayout.Button("Mark visited quietly [K]")) panelCommand = GuideCommand.SkipExhibit;
         GUI.enabled = true;
         GUILayout.EndHorizontal();
 
+        string finishLabel = testing ? "End test" : practice ? "Continue to Round 1" : "Finish and answer questions";
+        bool finishClicked = GUILayout.Button(finishLabel);
         if (adaptive != null) DrawAdaptiveControls();
         GUILayout.EndVertical();
         GUILayout.EndArea();
+        return finishClicked;
+    }
+
+    void DrawAdaptiveCue()
+    {
+        switch (adaptive.Cue)
+        {
+            case GuideAction.OfferOverview: GUILayout.Box("Would you like a brief introduction?  [E]"); break;
+            case GuideAction.OfferDetail: GUILayout.Box("Would you like to hear more about this artwork?  [R]"); break;
+            case GuideAction.OfferNavigation: GUILayout.Box("Would you like directions to the next artwork?  [N]"); break;
+        }
+        if (adaptive.Cue != GuideAction.Silent && GUILayout.Button("Dismiss")) panelCommand = GuideCommand.DismissCue;
     }
 
     void DrawAdaptiveControls()
     {
-        switch (adaptive.Cue)
-        {
-            case GuideAction.OfferOverview: GUILayout.Label("Would you like a brief introduction?"); break;
-            case GuideAction.OfferDetail: GUILayout.Label("Would you like to hear more about this artwork?"); break;
-            case GuideAction.OfferNavigation: GUILayout.Label("Would you like directions to the next artwork?"); break;
-        }
-        if (adaptive.Cue != GuideAction.Silent && GUILayout.Button("Dismiss")) panelCommand = GuideCommand.DismissCue;
-
         GUILayout.BeginHorizontal();
-        GUI.enabled = !adaptive.Brief;
-        if (GUILayout.Button(adaptive.Brief ? "Brief mode" : "Less detail")) panelCommand = GuideCommand.LessDetail;
+        if (testing)
+        {
+            GUI.enabled = !adaptive.Brief;
+            if (GUILayout.Button(adaptive.Brief ? "Brief mode" : "Less detail")) panelCommand = GuideCommand.LessDetail;
+        }
         GUI.enabled = exhibit >= 0 && !adaptive.OptedOut;
-        if (GUILayout.Button(adaptive.OptedOut ? "Exhibit reminders off" : "Never for this exhibit"))
+        if (GUILayout.Button(adaptive.OptedOut ? "Exhibit reminders off" : "Mute exhibit reminders"))
             panelCommand = GuideCommand.ExhibitOptOut;
         GUI.enabled = true;
         GUILayout.EndHorizontal();
@@ -928,93 +1152,138 @@ public sealed class MuseumStudy : MonoBehaviour
             ? "Snoozed (" + Mathf.CeilToInt(adaptive.SnoozeRemaining) + "s)" :
                 "Snooze cues (" + Mathf.CeilToInt(adaptive.Timing.SnoozeDuration) + "s)";
         if (GUILayout.Button(snoozeLabel)) panelCommand = GuideCommand.Snooze;
-        if (GUILayout.Button(adaptive.GuideOff ? "Turn guide on" : "Turn guide off")) panelCommand = GuideCommand.ToggleGuide;
+        if (testing && GUILayout.Button(adaptive.GuideOff ? "Turn guide on" : "Turn guide off")) panelCommand = GuideCommand.ToggleGuide;
         GUILayout.EndHorizontal();
 
+        if (!testing) return;
         GUILayout.Label("Optional microphone. Detects local voice activity. Only activity and timing are logged.");
         if (GUILayout.Button(adaptive.VadEnabled ? "Turn microphone off" : "Enable voice activity detection"))
             panelCommand = adaptive.VadEnabled ? GuideCommand.DisableVad : GuideCommand.EnableVad;
         GUILayout.Label(adaptive.MicrophoneStatus);
     }
 
+    void DrawSetup()
+    {
+        GUILayout.Label("TempoGuide   |   Researcher setup");
+        setupTab = GUILayout.Toolbar(setupTab,new[]{"Formal experiment","Test mode","Formative interview"});
+        if (setupTab == 0)
+        {
+            GUILayout.Label("Anonymous participant code");
+            participant = GUILayout.TextField(participant, 10);
+            rehearsal = GUILayout.Toggle(rehearsal, "Rehearse all three rounds with test data");
+            if (GUILayout.Button("Start or resume assigned session")) Begin();
+        }
+        else if (setupTab == 1)
+        {
+            testSet = GUILayout.Toolbar(testSet,new[]{"Set A","Set B","Set C"});
+            testPolicy = GUILayout.Toolbar(testPolicy,new[]{"Reactive","Fixed","Adaptive"});
+            if (GUILayout.Button("Start test")) BeginTest();
+            if (lastTestLog.Length > 0)
+            {
+                GUILayout.Label("Last test log: " + Path.GetFileName(lastTestLog));
+                if (GUILayout.Button("Copy log path")) GUIUtility.systemCopyBuffer = lastTestLog;
+            }
+        }
+        else
+        {
+            GUILayout.Label("Six first-person scenarios and an interviewer notebook.\nOpen response first, then compare guide reactions.");
+            if (GUILayout.Button("Open formative interview")) OpenFormative();
+        }
+        if (GUILayout.Button("Return to museum")) Panel(Stage.Walk);
+    }
+
+    void DrawSurvey()
+    {
+        GUI.enabled = !ratingsWritten;
+        GUILayout.Label($"Round {round + 1} of 3   |   1 = strongly disagree, 7 = strongly agree");
+        for (int i = 0; i < questions.Length; i++)
+        {
+            GUILayout.Label(questions[i]);
+            answers[i] = GUILayout.Toolbar(answers[i] - 1, new[] {"1","2","3","4","5","6","7"}) + 1;
+        }
+        GUILayout.Space(10);
+        GUILayout.Label("Which artwork would you recommend to a friend?");
+        foreach (int index in Artworks)
+            if (GUILayout.Toggle(recommended == index, titles[index])) recommended = index;
+        GUILayout.Label("What detail made you choose it? You can say you do not remember.");
+        recall = GUILayout.TextArea(recall, 1000, GUILayout.Height(65));
+        GUI.enabled = SurveyComplete;
+        if (GUILayout.Button(ratingsWritten ? "Retry saving round" : "Submit responses")) SaveRound();
+        GUI.enabled = true;
+    }
+
+    void DrawTour()
+    {
+        if (testing) GUILayout.Label("TEST   " + (char)('A' + set) + " / " + policy + "    F2/F8/Enter: exit    F9: mark (" + markerCount + ")");
+        else if (practice)
+            GUILayout.Label((rehearsal ? "Practice | Adaptive. " : "Practice | ") +
+                "Press N for directions. Stop and face the artwork for a moment. Press E to listen, P to pause or X to stop.");
+        else GUILayout.Label(RoundHeading);
+        GUILayout.Label($"{visited.Count}/{Artworks.Length} visited");
+        if (CanFinishRound) GUILayout.Label("Press F8 or Enter to continue, or press Esc to click the button.");
+        else if (finishRequestedEarly && !testing)
+        {
+            int remaining = Artworks.Length - visited.Count;
+            GUILayout.Label($"Still to visit: {remaining}. Stop and face each artwork, or press K when near it.");
+        }
+        if (DirectionsVisible && next >= 0) GUILayout.Label("Follow the blue arrows to " + titles[next]);
+        foreach (int index in Artworks)
+            GUILayout.Label((visited.Contains(index) ? "[Visited] " : "") + titles[index]);
+        if (exhibit >= 0) GUILayout.Label("Viewing: " + titles[exhibit]);
+        if (adaptive?.WrappingUp == true) GUILayout.Label("Finishing narration…");
+        else if (PlaybackPaused) GUILayout.Label("Narration paused");
+        string caption = adaptive?.Caption ?? baselineNarration.Caption;
+        if (caption.Length > 0) GUILayout.Label(caption);
+    }
+
+    string RoundHeading => $"Round {round + 1} of 3" + (rehearsal ? $" | Rehearsal: {policy}" : "");
+
     void OnGUI()
     {
         if (stage == Stage.Walk) { GUI.Box(new Rect(12, 105, 210, 30), "F2  |  Experiment setup"); return; }
         bool drawGuide = stage == Stage.Tour;
         float panelWidth = drawGuide ? Mathf.Min(570, Mathf.Max(130, GuidePanel.xMin - 24)) : Mathf.Min(570, Screen.width - 24);
-        GUILayout.BeginArea(new Rect(12, drawGuide ? 80 : 12, panelWidth, 470));
+        GUILayout.BeginArea(new Rect(12, drawGuide ? 80 : 12, panelWidth, Mathf.Max(180, Screen.height - (drawGuide ? 88 : 24))));
         GUILayout.BeginVertical(GUI.skin.box);
-        if (stage == Stage.Setup)
+        switch (stage)
         {
-            GUILayout.Label("TempoGuide   |   Researcher setup");
-            setupTab = GUILayout.Toolbar(setupTab,new[]{"Formal experiment","Test mode","Formative interview"});
-            if (setupTab == 0)
-            {
-                GUILayout.Label("Anonymous participant code");
-                participant = GUILayout.TextField(participant, 32);
-                if (GUILayout.Button("Start next assigned round")) Begin();
-            }
-            else if (setupTab == 1)
-            {
-                testSet=GUILayout.Toolbar(testSet,new[]{"Set A","Set B","Set C"});
-                testPolicy=GUILayout.Toolbar(testPolicy,new[]{"Reactive","Fixed","Adaptive"});
-                if (GUILayout.Button("Start test")) BeginTest();
-                if (lastTestLog.Length > 0)
-                {
-                    GUILayout.Label("Last test log: " + Path.GetFileName(lastTestLog));
-                    if (GUILayout.Button("Copy log path")) GUIUtility.systemCopyBuffer = lastTestLog;
-                }
-            }
-            else
-            {
-                GUILayout.Label("Six first-person scenarios and an interviewer notebook.\nOpen response first, then compare guide reactions.");
-                if (GUILayout.Button("Open formative interview")) OpenFormative();
-            }
-            GUILayout.Label(error);
-            if (GUILayout.Button("Return to museum")) Panel(Stage.Walk);
+            case Stage.Setup:
+                DrawSetup();
+                break;
+            case Stage.Briefing:
+                GUILayout.Label(RoundHeading);
+                GUILayout.Label("Visit all three artworks in any order. Look as long as you like and decide whether to listen. When you finish, choose one artwork to recommend to a friend and describe a detail that made you choose it.");
+                foreach (int index in Artworks) GUILayout.Label(titles[index]);
+                GUILayout.Label("WASD: move   Mouse: look   N: directions   E: overview   R: detail\nP: pause or resume   X: stop   K: mark visited quietly   Esc: release mouse");
+                if (GUILayout.Button("Start round")) StartRoute();
+                if (GUILayout.Button("Back to setup")) Panel(Stage.Setup);
+                break;
+            case Stage.Tour:
+                DrawTour();
+                break;
+            case Stage.Survey:
+                DrawSurvey();
+                break;
+            case Stage.Saved:
+                GUILayout.Label(round == 2 ? "All three rounds saved." : $"Round {round + 1} saved.");
+                if (round < 2 && GUILayout.Button("Continue to next round")) Begin();
+                if (GUILayout.Button("Copy saved log path")) GUIUtility.systemCopyBuffer = lastSavedLog;
+                if (GUILayout.Button("Return to researcher setup")) Panel(Stage.Setup);
+                break;
+            case Stage.Abort:
+                GUILayout.Label("End this attempt? The assigned round can be started again.");
+                if (GUILayout.Button("End attempt")) AbortRound("researcher_abort");
+                if (GUILayout.Button("Continue attempt")) { AudioListener.pause = false; Panel(abortFrom); }
+                break;
         }
-        else if (stage == Stage.Tour)
-        {
-            if (testing) GUILayout.Label("TEST   " + (char)(65+set) + " / " + policy + "    F2: switch test    F9: mark observation (" + markerCount + ")");
-            GUILayout.Label(visited.Count + "/3 visited" + (visited.Count == 3 ? "   F8: finish round" : ""));
-            if (next >= 0) GUILayout.Label((DirectionsVisible ? "Follow the blue arrows to " : "Next artwork: ") + titles[next]);
-            if (exhibit >= 0) GUILayout.Label(titles[exhibit]);
-            if (adaptive?.WrappingUp == true) GUILayout.Label("Finishing narration…");
-            else if (PlaybackPaused) GUILayout.Label("Narration paused");
-            string caption = adaptive?.Caption ?? baselineNarration.Caption;
-            if (caption.Length > 0) GUILayout.Label(caption);
-        }
-        else if (stage == Stage.Survey)
-        {
-            GUILayout.Label("Round questionnaire   |   1 = strongly disagree, 7 = strongly agree");
-            for (int i = 0; i < questions.Length; i++)
-            {
-                GUILayout.Label(questions[i]);
-                answers[i] = GUILayout.Toolbar(answers[i]-1, new[] {"1","2","3","4","5","6","7"})+1;
-            }
-            GUI.enabled = Array.TrueForAll(answers, n => n > 0);
-            if (GUILayout.Button("Submit"))
-            {
-                Log("ratings", string.Join("|", answers));
-                RecordStudy("ratings", value: string.Join("|", answers));
-                File.AppendAllText(studyFile, Path.GetFileName(path) + Environment.NewLine);
-                Panel(Stage.Saved);
-            }
-            GUI.enabled = true;
-        }
-        else
-        {
-            GUILayout.Label("Round saved: " + path);
-            if (GUILayout.Button("Next round")) Panel(Stage.Setup);
-            if (GUILayout.Button("Return to museum")) Panel(Stage.Walk);
-        }
+        if (error.Length > 0) GUILayout.Label(error);
         GUILayout.EndVertical();
         GUILayout.EndArea();
         if (drawGuide)
         {
             panelCommand = null;
-            DrawGuideControls();
-            if (panelCommand.HasValue) HandleTourCommand(panelCommand.Value);
+            if (DrawGuideControls()) RequestTourFinish("button");
+            else if (panelCommand.HasValue) HandleTourCommand(panelCommand.Value);
         }
     }
 }

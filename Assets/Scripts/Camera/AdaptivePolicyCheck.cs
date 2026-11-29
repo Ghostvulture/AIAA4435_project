@@ -125,7 +125,9 @@ namespace TempoGuide
             Require(NarrationWrapUp.Plan(stops, 3.97f, 12f, 2f).Boundary == "speech_pause",
                 "an imminent pause can stop the transition to the next sentence");
             var fade = NarrationWrapUp.Plan(stops, 7f, 12f, 2f);
-            Require(fade.Fade && Mathf.Approximately(fade.Remaining, 0.25f), "wrap-up fades when no suitable boundary is close");
+            Require(fade.Fade && Mathf.Approximately(fade.Remaining, 1f), "wrap-up fades over one second without a nearby boundary");
+            Require(Mathf.Approximately(NarrationWrapUp.Plan(stops, 6f, 12f, 0.4f).Remaining, 0.4f),
+                "a shorter wrap-up limit also bounds the fade");
             Require(NarrationWrapUp.Plan(stops, 11.5f, 12f, 2f).Boundary == "clip_end", "the final phrase can reach the clip end");
             Require(NarrationWrapUp.Plan(stops, 3.25f, 12f, 0f).Remaining == 0f, "zero wrap-up limit stops immediately");
         }

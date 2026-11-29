@@ -6,7 +6,7 @@ namespace TempoGuide
 {
     internal readonly struct NarrationWrapUp
     {
-        const float FadeSeconds = 0.25f;
+        const float FadeSeconds = 1f;
         const float MinimumLead = 0.05f;
         public readonly string Boundary;
         public readonly float Remaining;
@@ -34,7 +34,8 @@ namespace TempoGuide
                 stopsByAsset = source != null ? JsonConvert.DeserializeObject<Dictionary<string, Stops>>(source.text) :
                     new Dictionary<string, Stops>();
             }
-            stopsByAsset.TryGetValue(asset.Substring(asset.LastIndexOf('/') + 1), out var stops);
+            if (!stopsByAsset.TryGetValue(asset, out var stops))
+                stopsByAsset.TryGetValue(asset.Substring(asset.LastIndexOf('/') + 1), out stops);
             return Plan(stops, position, duration, maximum);
         }
 
