@@ -1,0 +1,3321 @@
+[
+  {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          2
+        ]
+      ],
+      "date-time": "2026-12-02T19:37:36Z",
+      "timestamp": 1796240256837,
+      "version": "4.11.3"
+    },
+    "publisher-location": "New York, NY, USA",
+    "reference-count": 54,
+    "publisher": "ACM",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              5,
+              11
+            ]
+          ],
+          "date-time": "2024-05-11T00:00:00Z",
+          "timestamp": 1715385600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "dl.acm.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "DOI": "10.1145/3613904.3642193",
+    "type": "proceedings-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ],
+      "date-time": "2024-05-11T08:39:12Z",
+      "timestamp": 1715416752000
+    },
+    "page": "1-17",
+    "update-policy": "https://doi.org/10.1145/crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 34,
+    "title": [
+      "Better to Ask Than Assume: Proactive Voice Assistants’ Communication Strategies That Respect User Agency in a Smart Home Environment"
+    ],
+    "prefix": "10.1145",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0008-2421-2186",
+        "authenticated-orcid": false,
+        "given": "Jeesun",
+        "family": "Oh",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Industrial Design, KAIST, Korea, Republic of"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7619-5460",
+        "authenticated-orcid": false,
+        "given": "Wooseok",
+        "family": "Kim",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Industrial Design, KAIST, Korea, Republic of"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0009-4155-4679",
+        "authenticated-orcid": false,
+        "given": "Sungbae",
+        "family": "Kim",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Industrial Design, KAIST, Korea, Republic of"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2233-7283",
+        "authenticated-orcid": false,
+        "given": "Hyeonjeong",
+        "family": "Im",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Industrial Design, KAIST, Korea, Republic of"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-3793-6801",
+        "authenticated-orcid": false,
+        "given": "Sangsu",
+        "family": "Lee",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Industrial Design, KAIST, Korea, Republic of"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "320",
+    "published-online": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_3_2_1_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3121050.3121071"
+      },
+      {
+        "key": "e_1_3_3_2_2_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1191/1478088706qp063oa"
+      },
+      {
+        "key": "e_1_3_3_2_3_1",
+        "volume-title": "Alexa’s ‘Tell Me When",
+        "author": "Campbell Ian Carlos",
+        "year": "2021",
+        "unstructured": "Ian Carlos Campbell. 2021. Alexa’s ‘Tell Me When’ skill combines reminders with contextual information. https://www.theverge.com/2021/1/9/22221443/amazon-alexa-new-reminder-skill-tell-me-when. Accessed: 12 December 2023."
+      },
+      {
+        "key": "e_1_3_3_2_4_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-540-74796-3_25"
+      },
+      {
+        "key": "e_1_3_3_2_5_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3411810"
+      },
+      {
+        "key": "e_1_3_3_2_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.eswa.2017.01.014"
+      },
+      {
+        "key": "e_1_3_3_2_7_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/iwc"
+      },
+      {
+        "key": "e_1_3_3_2_8_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2207676.2208350"
+      },
+      {
+        "key": "e_1_3_3_2_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1461444817727264"
+      },
+      {
+        "key": "e_1_3_3_2_10_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3290605.3300581"
+      },
+      {
+        "key": "e_1_3_3_2_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s007790170019"
+      },
+      {
+        "key": "e_1_3_3_2_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.specom.2008.04.002"
+      },
+      {
+        "key": "e_1_3_3_2_13_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3485058"
+      },
+      {
+        "key": "e_1_3_3_2_14_1",
+        "volume-title": "Cloud Text-to-Speech API. https://cloud.google.com/text-to-speech/docs/reference/rpc. Accessed",
+        "year": "2023",
+        "unstructured": "GoogleCloud. 2023. Cloud Text-to-Speech API. https://cloud.google.com/text-to-speech/docs/reference/rpc. Accessed: 12 December 2023."
+      },
+      {
+        "key": "e_1_3_3_2_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/642611.642657"
+      },
+      {
+        "key": "e_1_3_3_2_16_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1056808.1056948"
+      },
+      {
+        "key": "e_1_3_3_2_17_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2370216.2370470"
+      },
+      {
+        "key": "e_1_3_3_2_18_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3320435.3320445"
+      },
+      {
+        "key": "e_1_3_3_2_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1518701.1518814"
+      },
+      {
+        "key": "e_1_3_3_2_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3461778.3462141"
+      },
+      {
+        "key": "e_1_3_3_2_21_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3461778.3462056"
+      },
+      {
+        "key": "e_1_3_3_2_22_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3411764.3445579"
+      },
+      {
+        "key": "e_1_3_3_2_23_1",
+        "volume-title": "Human-Computer Interaction. Perspectives on Design",
+        "author": "Komori Mitsuki",
+        "unstructured": "Mitsuki Komori, Yuichiro Fujimoto, Jianfeng Xu, Kazuyuki Tasaka, Hiromasa Yanagihara, and Kinya Fujita. 2019. Experimental Study on Estimation of Opportune Moments for Proactive Voice Information Service Based on Activity Transition for People Living Alone. In Human-Computer Interaction. Perspectives on Design. Springer International Publishing, Cham, 527–539."
+      },
+      {
+        "key": "e_1_3_3_2_24_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3382507.3418818"
+      },
+      {
+        "key": "e_1_3_3_2_25_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2493432.2493480"
+      },
+      {
+        "key": "e_1_3_3_2_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3064663.3064733"
+      },
+      {
+        "key": "e_1_3_3_2_27_1",
+        "volume-title": "Google Duplex: An AI System for Accomplishing Real-World Tasks Over the Phone. https://blog.research.google/2018/05/duplex-ai-system-for-natural-conversation.html. Accessed",
+        "author": "Leviathan Yaniv",
+        "year": "2018",
+        "unstructured": "Yaniv Leviathan. 2018. Google Duplex: An AI System for Accomplishing Real-World Tasks Over the Phone. https://blog.research.google/2018/05/duplex-ai-system-for-natural-conversation.html. Accessed: 12 December 2023."
+      },
+      {
+        "key": "e_1_3_3_2_28_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3550333"
+      },
+      {
+        "key": "e_1_3_3_2_29_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fnhum.2014.00643"
+      },
+      {
+        "key": "e_1_3_3_2_30_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.chb.2014.04.043"
+      },
+      {
+        "key": "e_1_3_3_2_31_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3313831.3376311"
+      },
+      {
+        "key": "e_1_3_3_2_32_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3586182.3625115"
+      },
+      {
+        "key": "e_1_3_3_2_33_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3357236.3395440"
+      },
+      {
+        "key": "e_1_3_3_2_34_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3432193"
+      },
+      {
+        "key": "e_1_3_3_2_35_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2556288.2557178"
+      },
+      {
+        "key": "e_1_3_3_2_36_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3411763.3450367"
+      },
+      {
+        "key": "e_1_3_3_2_37_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3313831.3376450"
+      },
+      {
+        "key": "e_1_3_3_2_38_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3290605.3300328"
+      },
+      {
+        "key": "e_1_3_3_2_39_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3173574.3174214"
+      },
+      {
+        "key": "e_1_3_3_2_40_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3469595.3469629"
+      },
+      {
+        "key": "e_1_3_3_2_41_1",
+        "volume-title": "UbiComp 2006: Ubiquitous Computing",
+        "author": "Rogers Yvonne",
+        "unstructured": "Yvonne Rogers. 2006. Moving on from Weiser’s Vision of Calm Computing: Engaging UbiComp Experiences. In UbiComp 2006: Ubiquitous Computing. Springer Berlin Heidelberg, Berlin, Heidelberg, 404–421."
+      },
+      {
+        "key": "e_1_3_3_2_42_1",
+        "unstructured": "SamsungNewsroom. 2022. Samsung Showcases Evolution of SmartThings and Introduces New Device Experiences at SDC22. https://news.samsung.com/global/samsung-showcases-evolution-of-smartthings-and-introduces-new-device-experiences-at-sdc22. Accessed: 12 December 2023."
+      },
+      {
+        "key": "e_1_3_3_2_43_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.21236/ADA057655"
+      },
+      {
+        "key": "e_1_3_3_2_44_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2939672.2939676"
+      },
+      {
+        "key": "e_1_3_3_2_45_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9780203926864"
+      },
+      {
+        "key": "e_1_3_3_2_46_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1240866.1241062"
+      },
+      {
+        "key": "e_1_3_3_2_47_1",
+        "volume-title": "Scenario-Based User Experience Differences of Human-Device Interaction at Different Levels of Proactivity",
+        "author": "Tan Hao",
+        "unstructured": "Hao Tan and Min Zhu. 2019. Scenario-Based User Experience Differences of Human-Device Interaction at Different Levels of Proactivity. In Cross-Cultural Design. Methods, Tools and User Experience, Pei-Luen Patrick Rau (Ed.). Springer International Publishing, Cham, 280–290."
+      },
+      {
+        "key": "e_1_3_3_2_48_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/09613218.2021.2012119"
+      },
+      {
+        "key": "e_1_3_3_2_49_1",
+        "volume-title": "How to set up Google Home Household Routines. https://www.theverge.com/23428772/google-home-household-routines-how-to-set-up. Accessed",
+        "author": "Tuohy Jennifer Pattison",
+        "year": "2023",
+        "unstructured": "Jennifer Pattison Tuohy. 2022. How to set up Google Home Household Routines. https://www.theverge.com/23428772/google-home-household-routines-how-to-set-up. Accessed: 12 December 2023."
+      },
+      {
+        "key": "e_1_3_3_2_50_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s00779-007-0176-x"
+      },
+      {
+        "key": "e_1_3_3_2_51_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3494965"
+      },
+      {
+        "key": "e_1_3_3_2_52_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Mark Weiser and John Seely Brown. 1997. The Coming Age of Calm Technolgy. Copernicus USA 75–85.",
+        "DOI": "10.1007/978-1-4612-0685-9_6"
+      },
+      {
+        "key": "e_1_3_3_2_53_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3479532"
+      },
+      {
+        "key": "e_1_3_3_2_54_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3543829.3543834"
+      }
+    ],
+    "event": {
+      "name": "CHI '24: CHI Conference on Human Factors in Computing Systems",
+      "location": "Honolulu HI USA",
+      "acronym": "CHI '24",
+      "sponsor": [
+        "SIGCHI ACM Special Interest Group on Computer-Human Interaction",
+        "SIGACCESS ACM Special Interest Group on Accessible Computing"
+      ]
+    },
+    "container-title": [
+      "Proceedings of the CHI Conference on Human Factors in Computing Systems"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://dl.acm.org/doi/10.1145/3613904.3642193",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://dl.acm.org/doi/pdf/10.1145/3613904.3642193",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          6,
+          18
+        ]
+      ],
+      "date-time": "2025-06-18T23:56:42Z",
+      "timestamp": 1750291002000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://dl.acm.org/doi/10.1145/3613904.3642193"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "references-count": 54,
+    "alternative-id": [
+      "10.1145/3613904.3642193",
+      "10.1145/3613904"
+    ],
+    "URL": "https://doi.org/10.1145/3613904.3642193",
+    "relation": {},
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2024-05-11",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ],
+      "date-time": "2026-12-07T12:39:38Z",
+      "timestamp": 1796647178162,
+      "version": "4.11.3"
+    },
+    "publisher-location": "New York, NY, USA",
+    "reference-count": 90,
+    "publisher": "ACM",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              5,
+              11
+            ]
+          ],
+          "date-time": "2024-05-11T00:00:00Z",
+          "timestamp": 1715385600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/https://doi.org/10.13039/100000001",
+        "name": "NSF (National Science Foundation)",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "DGE-2125362"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "DGE-2125362"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/https://doi.org/10.13039/100000001",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "dl.acm.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "DOI": "10.1145/3613904.3642168",
+    "type": "proceedings-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ],
+      "date-time": "2024-05-11T04:39:12Z",
+      "timestamp": 1715402352000
+    },
+    "page": "1-16",
+    "update-policy": "https://doi.org/10.1145/crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 54,
+    "title": [
+      "Enhancing UX Evaluation Through Collaboration with Conversational AI Assistants: Effects of Proactive Dialogue and Timing"
+    ],
+    "prefix": "10.1145",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-4635-0703",
+        "authenticated-orcid": false,
+        "given": "Emily",
+        "family": "Kuang",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Golisano College of Computing and Information Sciences, Rochester Institute of Technology, United States"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5278-5255",
+        "authenticated-orcid": false,
+        "given": "Minghao",
+        "family": "Li",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Computer Science and Engineering, Nanyang Technological University, Singapore"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0356-4712",
+        "authenticated-orcid": false,
+        "given": "Mingming",
+        "family": "Fan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Computational Media and Arts Thrust, The Hong Kong University of Science and Technology (Guangzhou), China and The Hong Kong University of Science and Technology, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1157-6369",
+        "authenticated-orcid": false,
+        "given": "Kristen",
+        "family": "Shinohara",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Information, Rochester Institute of Technology, United States"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "320",
+    "published-online": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_3_3_1_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/CBI.2019.00052"
+      },
+      {
+        "key": "e_1_3_3_3_2_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.54489/ijtim.v3i1.195"
+      },
+      {
+        "key": "e_1_3_3_3_3_1",
+        "unstructured": "Ali. 2023. How to compete with AI and win in the job market - Beyond. https://beyond.ubc.ca/how-to-compete-with-ai-and-win-in-the-job-market/"
+      },
+      {
+        "key": "e_1_3_3_3_4_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3411764.3445256"
+      },
+      {
+        "key": "e_1_3_3_3_5_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3290605.3300484"
+      },
+      {
+        "key": "e_1_3_3_3_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3415167"
+      },
+      {
+        "key": "e_1_3_3_3_7_1",
+        "unstructured": "Nick Babich. 2023. Using ChatGPT for User Research. https://uxplanet.org/using-chatgpt-for-user-research-5c3bdf7e26af"
+      },
+      {
+        "key": "e_1_3_3_3_8_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2583008.2583010"
+      },
+      {
+        "key": "e_1_3_3_3_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-540-77006-0_1"
+      },
+      {
+        "key": "e_1_3_3_3_10_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1067860.1067867"
+      },
+      {
+        "key": "e_1_3_3_3_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3386/w31161"
+      },
+      {
+        "key": "e_1_3_3_3_12_1",
+        "unstructured": "Lizzy Burnam. 2023. We Surveyed 1093 Researchers About How They Use AI—Here’s What We Learned. https://www.userinterviews.com/blog/ai-in-ux-research-report"
+      },
+      {
+        "key": "e_1_3_3_3_13_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1753326.1753678"
+      },
+      {
+        "key": "e_1_3_3_3_14_1",
+        "doi-asserted-by": "publisher",
+        "unstructured": "M. Kalpana Chowdary Tu N. Nguyen and D. Jude Hemanth. 2021. Deep learning-based facial emotion recognition for human–computer interaction applications. (2021). https://doi.org/10.1007/s00521-021-06012-8",
+        "DOI": "10.1007/s00521-021-06012-8"
+      },
+      {
+        "key": "e_1_3_3_3_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2939672.2939746"
+      },
+      {
+        "key": "e_1_3_3_3_16_1",
+        "unstructured": "Microsoft Canada Consumer Insights. 2015. Attention spans. 52 pages. https://dl.motamem.org/microsoft-attention-spans-research-report.pdf"
+      },
+      {
+        "key": "e_1_3_3_3_17_1",
+        "unstructured": "Hubert Ekvall and Patrik Winnberg. 2023. Integrating ChatGPT into the UX Design Process : Ideation and Prototyping with LLMs. https://urn.kb.se/resolve?urn=urn:nbn:se:umu:diva-211251"
+      },
+      {
+        "key": "e_1_3_3_3_18_1",
+        "unstructured": "Fatma Elbabour Obead Alhadreti and Pam Mayhew. 2017. Eye Tracking in Retrospective Think-Aloud Usability Testing: Is There Added Value? - JUX. https://uxpajournal.org/value-eye-tracking-think-aloud-usability-testing/"
+      },
+      {
+        "key": "e_1_3_3_3_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3295750.3298956"
+      },
+      {
+        "key": "e_1_3_3_3_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3385732"
+      },
+      {
+        "key": "e_1_3_3_3_21_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3325281"
+      },
+      {
+        "key": "e_1_3_3_3_22_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5555/3532708.3532711"
+      },
+      {
+        "key": "e_1_3_3_3_23_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TVCG.2019.2934797"
+      },
+      {
+        "key": "e_1_3_3_3_24_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3512943"
+      },
+      {
+        "key": "e_1_3_3_3_25_1",
+        "volume-title": "The Future of Chatbots: 80+ Chatbot Statistics for",
+        "author": "Fokina Maryia",
+        "year": "2022",
+        "unstructured": "Maryia Fokina. 2023. The Future of Chatbots: 80+ Chatbot Statistics for 2022. https://www.tidio.com/blog/chatbot-statistics/"
+      },
+      {
+        "key": "e_1_3_3_3_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1868914.1868995"
+      },
+      {
+        "key": "e_1_3_3_3_27_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2207676.2208365"
+      },
+      {
+        "key": "e_1_3_3_3_28_1",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Jun Gao Huan Zhao Changlong Yu and Ruifeng Xu. 2023. Exploring the Feasibility of ChatGPT for Event Extraction. https://doi.org/10.48550/arXiv.2303.03836 arXiv:2303.03836 [cs].",
+        "DOI": "10.48550/arXiv.2303.03836"
+      },
+      {
+        "key": "e_1_3_3_3_29_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3359152"
+      },
+      {
+        "key": "e_1_3_3_3_30_1",
+        "doi-asserted-by": "publisher",
+        "unstructured": "J. Grigera Alejandra Garrido J. Rivero and G. Rossi. 2017. Automatic Detection of Usability Smells in Web Applications. Int. J. Hum. Comput. Stud. (2017). https://doi.org/10.1016/j.ijhcs.2016.09.009",
+        "DOI": "10.1016/j.ijhcs.2016.09.009"
+      },
+      {
+        "key": "e_1_3_3_3_31_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijhcs.2016.09.009"
+      },
+      {
+        "key": "e_1_3_3_3_32_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5555/3061053.3061093"
+      },
+      {
+        "key": "e_1_3_3_3_33_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3377325.3377507"
+      },
+      {
+        "key": "e_1_3_3_3_34_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3301423"
+      },
+      {
+        "key": "e_1_3_3_3_35_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/S15327590IJHC1501_14"
+      },
+      {
+        "key": "e_1_3_3_3_36_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/286498.286737"
+      },
+      {
+        "key": "e_1_3_3_3_37_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jnca.2019.102423"
+      },
+      {
+        "key": "e_1_3_3_3_38_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.bspc.2020.101894"
+      },
+      {
+        "key": "e_1_3_3_3_39_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3555761"
+      },
+      {
+        "key": "e_1_3_3_3_40_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.patrec.2019.01.008"
+      },
+      {
+        "key": "e_1_3_3_3_41_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1287/isre.2016.0644"
+      },
+      {
+        "key": "e_1_3_3_3_42_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/jtaer17010011"
+      },
+      {
+        "key": "e_1_3_3_3_43_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijhcs.2019.10.001"
+      },
+      {
+        "key": "e_1_3_3_3_44_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.23887/janapati.v12i1.59746"
+      },
+      {
+        "key": "e_1_3_3_3_45_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3532106.3533528"
+      },
+      {
+        "key": "e_1_3_3_3_46_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11423-006-8805-z"
+      },
+      {
+        "key": "e_1_3_3_3_47_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.48550/arXiv.2302.07406"
+      },
+      {
+        "key": "e_1_3_3_3_48_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3196709.3196784"
+      },
+      {
+        "key": "e_1_3_3_3_49_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ACCESS.2021.3103893"
+      },
+      {
+        "key": "e_1_3_3_3_50_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3411764.3445335"
+      },
+      {
+        "key": "e_1_3_3_3_51_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3544549.3577042"
+      },
+      {
+        "key": "e_1_3_3_3_52_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3544548.3581247"
+      },
+      {
+        "key": "e_1_3_3_3_53_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3491102.3517647"
+      },
+      {
+        "key": "e_1_3_3_3_54_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pdig.0000198"
+      },
+      {
+        "key": "e_1_3_3_3_55_1",
+        "unstructured": "Vivian Lai Chacha Chen Q. Vera Liao Alison Smith-Renner and Chenhao Tan. 2021. Towards a Science of Human-AI Decision Making: A Survey of Empirical Studies. arxiv:2112.11471 [cs]http://arxiv.org/abs/2112.11471"
+      },
+      {
+        "key": "e_1_3_3_3_56_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2901790.2901842"
+      },
+      {
+        "key": "e_1_3_3_3_57_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1023/A:1015036910358"
+      },
+      {
+        "key": "e_1_3_3_3_58_1",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Bingjie Liu. 2021. In AI We Trust? Effects of Agency Locus and Transparency on Uncertainty Reduction in Human–AI Interaction. (2021). Issue zmab013. https://doi.org/10.1093/jcmc/zmab013",
+        "DOI": "10.1093/jcmc"
+      },
+      {
+        "key": "e_1_3_3_3_59_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2858036.2858288"
+      },
+      {
+        "key": "e_1_3_3_3_60_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3025453.3025786"
+      },
+      {
+        "key": "e_1_3_3_3_61_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3359297"
+      },
+      {
+        "key": "e_1_3_3_3_62_1",
+        "volume-title": "Conversational AI: Dialogue Systems, Conversational Agents, and Chatbots. Morgan & Claypool (Synthesis Lectures on Human Language Technologies, edited by Graeme Hirst).",
+        "author": "McTear Michael",
+        "year": "2020",
+        "unstructured": "Michael McTear. 2020. Conversational AI: Dialogue Systems, Conversational Agents, and Chatbots. Morgan & Claypool (Synthesis Lectures on Human Language Technologies, edited by Graeme Hirst)."
+      },
+      {
+        "key": "e_1_3_3_3_63_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-319-67744-6_28"
+      },
+      {
+        "key": "e_1_3_3_3_64_1",
+        "unstructured": "Matt Moran. 2022. 25+ Top Chatbot Statistics: Usage Demographics Trends. https://startupbonsai.com/chatbot-statistics/"
+      },
+      {
+        "key": "e_1_3_3_3_65_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1134285.1134365"
+      },
+      {
+        "key": "e_1_3_3_3_66_1",
+        "unstructured": "Jakob Nielsen. 2023. UX Needs a Sense of Urgency About AI. https://www.uxtigers.com/post/ux-urgency-ai"
+      },
+      {
+        "key": "e_1_3_3_3_67_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1142405.1142439"
+      },
+      {
+        "key": "e_1_3_3_3_68_1",
+        "volume-title": "Proceedings of the 2nd European and the 5th Nordic Symposium on Multimodal Communication, Vol. 110",
+        "author": "Nothdurft Florian",
+        "year": "2015",
+        "unstructured": "Florian Nothdurft, Stefan Ultes, and Wolfgang Minker. 2015. Finding Appropriate Interaction Strategies for Proactive Dialogue Systems—An Open Quest. In Proceedings of the 2nd European and the 5th Nordic Symposium on Multimodal Communication, Vol. 110. Tartu, Estonia, 73–80."
+      },
+      {
+        "key": "e_1_3_3_3_69_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-540-39929-2_6"
+      },
+      {
+        "key": "e_1_3_3_3_70_1",
+        "unstructured": "OpenAI. 2023. ChatGPT. https://chat.openai.com"
+      },
+      {
+        "key": "e_1_3_3_3_71_1",
+        "unstructured": "OpenAI. 2023. ChatGPT — Release Notes. https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      },
+      {
+        "key": "e_1_3_3_3_72_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.dss.2013.05.003"
+      },
+      {
+        "key": "e_1_3_3_3_73_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3098279.3098558"
+      },
+      {
+        "key": "e_1_3_3_3_74_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ACII.2013.17"
+      },
+      {
+        "key": "e_1_3_3_3_75_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2583008.2583009"
+      },
+      {
+        "key": "e_1_3_3_3_76_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S1319-1578(08)80003-1"
+      },
+      {
+        "key": "e_1_3_3_3_77_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3173574.3173965"
+      },
+      {
+        "key": "e_1_3_3_3_78_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TVCG.2021.3114822"
+      },
+      {
+        "key": "e_1_3_3_3_79_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neucom.2011.10.041"
+      },
+      {
+        "key": "e_1_3_3_3_80_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Wilbert Tabone and Joost de Winter. 2023. Using ChatGPT for Human-Computer Interaction Research: A Primer.",
+        "DOI": "10.1098/rsos.231053"
+      },
+      {
+        "key": "e_1_3_3_3_81_1",
+        "unstructured": "UserLike. 2022. What Do Your Customers Actually Think About Chatbots? [Research Study]. https://www.userlike.com/en/blog/consumer-chatbot-perceptions"
+      },
+      {
+        "key": "e_1_3_3_3_82_1",
+        "unstructured": "Uxcel. 2023. AI in UI/UX Design Course. https://app.uxcel.com/courses/ai-in-ux-ui-design"
+      },
+      {
+        "key": "e_1_3_3_3_83_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/d41586-023-00288-7"
+      },
+      {
+        "key": "e_1_3_3_3_84_1",
+        "unstructured": "Zengzhi Wang Qiming Xie Zixiang Ding Yi Feng and Rui Xia. 2023. Is ChatGPT a Good Sentiment Analyzer? A Preliminary Study. https://arxiv.org/abs/2304.04339v1"
+      },
+      {
+        "key": "e_1_3_3_3_85_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jbusres.2022.08.012"
+      },
+      {
+        "key": "e_1_3_3_3_86_1",
+        "volume-title": "Proceedings of the Third International Joint Conference on Autonomous Agents and Multiagent Systems -",
+        "volume": "1",
+        "author": "Xiao Jun",
+        "year": "2004",
+        "unstructured": "Jun Xiao, John Stasko, and Richard Catrambone. 2004. An Empirical Study of the Effect of Agent Competence on User Performance and Perception. In Proceedings of the Third International Joint Conference on Autonomous Agents and Multiagent Systems - Volume 1 (USA) (AAMAS ’04). IEEE Computer Society, 178–185."
+      },
+      {
+        "key": "e_1_3_3_3_87_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3313831.3376301"
+      },
+      {
+        "key": "e_1_3_3_3_88_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3351095.3372852"
+      },
+      {
+        "key": "e_1_3_3_3_89_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3491102.3501855"
+      },
+      {
+        "key": "e_1_3_3_3_90_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3436954"
+      }
+    ],
+    "event": {
+      "name": "CHI '24: CHI Conference on Human Factors in Computing Systems",
+      "location": "Honolulu HI USA",
+      "acronym": "CHI '24",
+      "sponsor": [
+        "SIGCHI ACM Special Interest Group on Computer-Human Interaction",
+        "SIGACCESS ACM Special Interest Group on Accessible Computing"
+      ]
+    },
+    "container-title": [
+      "Proceedings of the CHI Conference on Human Factors in Computing Systems"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://dl.acm.org/doi/10.1145/3613904.3642168",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://dl.acm.org/doi/pdf/10.1145/3613904.3642168",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          6,
+          18
+        ]
+      ],
+      "date-time": "2025-06-18T19:56:42Z",
+      "timestamp": 1750276602000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://dl.acm.org/doi/10.1145/3613904.3642168"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "references-count": 90,
+    "alternative-id": [
+      "10.1145/3613904.3642168",
+      "10.1145/3613904"
+    ],
+    "URL": "https://doi.org/10.1145/3613904.3642168",
+    "relation": {},
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2024-05-11",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          28
+        ]
+      ],
+      "date-time": "2026-11-28T19:38:13Z",
+      "timestamp": 1795894693696,
+      "version": "4.11.3"
+    },
+    "publisher-location": "New York, NY, USA",
+    "reference-count": 71,
+    "publisher": "ACM",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              4,
+              25
+            ]
+          ],
+          "date-time": "2025-04-25T00:00:00Z",
+          "timestamp": 1745539200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "dl.acm.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          26
+        ]
+      ]
+    },
+    "DOI": "10.1145/3706598.3713760",
+    "type": "proceedings-article",
+    "created": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          24
+        ]
+      ],
+      "date-time": "2025-04-24T04:24:56Z",
+      "timestamp": 1745468696000
+    },
+    "page": "1-19",
+    "update-policy": "https://doi.org/10.1145/crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 46,
+    "title": [
+      "Proactive Conversational Agents with Inner Thoughts"
+    ],
+    "prefix": "10.1145",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-6988-5471",
+        "authenticated-orcid": false,
+        "given": "Xingyu Bruce",
+        "family": "Liu",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "HCI Research, UCLA, Los Angeles, California, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1401-8482",
+        "authenticated-orcid": false,
+        "given": "Shitao",
+        "family": "Fang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Interactive Intelligent Systems Laboratory, The University of Tokyo, Tokyo, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0850-5831",
+        "authenticated-orcid": false,
+        "given": "Weiyan",
+        "family": "Shi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Northeastern University, Boston, Massachusetts, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5598-5324",
+        "authenticated-orcid": false,
+        "given": "Chien-Sheng",
+        "family": "Wu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Salesforce AI, Palo Alto, California, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5495-6441",
+        "authenticated-orcid": false,
+        "given": "Takeo",
+        "family": "Igarashi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "The University of Tokyo, Tokyo, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8527-1744",
+        "authenticated-orcid": false,
+        "given": "Xiang 'Anthony'",
+        "family": "Chen",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "HCI Research, UCLA, Los Angeles, California, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "320",
+    "published-online": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          25
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_3_3_2_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "James E Allen Curry I Guinn and Eric Horvtz. 1999. Mixed-initiative interaction. IEEE Intelligent Systems and their Applications 14 5 (1999) 14–23.",
+        "DOI": "10.1109/5254.796083"
+      },
+      {
+        "key": "e_1_3_3_3_3_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3196709.3196734"
+      },
+      {
+        "key": "e_1_3_3_3_4_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3272973.3272990"
+      },
+      {
+        "key": "e_1_3_3_3_5_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Christoph Bartneck Dana Kulić Elizabeth Croft and Susana Zoghbi. 2009. Measurement instruments for the anthropomorphism animacy likeability perceived intelligence and perceived safety of robots. International journal of social robotics 1 (2009) 71–81.",
+        "DOI": "10.1007/s12369-008-0001-3"
+      },
+      {
+        "key": "e_1_3_3_3_6_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/11164-000"
+      },
+      {
+        "key": "e_1_3_3_3_7_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3471158.3472232"
+      },
+      {
+        "key": "e_1_3_3_3_8_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3115/1708376.1708411"
+      },
+      {
+        "key": "e_1_3_3_3_9_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3115/1708376.1708409"
+      },
+      {
+        "key": "e_1_3_3_3_10_2",
+        "first-page": "98",
+        "volume-title": "Proceedings of the SIGDIAL 2011 Conference",
+        "author": "Bohus Dan",
+        "year": "2011",
+        "unstructured": "Dan Bohus and Eric Horvitz. 2011. Multiparty turn taking in situated dialog: Study, lessons, and directions. In Proceedings of the SIGDIAL 2011 Conference. 98–109."
+      },
+      {
+        "key": "e_1_3_3_3_11_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Simone Borsci Alessio Malizia Martin Schmettow Frank Van Der Velde Gunay Tariverdiyeva Divyaa Balaji and Alan Chamberlain. 2022. The chatbot usability scale: the design and pilot of a usability scale for interaction with AI-based conversational agents. Personal and ubiquitous computing 26 (2022) 95–119.",
+        "DOI": "10.1007/s00779-021-01582-9"
+      },
+      {
+        "key": "e_1_3_3_3_12_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Paul T Brady. 1968. A statistical analysis of on-off patterns in 16 conversations. Bell System Technical Journal 47 1 (1968) 73–91.",
+        "DOI": "10.1002/j.1538-7305.1968.tb00031.x"
+      },
+      {
+        "key": "e_1_3_3_3_13_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Virginia Braun and Victoria Clarke. 2006. Using thematic analysis in psychology. Qualitative research in psychology 3 2 (2006) 77–101.",
+        "DOI": "10.1191/1478088706qp063oa"
+      },
+      {
+        "key": "e_1_3_3_3_14_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511813085"
+      },
+      {
+        "key": "e_1_3_3_3_15_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Shuo-yiin Chang Bo Li Tara N Sainath Chao Zhang Trevor Strohman Qiao Liang and Yanzhang He. 2022. Turn-taking prediction for natural conversational speech. arXiv preprint arXiv:https://arXiv.org/abs/2208.13321 (2022).",
+        "DOI": "10.21437/Interspeech.2022-566"
+      },
+      {
+        "key": "e_1_3_3_3_16_2",
+        "unstructured": "Maira Gatti de Bayser Paulo Cavalin Claudio Pinhanez and Bianca Zadrozny. 2019. Learning multi-party turn-taking models from dialogue logs. arXiv preprint arXiv:https://arXiv.org/abs/1907.02090 (2019)."
+      },
+      {
+        "key": "e_1_3_3_3_17_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Yang Deng Wenqiang Lei Wai Lam and Tat-Seng Chua. 2023. A survey on proactive dialogue systems: Problems methods and prospects. arXiv preprint arXiv:https://arXiv.org/abs/2305.02750 (2023).",
+        "DOI": "10.24963/ijcai.2023/738"
+      },
+      {
+        "key": "e_1_3_3_3_18_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Starkey Duncan. 1972. Some signals and rules for taking speaking turns in conversations. Journal of personality and social psychology 23 2 (1972) 283.",
+        "DOI": "10.1037/h0033031"
+      },
+      {
+        "key": "e_1_3_3_3_19_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Starkey Duncan Jr and George Niederehe. 1974. On signalling that it’s your turn to speak. Journal of experimental social psychology 10 3 (1974) 234–247.",
+        "DOI": "10.1016/0022-1031(74)90070-5"
+      },
+      {
+        "key": "e_1_3_3_3_20_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Paul Ekman and Wallace V Friesen. 1969. The repertoire of nonverbal behavior: Categories origins usage and coding. semiotica 1 1 (1969) 49–98.",
+        "DOI": "10.1515/semi.1969.1.1.49"
+      },
+      {
+        "key": "e_1_3_3_3_21_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Erik Ekstedt and Gabriel Skantze. 2020. Turngpt: a transformer-based language model for predicting turn-taking in spoken dialog. arXiv preprint arXiv:https://arXiv.org/abs/2010.10874 (2020).",
+        "DOI": "10.18653/v1/2020.findings-emnlp.268"
+      },
+      {
+        "key": "e_1_3_3_3_22_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Jonathan St BT Evans. 2008. Dual-processing accounts of reasoning judgment and social cognition. Annu. Rev. Psychol. 59 1 (2008) 255–278.",
+        "DOI": "10.1146/annurev.psych.59.103006.093629"
+      },
+      {
+        "key": "e_1_3_3_3_23_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Cecilia E Ford and Sandra A Thompson. 1996. Interactional units in conversation: Syntactic intonational and pragmatic resources for the management of turns. Studies in interactional sociolinguistics 13 (1996) 134–184.",
+        "DOI": "10.1017/CBO9780511620874.003"
+      },
+      {
+        "key": "e_1_3_3_3_24_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1561/9781680835533"
+      },
+      {
+        "key": "e_1_3_3_3_25_2",
+        "volume-title": "Interaction Ritual: Essays on Face-to-Face Behavior",
+        "author": "Goffman Erving",
+        "year": "1967",
+        "unstructured": "Erving Goffman. 1967. Interaction Ritual: Essays on Face-to-Face Behavior. Doubleday."
+      },
+      {
+        "key": "e_1_3_3_3_26_2",
+        "first-page": "41",
+        "volume-title": "Syntax and semantics",
+        "author": "Grice H. P.",
+        "year": "1975",
+        "unstructured": "H. P. Grice. 1975. Logic and conversation. In Syntax and semantics. Vol. 3. Academic Press, 41–58."
+      },
+      {
+        "key": "e_1_3_3_3_27_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1124772.1124961"
+      },
+      {
+        "key": "e_1_3_3_3_28_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3115/116580.116613"
+      },
+      {
+        "key": "e_1_3_3_3_29_2",
+        "volume-title": "Contextual design: defining customer-centered systems",
+        "author": "Holtzblatt Karen",
+        "year": "1997",
+        "unstructured": "Karen Holtzblatt and Hugh Beyer. 1997. Contextual design: defining customer-centered systems. Elsevier."
+      },
+      {
+        "key": "e_1_3_3_3_30_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/302979.303030"
+      },
+      {
+        "key": "e_1_3_3_3_31_2",
+        "unstructured": "Edward J Hu Yelong Shen Phillip Wallis Zeyuan Allen-Zhu Yuanzhi Li Shean Wang Lu Wang and Weizhu Chen. 2021. Lora: Low-rank adaptation of large language models. arXiv preprint arXiv:https://arXiv.org/abs/2106.09685 (2021)."
+      },
+      {
+        "key": "e_1_3_3_3_32_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2663204.2663271"
+      },
+      {
+        "key": "e_1_3_3_3_33_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.18653/v1/2023.eacl-main.81"
+      },
+      {
+        "key": "e_1_3_3_3_34_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.18653/v1/2021.sigdial-1.17"
+      },
+      {
+        "key": "e_1_3_3_3_35_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ASRU.2017.8268943"
+      },
+      {
+        "key": "e_1_3_3_3_36_2",
+        "volume-title": "The Soar cognitive architecture",
+        "author": "Laird John E",
+        "year": "2019",
+        "unstructured": "John E Laird. 2019. The Soar cognitive architecture. MIT press."
+      },
+      {
+        "key": "e_1_3_3_3_37_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3539618.3594250"
+      },
+      {
+        "key": "e_1_3_3_3_38_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3544548.3581566"
+      },
+      {
+        "key": "e_1_3_3_3_39_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Yang Liu Dan Iter Yichong Xu Shuohang Wang Ruochen Xu and Chenguang Zhu. 2023. G-eval: Nlg evaluation using gpt-4 with better human alignment. arXiv preprint arXiv:https://arXiv.org/abs/2303.16634 (2023).",
+        "DOI": "10.18653/v1/2023.emnlp-main.153"
+      },
+      {
+        "key": "e_1_3_3_3_40_2",
+        "unstructured": "Zeming Liu Haifeng Wang Zheng-Yu Niu Hua Wu Wanxiang Che and Ting Liu. 2020. Towards conversational recommendation over multi-type dialogs. arXiv preprint arXiv:https://arXiv.org/abs/2005.03954 (2020)."
+      },
+      {
+        "key": "e_1_3_3_3_41_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "John K Local John Kelly and William HG Wells. 1986. Towards a phonology of conversation: turn-taking in Tyneside English1. Journal of Linguistics 22 2 (1986) 411–437.",
+        "DOI": "10.1017/S0022226700010859"
+      },
+      {
+        "key": "e_1_3_3_3_42_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "David H McFarland. 2001. Respiratory markers of conversational interaction. (2001).",
+        "DOI": "10.1044/1092-4388(2001/012)"
+      },
+      {
+        "key": "e_1_3_3_3_43_2",
+        "first-page": "7721",
+        "volume-title": "International conference on machine learning",
+        "author": "Miller John P",
+        "year": "2021",
+        "unstructured": "John P Miller, Rohan Taori, Aditi Raghunathan, Shiori Sagawa, Pang Wei Koh, Vaishaal Shankar, Percy Liang, Yair Carmon, and Ludwig Schmidt. 2021. Accuracy on the line: on the strong correlation between out-of-distribution and in-distribution generalization. In International conference on machine learning. PMLR, 7721–7735."
+      },
+      {
+        "key": "e_1_3_3_3_44_2",
+        "unstructured": "OpenAI. 2024. Learning to Reason with LLMs. (September 2024). https://openai.com/index/learning-to-reason-with-llms/"
+      },
+      {
+        "key": "e_1_3_3_3_45_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3586183.3606763"
+      },
+      {
+        "key": "e_1_3_3_3_46_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/11550617_19"
+      },
+      {
+        "key": "e_1_3_3_3_47_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/11550617_20"
+      },
+      {
+        "key": "e_1_3_3_3_48_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3404835.3462839"
+      },
+      {
+        "key": "e_1_3_3_3_49_2",
+        "first-page": "487",
+        "volume-title": "The Proceedings of the First International Conference on the Practical Application of Intelligent Agents and Multi Agent Technology",
+        "volume": "1",
+        "author": "Rhodes Bradley",
+        "year": "1996",
+        "unstructured": "Bradley Rhodes and Thad Starner. 1996. Remembrance Agent: A Continuously Running Automated Information Retrieval System. In The Proceedings of the First International Conference on the Practical Application of Intelligent Agents and Multi Agent Technology , Vol. 1. ACM, 487–495."
+      },
+      {
+        "key": "e_1_3_3_3_50_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Frank E Ritter Farnaz Tehranchi and Jacob D Oury. 2019. ACT-R: A cognitive architecture for modeling cognition. Wiley Interdisciplinary Reviews: Cognitive Science 10 3 (2019) e1488.",
+        "DOI": "10.1002/wcs.1488"
+      },
+      {
+        "key": "e_1_3_3_3_51_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Sonia Roccas Lilach Sagiv Shalom H Schwartz and Ariel Knafo. 2002. The big five personality factors and personal values. Personality and social psychology bulletin 28 6 (2002) 789–801.",
+        "DOI": "10.1177/0146167202289008"
+      },
+      {
+        "key": "e_1_3_3_3_52_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315080932"
+      },
+      {
+        "key": "e_1_3_3_3_53_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Harvey Sacks Emanuel A Schegloff and Gail Jefferson. 1974. A simplest systematics for the organization of turn-taking for conversation. language 50 4 (1974) 696–735.",
+        "DOI": "10.1353/lan.1974.0010"
+      },
+      {
+        "key": "e_1_3_3_3_54_2",
+        "volume-title": "LREC",
+        "author": "Shaikh Samira",
+        "year": "2010",
+        "unstructured": "Samira Shaikh, Tomek Strzalkowski, George Aaron Broadwell, Jennifer Stromer-Galley, Sarah M Taylor, and Nick Webb. 2010. MPC: A Multi-Party Chat Corpus for Modeling Social Phenomena in Discourse.. In LREC. Citeseer."
+      },
+      {
+        "key": "e_1_3_3_3_55_2",
+        "unstructured": "Noah Shinn Federico Cassano Ashwin Gopinath Karthik Narasimhan and Shunyu Yao. 2024. Reflexion: Language agents with verbal reinforcement learning. Advances in Neural Information Processing Systems 36 (2024)."
+      },
+      {
+        "key": "e_1_3_3_3_56_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Gabriel Skantze. 2021. Turn-taking in conversational systems and human-robot interaction: a review. Computer Speech & Language 67 (2021) 101178.",
+        "DOI": "10.1016/j.csl.2020.101178"
+      },
+      {
+        "key": "e_1_3_3_3_57_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5555/38407"
+      },
+      {
+        "key": "e_1_3_3_3_58_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Jianheng Tang Tiancheng Zhao Chenyan Xiong Xiaodan Liang Eric P Xing and Zhiting Hu. 2019. Target-guided open-domain conversation. arXiv preprint arXiv:https://arXiv.org/abs/1905.11553 (2019).",
+        "DOI": "10.18653/v1/P19-1565"
+      },
+      {
+        "key": "e_1_3_3_3_59_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Louis Ten Bosch Nelleke Oostdijk and Lou Boves. 2005. On temporal aspects of turn taking in conversational dialogues. Speech Communication 47 1-2 (2005) 80–86.",
+        "DOI": "10.1016/j.specom.2005.05.009"
+      },
+      {
+        "key": "e_1_3_3_3_60_2",
+        "unstructured": "Naftali Tishby Fernando C Pereira and William Bialek. 2000. The information bottleneck method. arXiv preprint physics/0004057 (2000)."
+      },
+      {
+        "key": "e_1_3_3_3_61_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.18653/v1/2007.sigdial-1.15"
+      },
+      {
+        "key": "e_1_3_3_3_62_2",
+        "unstructured": "Marilyn Walker and Steve Whittaker. 1995. Mixed initiative in dialogue: An investigation into discourse segmentation. arXiv preprint cmp-lg/9504007 (1995)."
+      },
+      {
+        "key": "e_1_3_3_3_63_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3411764.3445645"
+      },
+      {
+        "key": "e_1_3_3_3_64_2",
+        "unstructured": "Jimmy Wei Kurt Shuster Arthur Szlam Jason Weston Jack Urbanek and Mojtaba Komeili. 2023. Multi-party chat: Conversational agents in group settings with humans and models. arXiv preprint arXiv:https://arXiv.org/abs/2304.13835 (2023)."
+      },
+      {
+        "key": "e_1_3_3_3_65_2",
+        "unstructured": "Jason Wei Xuezhi Wang Dale Schuurmans Maarten Bosma Fei Xia Ed Chi Quoc V Le Denny Zhou et al. 2022. Chain-of-thought prompting elicits reasoning in large language models. Advances in neural information processing systems 35 (2022) 24824–24837."
+      },
+      {
+        "key": "e_1_3_3_3_66_2",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Joseph Weizenbaum. 1966. ELIZA—a Computer Program for the Study of Natural Language Communication between Man and Machine. Commun. ACM 9 1 (jan 1966) 36–45. 10.1145/365153.365168",
+        "DOI": "10.1145/365153.365168"
+      },
+      {
+        "key": "e_1_3_3_3_67_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/958160.958187"
+      },
+      {
+        "key": "e_1_3_3_3_68_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.18653/v1/2020.acl-main.166"
+      },
+      {
+        "key": "e_1_3_3_3_69_2",
+        "first-page": "852",
+        "volume-title": "Proceedings of the 37th Pacific Asia Conference on Language, Information and Computation",
+        "author": "Yamashita Sanae",
+        "year": "2023",
+        "unstructured": "Sanae Yamashita, Koji Inoue, Ao Guo, Shota Mochizuki, Tatsuya Kawahara, and Ryuichiro Higashinaka. 2023. Realpersonachat: A realistic persona chat corpus with interlocutors’ own personalities. In Proceedings of the 37th Pacific Asia Conference on Language, Information and Computation. 852–861."
+      },
+      {
+        "key": "e_1_3_3_3_70_2",
+        "unstructured": "Shunyu Yao Dian Yu Jeffrey Zhao Izhak Shafran Tom Griffiths Yuan Cao and Karthik Narasimhan. 2024. Tree of thoughts: Deliberate problem solving with large language models. Advances in Neural Information Processing Systems 36 (2024)."
+      },
+      {
+        "key": "e_1_3_3_3_71_2",
+        "unstructured": "Shunyu Yao Jeffrey Zhao Dian Yu Nan Du Izhak Shafran Karthik Narasimhan and Yuan Cao. 2022. React: Synergizing reasoning and acting in language models. arXiv preprint arXiv:https://arXiv.org/abs/2210.03629 (2022)."
+      },
+      {
+        "key": "e_1_3_3_3_72_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Saizheng Zhang. 2018. Personalizing dialogue agents: I have a dog do you have pets too. arXiv preprint arXiv:https://arXiv.org/abs/1801.07243 (2018).",
+        "DOI": "10.18653/v1/P18-1205"
+      }
+    ],
+    "event": {
+      "name": "CHI 2025: CHI Conference on Human Factors in Computing Systems",
+      "location": "Yokohama Japan",
+      "acronym": "CHI '25",
+      "sponsor": [
+        "SIGCHI ACM Special Interest Group on Computer-Human Interaction"
+      ]
+    },
+    "container-title": [
+      "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://dl.acm.org/doi/10.1145/3706598.3713760",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://dl.acm.org/doi/pdf/10.1145/3706598.3713760",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          7,
+          4
+        ]
+      ],
+      "date-time": "2025-07-04T05:21:14Z",
+      "timestamp": 1751606474000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://dl.acm.org/doi/10.1145/3706598.3713760"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          25
+        ]
+      ]
+    },
+    "references-count": 71,
+    "alternative-id": [
+      "10.1145/3706598.3713760",
+      "10.1145/3706598"
+    ],
+    "URL": "https://doi.org/10.1145/3706598.3713760",
+    "relation": {},
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          25
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2025-04-25",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          14
+        ]
+      ],
+      "date-time": "2026-11-14T13:24:15Z",
+      "timestamp": 1794662655241,
+      "version": "4.9.1"
+    },
+    "publisher-location": "New York, NY, USA",
+    "reference-count": 93,
+    "publisher": "ACM",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              4,
+              25
+            ]
+          ],
+          "date-time": "2025-04-25T00:00:00Z",
+          "timestamp": 1745539200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://www.acm.org/publications/policies/copyright_policy#Background"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "dl.acm.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          26
+        ]
+      ]
+    },
+    "DOI": "10.1145/3706598.3713357",
+    "type": "proceedings-article",
+    "created": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          23
+        ]
+      ],
+      "date-time": "2025-04-23T23:33:32Z",
+      "timestamp": 1745451212000
+    },
+    "page": "1-21",
+    "update-policy": "https://doi.org/10.1145/crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 49,
+    "title": [
+      "Assistance or Disruption? Exploring and Evaluating the Design and Trade-offs of Proactive AI Programming Support"
+    ],
+    "prefix": "10.1145",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0000-4722-0631",
+        "authenticated-orcid": false,
+        "given": "Kevin",
+        "family": "Pu",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science, University of Toronto, Toronto, Ontario, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0007-7964-7702",
+        "authenticated-orcid": false,
+        "given": "Daniel",
+        "family": "Lazaro",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science, University of Toronto, Toronto, Ontario, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8910-0822",
+        "authenticated-orcid": false,
+        "given": "Ian",
+        "family": "Arawjo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Montréal HCI, Université de Montréal, Montréal, Quebec, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9425-0881",
+        "authenticated-orcid": false,
+        "given": "Haijun",
+        "family": "Xia",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Cognitive Science and Design Lab, University of California, San Diego, San Diego, California, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3368-0180",
+        "authenticated-orcid": false,
+        "given": "Ziang",
+        "family": "Xiao",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Computer Science, Johns Hopkins University, Baltimore, Maryland, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0494-5373",
+        "authenticated-orcid": false,
+        "given": "Tovi",
+        "family": "Grossman",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science, University of Toronto, Toronto, Ontario, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1646-6935",
+        "authenticated-orcid": false,
+        "given": "Yan",
+        "family": "Chen",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science, Virginia Tech, Blacksburg, Virginia, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "320",
+    "published-online": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          25
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_3_3_2_2",
+        "volume-title": "The Cambridge Handbook of the Learning Sciences (2 ed.)",
+        "year": "2014",
+        "unstructured": "2014. The Cambridge Handbook of the Learning Sciences (2 ed.). Cambridge University Press."
+      },
+      {
+        "key": "e_1_3_3_3_3_2",
+        "unstructured": "2023. ChatGPT. https://openai.com/chatgpt Retrieved Sep 2023."
+      },
+      {
+        "key": "e_1_3_3_3_4_2",
+        "unstructured": "2023. Fastify. https://fastify.io/ Retrieved August 2023."
+      },
+      {
+        "key": "e_1_3_3_3_5_2",
+        "unstructured": "2023. Github Copilot. https://github.com/features/copilot Retrieved August 2023."
+      },
+      {
+        "key": "e_1_3_3_3_6_2",
+        "unstructured": "2023. Github Copilot X. https://github.com/features/preview/copilot-x Retrieved August 2023."
+      },
+      {
+        "key": "e_1_3_3_3_7_2",
+        "unstructured": "2023. IntelliSense. https://code.visualstudio.com/docs/editor/intellisense Retrieved Sep 2023."
+      },
+      {
+        "key": "e_1_3_3_3_8_2",
+        "unstructured": "2023. LangChain. https://docs.langchain.com/docs/ Retrieved August 2023."
+      },
+      {
+        "key": "e_1_3_3_3_9_2",
+        "unstructured": "2023. Monaco Editor. https://microsoft.github.io/monaco-editor/ Retrieved August 2023."
+      },
+      {
+        "key": "e_1_3_3_3_10_2",
+        "unstructured": "2023. Node.js. https://nodejs.org/en Retrieved August 2023."
+      },
+      {
+        "key": "e_1_3_3_3_11_2",
+        "unstructured": "2023. Open AI API. https://openai.com/blog/openai-api Retrieved Sep 2023."
+      },
+      {
+        "key": "e_1_3_3_3_12_2",
+        "unstructured": "2023. React. https://react.dev/ Retrieved August 2023."
+      },
+      {
+        "key": "e_1_3_3_3_13_2",
+        "unstructured": "2023. Stack Overflow. https://stackoverflow.com Accessed: Sep 2023."
+      },
+      {
+        "key": "e_1_3_3_3_14_2",
+        "unstructured": "2024. Copilot++. https://cursor.sh/cpp Retrieved March 2024."
+      },
+      {
+        "key": "e_1_3_3_3_15_2",
+        "unstructured": "2024. Genuis Your AI design companion. https://www.genius.design/ Retrieved March 2024."
+      },
+      {
+        "key": "e_1_3_3_3_16_2",
+        "unstructured": "2024. Introducing Devin the first AI software engineer. https://www.cognition-labs.com/blog Retrieved March 2024."
+      },
+      {
+        "key": "e_1_3_3_3_17_2",
+        "unstructured": "2024. Meeting Scheduler - LeetCode. https://leetcode.com/problems/meeting-scheduler/description/ Retrieved December 2024."
+      },
+      {
+        "key": "e_1_3_3_3_18_2",
+        "unstructured": "2024. Meeting Scheduler - LeetCode. https://leetcode.com/problems/guess-the-word/description/ Retrieved December 2024."
+      },
+      {
+        "key": "e_1_3_3_3_19_2",
+        "unstructured": "2024. Meeting Scheduler - LeetCode. https://leetcode.com/discuss/study-guide/2154270/low-level-design-of-splitwise Retrieved December 2024."
+      },
+      {
+        "key": "e_1_3_3_3_20_2",
+        "unstructured": "2024. Replit AI: Turning natural language into code. https://replit.com/ai Retrieved April 2024."
+      },
+      {
+        "key": "e_1_3_3_3_21_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Mark S Ackerman. 1998. Augmenting organizational memory: a field study of answer garden. ACM Transactions on Information Systems (TOIS) 16 3 (1998) 203–224.",
+        "DOI": "10.1145/290159.290160"
+      },
+      {
+        "key": "e_1_3_3_3_22_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/240080.240203"
+      },
+      {
+        "key": "e_1_3_3_3_23_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Emad Aghajani Csaba Nagy Olga Lucero Vega-Márquez Mario Linares-Vásquez Laura Moreno Gabriele Bavota and Michele Lanza. 2019. Software Documentation Issues Unveiled. 2019 IEEE/ACM 41st International Conference on Software Engineering (ICSE) (2019) 1199–1210. https://api.semanticscholar.org/CorpusID:174800564",
+        "DOI": "10.1109/ICSE.2019.00122"
+      },
+      {
+        "key": "e_1_3_3_3_24_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3290605.3300233"
+      },
+      {
+        "key": "e_1_3_3_3_25_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ICSMC.2000.885940"
+      },
+      {
+        "key": "e_1_3_3_3_26_2",
+        "first-page": "593",
+        "volume-title": "Interact",
+        "author": "Bailey Brian P",
+        "year": "2001",
+        "unstructured": "Brian P Bailey, Joseph A Konstan, and John V Carlis. 2001. The Effects of Interruptions on Task Performance, Annoyance, and Anxiety in the User Interface.. In Interact , Vol. 1. 593–601."
+      },
+      {
+        "key": "e_1_3_3_3_27_2",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Shraddha Barke Michael B. James and Nadia Polikarpova. 2023. Grounded Copilot: How Programmers Interact with Code-Generating Models. Proc. ACM Program. Lang. 7 OOPSLA1 Article 78 (April 2023) 27 pages. 10.1145/3586030",
+        "DOI": "10.1145/3586030"
+      },
+      {
+        "key": "e_1_3_3_3_28_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-540-39653-6_12"
+      },
+      {
+        "key": "e_1_3_3_3_29_2",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Nancy Baym Limor Shifman Christopher Persaud and Kelly Wagman. 2019. INTELLIGENT FAILURES: CLIPPY MEMES AND THE LIMITS OF DIGITAL ASSISTANTS. AoIR Selected Papers of Internet Research 2019 (Oct. 2019). 10.5210/spir.v2019i0.10923",
+        "DOI": "10.5210/spir.v2019i0.10923"
+      },
+      {
+        "key": "e_1_3_3_3_30_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1414004.1414026"
+      },
+      {
+        "key": "e_1_3_3_3_31_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Virginia Braun and Victoria Clarke. 2006. Using thematic analysis in psychology. Qualitative research in psychology 3 2 (2006) 77–101.",
+        "DOI": "10.1191/1478088706qp063oa"
+      },
+      {
+        "key": "e_1_3_3_3_32_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3025453.3025972"
+      },
+      {
+        "key": "e_1_3_3_3_33_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2858036.2858512"
+      },
+      {
+        "key": "e_1_3_3_3_34_2",
+        "unstructured": "Alistair Cockburn and Laurie Williams. 2000. The costs and benefits of pair programming. Extreme programming examined 8 (2000) 223–247."
+      },
+      {
+        "key": "e_1_3_3_3_35_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/RAISE.2012.6227970"
+      },
+      {
+        "key": "e_1_3_3_3_36_2",
+        "first-page": "71",
+        "volume-title": "People and computers XIV: Proceedings of HCI",
+        "volume": "2",
+        "author": "Czerwinski Mary",
+        "year": "2000",
+        "unstructured": "Mary Czerwinski, Edward Cutrell, and Eric Horvitz. 2000. Instant messaging: Effects of relevance and timing. In People and computers XIV: Proceedings of HCI , Vol. 2. 71–76."
+      },
+      {
+        "key": "e_1_3_3_3_37_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Robert A Deline Mary Czerwinski Brian Meyers Gina Venolia Steven Mark Drucker and George G. Robertson. 2006. Code Thumbnails: Using Spatial Memory to Navigate Source Code. Visual Languages and Human-Centric Computing (VL/HCC’06) (2006) 11–18. https://api.semanticscholar.org/CorpusID:2488857",
+        "DOI": "10.1109/VLHCC.2006.14"
+      },
+      {
+        "key": "e_1_3_3_3_38_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/143457.143468"
+      },
+      {
+        "key": "e_1_3_3_3_39_2",
+        "unstructured": "Ekwa Duala-Ekoko and Martin P. Robillard. 2010. The Information Gathering Strategies of API Learners. https://api.semanticscholar.org/CorpusID:6211126"
+      },
+      {
+        "key": "e_1_3_3_3_40_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3411764.3445188"
+      },
+      {
+        "key": "e_1_3_3_3_41_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-1-4471-0035-5_2"
+      },
+      {
+        "key": "e_1_3_3_3_42_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Scott D. Fleming Christopher Scaffidi David Piorkowski Margaret M. Burnett Rachel K. E. Bellamy Joseph Lawrance and Irwin Kwan. 2013. An Information Foraging Theory Perspective on Tools for Debugging Refactoring and Reuse Tasks. ACM Trans. Softw. Eng. Methodol. 22 (2013) 14:1–14:41. https://api.semanticscholar.org/CorpusID:10768741",
+        "DOI": "10.1145/2430545.2430551"
+      },
+      {
+        "key": "e_1_3_3_3_43_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Max Goldman and Rob Miller. 2008. Codetrail: Connecting source code and web resources. 2008 IEEE Symposium on Visual Languages and Human-Centric Computing (2008) 65–72. https://api.semanticscholar.org/CorpusID:7065522",
+        "DOI": "10.1109/VLHCC.2008.4639060"
+      },
+      {
+        "key": "e_1_3_3_3_44_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1031607.1031621"
+      },
+      {
+        "key": "e_1_3_3_3_45_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bjoern Hartmann Mark Dhillon and Matthew K. Chan. 2011. HyperSource: bridging the gap between source and code-related web sites. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (2011). https://api.semanticscholar.org/CorpusID:33484",
+        "DOI": "10.1145/1978942.1979263"
+      },
+      {
+        "key": "e_1_3_3_3_46_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Amber Horvath Michael Xieyang Liu River Hendriksen Connor Shannon Emma Paterson Kazi Jawad Andrew Peter Macvean and Brad A. Myers. 2021. Understanding How Programmers Can Use Annotations on Documentation. Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems (2021). https://api.semanticscholar.org/CorpusID:244130078",
+        "DOI": "10.1145/3491102.3502095"
+      },
+      {
+        "key": "e_1_3_3_3_47_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3613904.3642676"
+      },
+      {
+        "key": "e_1_3_3_3_48_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/302979.303030"
+      },
+      {
+        "key": "e_1_3_3_3_49_2",
+        "first-page": "263",
+        "volume-title": "Human-Computer Interaction: INTERACT",
+        "author": "Horvitz ECMCE",
+        "year": "2001",
+        "unstructured": "ECMCE Horvitz. 2001. Notification, disruption, and memory: Effects of messaging interruptions on memory and performance. In Human-Computer Interaction: INTERACT , Vol. 1. 263."
+      },
+      {
+        "key": "e_1_3_3_3_50_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/642611.642616"
+      },
+      {
+        "key": "e_1_3_3_3_51_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1054972.1055016"
+      },
+      {
+        "key": "e_1_3_3_3_52_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Ruud S. Jacobs Joyce Karreman and J. Botma. 2019. Beyond Clippy’s Counsel: Word Processor Feature Underuse among the Digital Generation. 2019 IEEE International Professional Communication Conference (ProComm) (2019) 145–153. https://api.semanticscholar.org/CorpusID:201065455",
+        "DOI": "10.1109/ProComm.2019.00033"
+      },
+      {
+        "key": "e_1_3_3_3_53_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3491102.3501870"
+      },
+      {
+        "key": "e_1_3_3_3_54_2",
+        "unstructured": "Carlos E. Jimenez John Yang Alexander Wettig Shunyu Yao Kexin Pei Ofir Press and Karthik Narasimhan. 2024. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? arxiv:https://arXiv.org/abs/2310.06770 [cs.CL] https://arxiv.org/abs/2310.06770"
+      },
+      {
+        "key": "e_1_3_3_3_55_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3544548.3580919"
+      },
+      {
+        "key": "e_1_3_3_3_56_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3631802.3631806"
+      },
+      {
+        "key": "e_1_3_3_3_57_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Ranim Khojah Mazen Mohamad Philipp Leitner and Francisco Gomes de Oliveira Neto. 2024. Beyond Code Generation: An Observational Study of ChatGPT Usage in Software Engineering Practice. Proc. ACM Softw. Eng. 1 (2024) 1819–1840. https://api.semanticscholar.org/CorpusID:269302970",
+        "DOI": "10.1145/3660788"
+      },
+      {
+        "key": "e_1_3_3_3_58_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Sehoon Kim Heesu Lee and Timothy Paul Connerton. 2020. How psychological safety affects team performance: mediating role of efficacy and learning behavior. Frontiers in psychology 11 (2020) 1581.",
+        "DOI": "10.3389/fpsyg.2020.01581"
+      },
+      {
+        "key": "e_1_3_3_3_59_2",
+        "unstructured": "Amy J. Ko Robert A Deline and Gina Venolia. 2007. Information Needs in Collocated Software Development Teams. 29th International Conference on Software Engineering (ICSE’07) (2007) 344–353. https://api.semanticscholar.org/CorpusID:11412"
+      },
+      {
+        "key": "e_1_3_3_3_60_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3027063.3053268"
+      },
+      {
+        "key": "e_1_3_3_3_61_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3597503.3608128"
+      },
+      {
+        "key": "e_1_3_3_3_62_2",
+        "unstructured": "Qianou Ma Tongshuang Sherry Wu and K. Koedinger. 2023. Is AI the better programming partner? Human-Human Pair Programming vs. Human-AI pAIr Programming. ArXiv abs/2306.05153 (2023). https://api.semanticscholar.org/CorpusID:259108930"
+      },
+      {
+        "key": "e_1_3_3_3_63_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1978942.1979366"
+      },
+      {
+        "key": "e_1_3_3_3_64_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1978942.1979349"
+      },
+      {
+        "key": "e_1_3_3_3_65_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Daniel C McFarlane and Kara A Latorella. 2002. The scope and importance of human interruption in human-computer interaction design. Human-Computer Interaction 17 1 (2002) 1–61.",
+        "DOI": "10.1207/S15327051HCI1701_1"
+      },
+      {
+        "key": "e_1_3_3_3_66_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Andrew M Mcnutt Chenglong Wang Robert DeLine and Steven Mark Drucker. 2023. On the Design of AI-powered Code Assistants for Notebooks. Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems (2023). https://api.semanticscholar.org/CorpusID:256274637",
+        "DOI": "10.1145/3544548.3580940"
+      },
+      {
+        "key": "e_1_3_3_3_67_2",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Christian Meurisch Cristina A. Mihale-Wilson Adrian Hawlitschek Florian Giger Florian Müller Oliver Hinz and Max Mühlhäuser. 2020. Exploring User Expectations of Proactive AI Systems. Proc. ACM Interact. Mob. Wearable Ubiquitous Technol. 4 4 Article 146 (dec 2020) 22 pages. 10.1145/3432193",
+        "DOI": "10.1145/3432193"
+      },
+      {
+        "key": "e_1_3_3_3_68_2",
+        "volume-title": "User Centered System Design: New Perspectives on Human- Computer Interaction",
+        "author": "Miyata Y .",
+        "year": "1986",
+        "unstructured": "Y . Miyata and D.A. Norman. 1986. The Control of Multiple Activities.. In User Centered System Design: New Perspectives on Human- Computer Interaction , Vol. Lawrence Erlbaum Associates, Hillsdale."
+      },
+      {
+        "key": "e_1_3_3_3_69_2",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Arghavan Moradi Dakhel Vahid Majdinasab Amin Nikanjam Foutse Khomh Michel C. Desmarais and Zhen Ming (Jack) Jiang. 2023. GitHub Copilot AI pair programmer: Asset or Liability? Journal of Systems and Software 203 (2023) 111734. 10.1016/j.jss.2023.111734",
+        "DOI": "10.1016/j.jss.2023.111734"
+      },
+      {
+        "key": "e_1_3_3_3_70_2",
+        "unstructured": "Hussein Mozannar Gagan Bansal Adam Fourney and Eric Horvitz. 2022. Reading Between the Lines: Modeling User Behavior and Costs in AI-Assisted Programming. ArXiv abs/2210.14306 (2022). https://api.semanticscholar.org/CorpusID:253117056"
+      },
+      {
+        "key": "e_1_3_3_3_71_2",
+        "unstructured": "Ambar Murillo and Sarah D’Angelo. 2023. An Engineering Perspective on Writing Assistants for Productivity and Creative Code."
+      },
+      {
+        "key": "e_1_3_3_3_72_2",
+        "unstructured": "Daye Nam Andrew Peter Macvean Vincent J. Hellendoorn Bogdan Vasilescu and Brad A. Myers. 2023. In-IDE Generation-based Information Support with a Large Language Model. ArXiv abs/2307.08177 (2023). https://api.semanticscholar.org/CorpusID:259937834"
+      },
+      {
+        "key": "e_1_3_3_3_73_2",
+        "unstructured": "OpenAI. 2023. GPT-4 Technical Report. ArXiv abs/2303.08774 (2023). https://api.semanticscholar.org/CorpusID:257532815"
+      },
+      {
+        "key": "e_1_3_3_3_74_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1753326.1753342"
+      },
+      {
+        "key": "e_1_3_3_3_75_2",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Chris Parnin and Spencer Rugaber. 2011. Resumption strategies for interrupted programming tasks. Software Quality Journal 19 1 (March 2011) 5–34. 10.1007/s11219-010-9104-9",
+        "DOI": "10.1007/s11219-010-9104-9"
+      },
+      {
+        "key": "e_1_3_3_3_76_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2750858.2805840"
+      },
+      {
+        "key": "e_1_3_3_3_77_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3581641.3584037"
+      },
+      {
+        "key": "e_1_3_3_3_78_2",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Ruhi Sarikaya. 2017. The Technology Behind Personal Digital Assistants: An overview of the system architecture and key components. IEEE Signal Processing Magazine 34 1 (2017) 67–81. 10.1109/MSP.2016.2617341",
+        "DOI": "10.1109/MSP.2016.2617341"
+      },
+      {
+        "key": "e_1_3_3_3_79_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2800835.2800961"
+      },
+      {
+        "key": "e_1_3_3_3_80_2",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Ben Shneiderman. 2020. Human-Centered Artificial Intelligence: Reliable Safe &; Trustworthy. International Journal of Human–Computer Interaction 36 6 (March 2020) 495–504. 10.1080/10447318.2020.1741118",
+        "DOI": "10.1080/10447318.2020.1741118"
+      },
+      {
+        "key": "e_1_3_3_3_81_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/1027933.1027936"
+      },
+      {
+        "key": "e_1_3_3_3_82_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2145204.2145275"
+      },
+      {
+        "key": "e_1_3_3_3_83_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2939672.2939676"
+      },
+      {
+        "key": "e_1_3_3_3_84_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3368089.3417058"
+      },
+      {
+        "key": "e_1_3_3_3_85_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Mojtaba Vaismoradi Hannele Turunen and Terese Bondas. 2013. Content analysis and thematic analysis: Implications for conducting a qualitative descriptive study. Nursing & health sciences 15 3 (2013) 398–405.",
+        "DOI": "10.1111/nhs.12048"
+      },
+      {
+        "key": "e_1_3_3_3_86_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ICSE-SEIP58684.2023.00022"
+      },
+      {
+        "key": "e_1_3_3_3_87_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3491101.3519665"
+      },
+      {
+        "key": "e_1_3_3_3_88_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Rini van Solingen Egon Berghout and Frank van Latum. 1998. Interrupts: Just a Minute Never Is. IEEE Softw. 15 (1998) 97–103. https://api.semanticscholar.org/CorpusID:38763063",
+        "DOI": "10.1109/52.714843"
+      },
+      {
+        "key": "e_1_3_3_3_89_2",
+        "unstructured": "Helena Vasconcelos Gagan Bansal Adam Fourney Qingzi Vera Liao and Jennifer Wortman Vaughan. 2023. Generation Probabilities Are Not Enough: Exploring the Effectiveness of Uncertainty Highlighting in AI-Powered Code Completions. ArXiv abs/2302.07248 (2023). https://api.semanticscholar.org/CorpusID:256846746"
+      },
+      {
+        "key": "e_1_3_3_3_90_2",
+        "unstructured": "Xingyao Wang Boxuan Li Yufan Song Frank F. Xu Xiangru Tang Mingchen Zhuge Jiayi Pan Yueqi Song Bowen Li Jaskirat Singh Hoang H. Tran Fuqiang Li Ren Ma Mingzhang Zheng Bill Qian Yanjun Shao Niklas Muennighoff Yizhe Zhang Binyuan Hui Junyang Lin Robert Brennan Hao Peng Heng Ji and Graham Neubig. 2024. OpenDevin: An Open Platform for AI Software Developers as Generalist Agents. arxiv:https://arXiv.org/abs/2407.16741 [cs.SE] https://arxiv.org/abs/2407.16741"
+      },
+      {
+        "key": "e_1_3_3_3_91_2",
+        "volume-title": "Pair programming illuminated",
+        "author": "Williams Laurie",
+        "year": "2003",
+        "unstructured": "Laurie Williams and Robert R Kessler. 2003. Pair programming illuminated. Addison-Wesley Professional."
+      },
+      {
+        "key": "e_1_3_3_3_92_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3613904.3642239"
+      },
+      {
+        "key": "e_1_3_3_3_93_2",
+        "unstructured": "John Yang Carlos E. Jimenez Alexander Wettig Kilian Lieret Shunyu Yao Karthik Narasimhan and Ofir Press. 2024. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. arxiv:https://arXiv.org/abs/2405.15793 [cs.SE] https://arxiv.org/abs/2405.15793"
+      },
+      {
+        "key": "e_1_3_3_3_94_2",
+        "unstructured": "Ryan Yen Jiawen Stefanie Zhu Sangho Suh Haijun Xia and Jian Zhao. 2023. CoLadder: Supporting Programmers with Hierarchical Code Generation in Multi-Level Abstraction. ArXiv abs/2310.08699 (2023). https://api.semanticscholar.org/CorpusID:264128124"
+      }
+    ],
+    "event": {
+      "name": "CHI 2025: CHI Conference on Human Factors in Computing Systems",
+      "location": "Yokohama Japan",
+      "acronym": "CHI '25",
+      "sponsor": [
+        "SIGCHI ACM Special Interest Group on Computer-Human Interaction"
+      ]
+    },
+    "container-title": [
+      "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://dl.acm.org/doi/10.1145/3706598.3713357",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://dl.acm.org/doi/pdf/10.1145/3706598.3713357",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          7,
+          4
+        ]
+      ],
+      "date-time": "2025-07-04T01:07:39Z",
+      "timestamp": 1751591259000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://dl.acm.org/doi/10.1145/3706598.3713357"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          25
+        ]
+      ]
+    },
+    "references-count": 93,
+    "alternative-id": [
+      "10.1145/3706598.3713357",
+      "10.1145/3706598"
+    ],
+    "URL": "https://doi.org/10.1145/3706598.3713357",
+    "relation": {},
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          25
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2025-04-25",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          30
+        ]
+      ],
+      "date-time": "2026-11-30T16:17:53Z",
+      "timestamp": 1796055473326,
+      "version": "4.11.3"
+    },
+    "publisher-location": "New York, NY, USA",
+    "reference-count": 67,
+    "publisher": "ACM",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              5,
+              11
+            ]
+          ],
+          "date-time": "2024-05-11T00:00:00Z",
+          "timestamp": 1715385600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://www.acm.org/publications/policies/copyright_policy#Background"
+      }
+    ],
+    "funder": [
+      {
+        "name": "Guangzhou Basic and Applied Basic Research Foundation",
+        "award": [
+          "2023A03J0142, 2024A04J6462"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "2023A03J0142, 2024A04J6462"
+            ]
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "dl.acm.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "DOI": "10.1145/3613904.3642235",
+    "type": "proceedings-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ],
+      "date-time": "2024-05-11T04:38:25Z",
+      "timestamp": 1715402305000
+    },
+    "page": "1-20",
+    "update-policy": "https://doi.org/10.1145/crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 85,
+    "title": [
+      "VirtuWander: Enhancing Multi-modal Interaction for Virtual Tour Guidance through Large Language Models"
+    ],
+    "prefix": "10.1145",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-3318-6473",
+        "authenticated-orcid": false,
+        "given": "Zhan",
+        "family": "Wang",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Computational Media and Arts Thrust, Information Hub, The Hong Kong University of Science and Technology (Guangzhou), China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6268-1583",
+        "authenticated-orcid": false,
+        "given": "Lin-Ping",
+        "family": "Yuan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Engineering, The Hong Kong University of Science and Technology, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3481-3993",
+        "authenticated-orcid": false,
+        "given": "Liangwei",
+        "family": "Wang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Data Science and Analytics Thrust, Information Hub, The Hong Kong University of Science and Technology (Guangzhou), China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1073-094X",
+        "authenticated-orcid": false,
+        "given": "Bingchuan",
+        "family": "Jiang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Strategic Support Force Information Engineering University, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5600-8824",
+        "authenticated-orcid": false,
+        "given": "Wei",
+        "family": "Zeng",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "The Hong Kong University of Science and Technology (Guangzhou), China and The Hong Kong University of Science and Technology, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "320",
+    "published-online": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_3_3_1_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5194/isprs-archives-XLII-2-W15-33-2019"
+      },
+      {
+        "key": "e_1_3_3_3_2_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3290605.3300578"
+      },
+      {
+        "key": "e_1_3_3_3_3_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3469595.3469609"
+      },
+      {
+        "key": "e_1_3_3_3_4_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11042-008-0231-2"
+      },
+      {
+        "key": "e_1_3_3_3_5_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF01417673"
+      },
+      {
+        "key": "e_1_3_3_3_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/2159676X.2019.1628806"
+      },
+      {
+        "key": "e_1_3_3_3_7_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.52842/conf.caadria.2000.471"
+      },
+      {
+        "key": "e_1_3_3_3_8_1",
+        "unstructured": "Paul F Christiano Jan Leike Tom Brown Miljan Martic Shane Legg and Dario Amodei. 2017. Deep Reinforcement Learning from Human Preferences. In NeurIPS Vol. 30. 430–4310. https://proceedings.neurips.cc/paper_files/paper/2017/file/d5e2c0adad503c91f91df240d0cd4e49-Paper.pdf"
+      },
+      {
+        "key": "e_1_3_3_3_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/DigitalHeritage.2018.8810099"
+      },
+      {
+        "key": "e_1_3_3_3_10_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/su12072698"
+      },
+      {
+        "key": "e_1_3_3_3_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-030-77411-0_23"
+      },
+      {
+        "key": "e_1_3_3_3_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/HSI.2008.4581418"
+      },
+      {
+        "key": "e_1_3_3_3_13_1",
+        "volume-title": "Don’t just look–smell, feel, and hear art. Tate’s new way of experiencing paintings. The Guardian 22",
+        "author": "Davis Nicola",
+        "year": "2015",
+        "unstructured": "Nicola Davis. 2015. Don’t just look–smell, feel, and hear art. Tate’s new way of experiencing paintings. The Guardian 22 (2015). https://www.theguardian.com/artanddesign/2015/aug/22/ tate-sensorium-art-soundscapes-chocolates-invisible-rain"
+      },
+      {
+        "key": "e_1_3_3_3_14_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10447318.2020.1767982"
+      },
+      {
+        "key": "e_1_3_3_3_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/DigitalHeritage.2018.8810110"
+      },
+      {
+        "key": "e_1_3_3_3_16_1",
+        "volume-title": "The Museum Experience",
+        "author": "Falk H",
+        "unstructured": "John H Falk and Lynn D Dierking. 1992. The Museum Experience. Whalesback Books. https://books.google.co.jp/books?id=Hd9l6gt6aJ0C"
+      },
+      {
+        "key": "e_1_3_3_3_17_1",
+        "volume-title": "Learning from Museums: Visitor Experiences and the Making of Meaning",
+        "author": "Falk H",
+        "unstructured": "John H Falk and Lynn D Dierking. 2000. Learning from Museums: Visitor Experiences and the Making of Meaning. AltaMira Press."
+      },
+      {
+        "key": "e_1_3_3_3_18_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315417851"
+      },
+      {
+        "key": "e_1_3_3_3_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9780470996836.ch19"
+      },
+      {
+        "key": "e_1_3_3_3_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3123266.3127916"
+      },
+      {
+        "key": "e_1_3_3_3_21_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/VR55154.2023.00028"
+      },
+      {
+        "key": "e_1_3_3_3_22_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-031-02225-8"
+      },
+      {
+        "key": "e_1_3_3_3_23_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3463527"
+      },
+      {
+        "key": "e_1_3_3_3_24_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5194/isprs-archives-XLII-2-W3-361-2017"
+      },
+      {
+        "key": "e_1_3_3_3_25_1",
+        "unstructured": "N. Levent and A. Pascual-Leone. 2014. The Multisensory Museum: Cross-Disciplinary Perspectives on Touch Sound Smell Memory and Space. Rowman & Littlefield Publishers. https://books.google.co.jp/books?id=c0sJAwAAQBAJ"
+      },
+      {
+        "key": "e_1_3_3_3_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/EEI48997.2019.00053"
+      },
+      {
+        "key": "e_1_3_3_3_27_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/ISMAR-Adjunct54149.2021.00014"
+      },
+      {
+        "key": "e_1_3_3_3_28_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3560815"
+      },
+      {
+        "key": "e_1_3_3_3_29_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3012709.3012725"
+      },
+      {
+        "key": "e_1_3_3_3_30_1",
+        "unstructured": "NVIDIA Corporation. 2023. Create XR Experiences Using Natural-Language Voice Commands: Test Project Mellon. https://developer.nvidia.com/blog/creating-xr-experiences-using-natural-language-voice-commands-test-project-mellon/. Accessed: 2023-12-01."
+      },
+      {
+        "key": "e_1_3_3_3_31_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/asi.21229"
+      },
+      {
+        "key": "e_1_3_3_3_32_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3125571.3125603"
+      },
+      {
+        "key": "e_1_3_3_3_33_1",
+        "unstructured": "OpenAI. 2022. OpenAI: Introducing ChatGPT. https://openai.com/blog/chatgpt"
+      },
+      {
+        "key": "e_1_3_3_3_35_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-030-23089-0_15"
+      },
+      {
+        "key": "e_1_3_3_3_36_1",
+        "volume-title": "Generative Agents: Interactive Simulacra of Human Behavior. arxiv:2304.03442",
+        "author": "Park Joon Sung",
+        "year": "2023",
+        "unstructured": "Joon Sung Park, Joseph C O’Brien, Carrie J Cai, Meredith Ringel Morris, Percy Liang, and Michael S Bernstein. 2023. Generative Agents: Interactive Simulacra of Human Behavior. arxiv:2304.03442"
+      },
+      {
+        "key": "e_1_3_3_3_37_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3500925"
+      },
+      {
+        "key": "e_1_3_3_3_38_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/9789048519590.005"
+      },
+      {
+        "key": "e_1_3_3_3_39_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11548-022-02685-1"
+      },
+      {
+        "key": "e_1_3_3_3_40_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/2336727.2336742"
+      },
+      {
+        "key": "e_1_3_3_3_41_1",
+        "unstructured": "Jasmine Roberts Andrzej Banburski-Fahey and Jaron Lanier. 2022. Steps towards prompt-based creation of virtual worlds. arxiv:2211.05875"
+      },
+      {
+        "key": "e_1_3_3_3_42_1",
+        "volume-title": "Code Llama: Open Foundation Models for Code. arxiv:2308.12950",
+        "author": "Rozière Baptiste",
+        "year": "2023",
+        "unstructured": "Baptiste Rozière, Jonas Gehring, Fabian Gloeckle, Sten Sootla, Itai Gat, Xiaoqing Ellen Tan, Yossi Adi, Jingyu Liu, Tal Remez, Jérémy Rapin, 2023. Code Llama: Open Foundation Models for Code. arxiv:2308.12950"
+      },
+      {
+        "key": "e_1_3_3_3_43_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3338286.3344395"
+      },
+      {
+        "key": "e_1_3_3_3_44_1",
+        "volume-title": "VELMA: Verbalization Embodiment of LLM Agents for Vision and Language Navigation in Street View. arxiv:2307.06082",
+        "author": "Schumann Raphael",
+        "year": "2023",
+        "unstructured": "Raphael Schumann, Wanrong Zhu, Weixi Feng, Tsu-Jui Fu, Stefan Riezler, and William Yang Wang. 2023. VELMA: Verbalization Embodiment of LLM Agents for Vision and Language Navigation in Street View. arxiv:2307.06082"
+      },
+      {
+        "key": "e_1_3_3_3_45_1",
+        "first-page": "1",
+        "article-title": "The virtual museum: An overview of its origins, concepts, and terminology",
+        "volume": "4",
+        "author": "Schweibenz Werner",
+        "year": "2019",
+        "unstructured": "Werner Schweibenz. 2019. The virtual museum: An overview of its origins, concepts, and terminology. The Museum Review 4, 1 (2019), 1–29.",
+        "journal-title": "The Museum Review"
+      },
+      {
+        "key": "e_1_3_3_3_46_1",
+        "volume-title": "Conference on Robot Learning. PMLR, 492–504",
+        "author": "Shah Dhruv",
+        "year": "2023",
+        "unstructured": "Dhruv Shah, Błażej Osiński, Sergey Levine, 2023. LM-Nav: Robotic Navigation with Large Pre-Trained Models of Language, Vision, and Action. In Conference on Robot Learning. PMLR, 492–504."
+      },
+      {
+        "key": "e_1_3_3_3_47_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.23919/TRONSHOW.2017.8275078"
+      },
+      {
+        "key": "e_1_3_3_3_48_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.culher.2009.03.003"
+      },
+      {
+        "key": "e_1_3_3_3_49_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s00779-019-01358-2"
+      },
+      {
+        "key": "e_1_3_3_3_50_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijhcs.2009.11.002"
+      },
+      {
+        "key": "e_1_3_3_3_51_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10639-022-11561-z"
+      },
+      {
+        "key": "e_1_3_3_3_52_1",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Jin Tian Yifan Cao Lingyi Feng Dongting Fu Linping Yuan Huamin Qu Yang Wang and Mingming Fan. 2023. PoeticAR: Reviving Traditional Poetry of the Heritage Site of Jichang Garden via Augmented Reality. International Journal of Human–Computer Interaction 0 0 (2023) 1–17. https://doi.org/10.1080/10447318.2023.2176806",
+        "DOI": "10.1080/10447318.2023.2176806"
+      },
+      {
+        "key": "e_1_3_3_3_53_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TVCG.2022.3209386"
+      },
+      {
+        "key": "e_1_3_3_3_54_1",
+        "volume-title": "Exploring the suitability of Virtual Reality interactivity for exhibitions through an integrated evaluation: The case of the Ename Museum. 4",
+        "author": "Tost Laia Pujol",
+        "year": "2007",
+        "unstructured": "Laia Pujol Tost and Maria Economou. 2007. Exploring the suitability of Virtual Reality interactivity for exhibitions through an integrated evaluation: The case of the Ename Museum. 4 (2007), 81–97."
+      },
+      {
+        "key": "e_1_3_3_3_55_1",
+        "unstructured": "Hugo Touvron Thibaut Lavril Gautier Izacard Xavier Martinet Marie-Anne Lachaux Timothée Lacroix Baptiste Rozière Naman Goyal Eric Hambro Faisal Azhar 2023. LLaMA: Open and Efficient Foundation Language Models. arxiv:2302.13971"
+      },
+      {
+        "key": "e_1_3_3_3_56_1",
+        "first-page": "09288",
+        "volume": "2307",
+        "author": "Touvron Hugo",
+        "year": "2023",
+        "unstructured": "Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, 2023. Llama 2: Open Foundation and Fine-Tuned Chat Models. arxiv:2307.09288",
+        "journal-title": "Llama 2: Open Foundation and Fine-Tuned Chat Models. arxiv"
+      },
+      {
+        "key": "e_1_3_3_3_57_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3991/ijet.v16i14.22975"
+      },
+      {
+        "key": "e_1_3_3_3_58_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-031-20253-7_17"
+      },
+      {
+        "key": "e_1_3_3_3_59_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3563359.3596661"
+      },
+      {
+        "key": "e_1_3_3_3_60_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijhcs.2017.06.004"
+      },
+      {
+        "key": "e_1_3_3_3_61_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3313831.3376626"
+      },
+      {
+        "key": "e_1_3_3_3_62_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5117/9789463726443"
+      },
+      {
+        "key": "e_1_3_3_3_63_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3544548.3580895"
+      },
+      {
+        "key": "e_1_3_3_3_64_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-030-73043-7_27"
+      },
+      {
+        "key": "e_1_3_3_3_65_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijhcs.2023.103137"
+      },
+      {
+        "key": "e_1_3_3_3_66_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10447318.2023.2241293"
+      },
+      {
+        "key": "e_1_3_3_3_67_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/electronics10030363"
+      },
+      {
+        "key": "e_1_3_3_3_68_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s42486-021-00061-7"
+      }
+    ],
+    "event": {
+      "name": "CHI '24: CHI Conference on Human Factors in Computing Systems",
+      "location": "Honolulu HI USA",
+      "acronym": "CHI '24",
+      "sponsor": [
+        "SIGCHI ACM Special Interest Group on Computer-Human Interaction",
+        "SIGACCESS ACM Special Interest Group on Accessible Computing"
+      ]
+    },
+    "container-title": [
+      "Proceedings of the CHI Conference on Human Factors in Computing Systems"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://dl.acm.org/doi/10.1145/3613904.3642235",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://dl.acm.org/doi/pdf/10.1145/3613904.3642235",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          6,
+          18
+        ]
+      ],
+      "date-time": "2025-06-18T19:44:23Z",
+      "timestamp": 1750275863000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://dl.acm.org/doi/10.1145/3613904.3642235"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "references-count": 67,
+    "alternative-id": [
+      "10.1145/3613904.3642235",
+      "10.1145/3613904"
+    ],
+    "URL": "https://doi.org/10.1145/3613904.3642235",
+    "relation": {},
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          11
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2024-05-11",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  }
+]

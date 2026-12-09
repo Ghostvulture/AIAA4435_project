@@ -1,69 +1,164 @@
 % AIAA 4435 course report. Compile with ACM acmart (sigconf).
 % Overleaf: upload this file into a blank project and set it as Main document.
-% No external images or .bib file are required.
-% Before submission, reconcile the sixth interview against the original
-% records and confirm the final division of work with both authors.
+% Upload the figures folder together with this file; no .bib file is required.
+% Formative sample: six participants, including F005, confirmed by the author.
+% Before submission, confirm the final division of work with both authors.
 \documentclass[sigconf,nonacm]{acmart}
 \settopmatter{printacmref=false,printccs=false,printfolios=true}
 \renewcommand\footnotetextcopyrightpermission[1]{}
 \setlength{\emergencystretch}{2em}
+
 \begin{document}
+
 \title{TempoGuide: When Should a Museum Guide Speak?}
 \subtitle{AIAA 4435 Final Project Report}
+
 \author{Xueyin Luo}
-\affiliation{\institution{The Hong Kong University of Science and Technology (Guangzhou)}\city{Guangzhou}\country{China}}
+\affiliation{%
+  \institution{The Hong Kong University of Science and Technology (Guangzhou)}
+  \city{Guangzhou}
+  \country{China}}
+
 \author{Yanzhe Xie}
-\affiliation{\institution{The Hong Kong University of Science and Technology (Guangzhou)}\city{Guangzhou}\country{China}}
+\affiliation{%
+  \institution{The Hong Kong University of Science and Technology (Guangzhou)}
+  \city{Guangzhou}
+  \country{China}}
 
 \begin{abstract}
-A museum guide can offer useful information at the wrong moment. We developed TempoGuide, a Unity desktop museum guide that uses viewing cues to offer optional narration. A formative interview study informed the separation of short introductions from optional details. We then ran a within-participant comparison of three rule-based strategies: Fixed (automatic narration), Reactive (narration on request), and Adaptive (a context-triggered silent invitation with opt-in speech). The main analysis included 12 condition sessions across four complete participant records. Adaptive received higher perceived-control ratings than Fixed (5.00 vs. 4.25 on a seven-point scale), with three of four paired records favoring Adaptive; Reactive had the highest control mean (5.50). Adaptive did not reduce reported interruption and scored lower on access to guidance than both baselines. The results motivate retaining visitor choice while making help easier to obtain. The final prototype also demonstrates large language model (LLM) assistance in guide decisions, which the formal experiment did not evaluate.
+Even informative narration can hurt a virtual museum visit when delivered at the wrong moment: speaking automatically interrupts quiet contemplation, whereas waiting for explicit commands places the entire burden of interaction on the visitor. We present TempoGuide, a mixed-initiative desktop museum guide built in Unity that decouples exhibit attention from guidance receptivity. From a scenario-based formative interview study, we derive six design requirements and implement a transparent \textsc{Sense--Estimate--Decide--Repair} policy that separates short introductions from opt-in details, treats viewing cues as a prompt for a silent offer rather than consent to speak, and provides immediate repair controls. In a desktop user study comparing Fixed (automatic narration), Reactive (on-request narration), and Adaptive (context-triggered silent invitations with opt-in speech), Adaptive improved perceived control over Fixed (5.00 vs.\ 4.25 on a 7-point scale), while Reactive scored highest overall on control; however, Adaptive did not reduce reported interruption and scored lower on guidance access than both baselines. These results point to a central design trade-off: silent invitations preserve visitor choice, but help must remain easy to notice and trigger. We also demonstrate a separate LLM-assisted prototype that extends this policy to conversational guidance.
 \end{abstract}
-\keywords{human--computer interaction, virtual museum, proactive guidance, interruption, user control}
+
+\keywords{human--computer interaction, virtual museum, proactive guidance, mixed-initiative interaction, interruption, user control}
+
 \maketitle
 
-\section{Background and Problem Statement}
-Starting an explanation as soon as a visitor nears a work of art can interrupt quiet viewing. A guide that waits for an explicit request avoids unsolicited speech, but relies on visitors to initiate every interaction. TempoGuide explores a middle ground: the guide can offer help, and the visitor decides whether speech begins. The research question is how these three strategies differ in perceived control, interruption, access to guidance, and viewing comfort in a desktop museum.
+\section{Background}
+\label{sec:background}
 
-Lanir et al.~\cite{lanir} distinguish proactiveness from the choices a location-aware museum guide gives its visitors. We use that distinction to separate initiating an offer from initiating speech. Iqbal and Bailey~\cite{iqbal} study how task transitions can inform notification timing; here, looking behavior provides an opportunity to offer guidance but does not establish intent. Upadhyay et al.~\cite{upadhyay} study responsiveness and awareness in a virtual museum agent. Our comparison instead focuses on when narration is offered and who decides when it starts. We adapted VirtuWander's Unity museum environment and code for desktop keyboard navigation~\cite{virtu,virtucode}; TempoGuide adds and compares the guidance strategies described below.
+Interactive virtual museum guides are increasingly capable of answering open-ended questions, yet informative content alone does not ensure a well-timed visit. This work investigates how a guide can offer assistance at relevant moments while leaving visitors in control of when to listen and when to view quietly.
 
-\section{Formative Study}
-\subsection{Interview procedure}
-The project presentation reported six scenario-based interviews. The findings below are based on the five usable interview records in the archived analysis. A synthetic example in the working files was excluded from participant evidence. We asked how a guide should respond in six situations: approaching an artwork, finishing an introduction, looking closely, leaving, choosing a route at a junction, and talking with another person. We asked for reasons as well as preferences, distinguishing automatic speech, a silent offer, and no intervention. The analysis interpreted recurring preferences as design requirements, not as estimates of what museum visitors generally prefer.
+\subsection{Virtual Museum Guides and Visitor Choice}
+Virtual museum guidance has moved well beyond scripted audio tours toward conversational, context-aware agents. VirtuWander uses a two-stage large language model (LLM) pipeline to interpret visitor requests and generate multimodal feedback for artwork exploration and navigation~\cite{virtu}. Although participants valued its knowledgeable, personalized responses, they also noted that excessive, irrelevant, or unexpected voice output interrupted artwork appreciation and broke immersion. Upadhyay et al. studied conversational responsiveness and spatial navigation in a virtual tour guide, observing gains from responsiveness in perceived intelligence, co-presence, and rapport, with no significant main effect of spatial awareness~\cite{upadhyay}. Improving guidance quality therefore depends as much on how a guide initiates interaction as on what it says.
 
-\subsection{Findings and design implications}
+In museum settings, initiative sits in direct tension with visitor autonomy. Lanir et al. separate \emph{proactiveness} (whether a guide takes initiative) from \emph{choice} (whether visitors decide how to proceed)~\cite{lanir}. In a smart-home Wizard-of-Oz study, Oh et al. similarly found that acceptance of proactive actions varied across users and situations, motivating explicit signaling of uncertain intent and user approval before acting~\cite{oh2024}. Across both domains, contextual inference is a reason to check user preference rather than act unilaterally.
+
+\subsection{Mixed-Initiative Assistance and Intervention Timing}
+Mixed-initiative design principles emphasize acting conservatively under uncertainty and supporting effortless correction~\cite{horvitz}. Interruption research reinforces this view by showing that delivery timing shapes disruption: interrupting at coarse task boundaries imposes less workload than interrupting mid-task, and aligning notifications with task transitions reduces friction~\cite{adamczyk,iqbal}. Recent conversational AI studies reflect a similar sensitivity to timing. Among UX evaluators, Kuang et al. found that suggestions delivered after an observed problem earned higher trust and perceived efficiency, even though timing did not significantly alter the number of problems detected~\cite{kuang2024}. Subjective experience and task output can therefore respond differently to the same timing policy.
+
+Work on proactive LLM agents highlights a second challenge: observable behavior is often ambiguous. In Pu et al.'s programming study, proactive assistance lowered interaction effort at the cost of new disruptions; inactivity often reflected focused thought, and code selection did not reliably signal a request for help~\cite{pu2025}. To address similar timing issues in multi-party chat, Liu et al.'s Inner Thoughts framework separates generating candidate contributions from deciding when to voice them~\cite{liu2025}. Both studies point toward decoupling content availability from intervention decisions, though neither resolves how silent, opt-in offers perform during open-ended museum exploration.
+
+\subsection{Self-Directed Viewing and Guidance Receptivity}
+Unlike productivity software or structured evaluation tasks, museum visits rarely exhibit clear task boundaries. Falk and Storksdieck's Contextual Model of Learning shows how personal interest, prior knowledge, and moment-to-moment choice steer gallery engagement~\cite{falk}. Eye-tracking and observational studies by Reitst\"{a}tter et al. likewise find that visitors interleave looking at artworks with reading explanatory labels rather than following a fixed sequence~\cite{reitstatter}. Standing still before a painting can mean a visitor wants background information, is reflecting silently, or is simply taking a break. Because viewing behavior carries multiple plausible interpretations, timing policies designed for task-oriented workspaces cannot transfer directly to virtual galleries.
+
+\section{Problem Statement}
+\label{sec:problem}
+
+\subsection{Core Design Tension}
+Virtual museum guides typically fall into one of two extremes:
+\begin{itemize}
+  \item \textbf{Reactive-only guidance} avoids unsolicited interruptions by speaking only on explicit request, but places all initiation effort on the visitor and offers no contextual support during arrival or navigation.
+  \item \textbf{Fixed proactive guidance} starts narration automatically upon proximity or a set dwell threshold, keeping access effortless at the cost of interrupting quiet viewing, reflection, and brief pass-bys.
+\end{itemize}
+
+Both baselines miss a key distinction: \emph{exhibit attention} (proximity, viewing direction, or dwell time) is not the same as \emph{guidance receptivity} (willingness to hear narration). Spatial and viewing cues signal an opportunity to offer help, not consent to start speaking. TempoGuide addresses this gap by separating \emph{initiating a silent offer} from \emph{initiating spoken narration}, while preserving direct requests and immediate user controls.
+
+\subsection{Research Questions and Scope}
+We investigate how low-cost viewing cues can support timely assistance without taking control away from the visitor through three research questions:
+\begin{itemize}
+  \item \textbf{RQ1 (Visitor Preferences):} How do visitors' preferences for automatic narration, silent offers, and silence vary across key exhibit-encounter moments (approaching, after an introduction, focused viewing, leaving, navigation junctions, and companion conversation)?
+  \item \textbf{RQ2 (Policy Design):} How can low-cost viewing signals and explicit user controls be combined into an explainable policy that decouples exhibit attention from guidance receptivity?
+  \item \textbf{RQ3 (Empirical Comparison):} In a desktop virtual museum, how do Fixed (automatic), Reactive (on-request), and Adaptive (context-triggered silent offer) strategies differ in perceived control, interruption, access to guidance, and viewing comfort?
+\end{itemize}
+
+To isolate initiation timing cleanly, the formal evaluation focuses on single-visitor exploration in a desktop keyboard-and-mouse gallery adapted from VirtuWander~\cite{virtucode}, using rule-based policies with identical narration audio across conditions. Multi-user conversation handling and junction wayfinding are incorporated into our formative study and system architecture, and an LLM-assisted conversational flow is demonstrated as a separate prototype.
+
+\section{Proposed Solution}
+\label{sec:solution}
+
+\subsection{Formative Study and Design Requirements}
+\label{sec:formative}
+To answer RQ1, we conducted scenario-based interviews with six participants across six gallery situations: (A) approaching an artwork, (B) finishing a brief introduction, (C) looking closely at a work, (D) leaving an artwork, (E) choosing a route at a junction, and (F) talking with a companion. For each situation, participants first described what they expected from a guide and then compared automatic speech, a silent optional offer, and silence.
+
+
 \begin{table}[!ht]
-\caption{How interview findings informed the prototype.}
+\caption{Formative interview findings ($n = 6$) and resulting design responses.}
 \label{tab:formative}
 \centering\small
 \begin{tabular}{@{}p{.46\columnwidth}p{.48\columnwidth}@{}}
 \toprule
 \textbf{Interview observation} & \textbf{Design response} \\
 \midrule
-Visitors wanted to decide whether to hear more after an introduction. & Separate short introductions from details requested by the visitor. \\
-Preferences differed at approach and during close viewing. & Treat attention cues as a reason to offer help, not as consent to speak. \\
-Visitors preferred a short ending or an immediate stop when leaving. & End the active interaction on departure. \\
-For conversation, visitors favored waiting or a silent option over immediate speech. & Avoid automatically speaking in the Adaptive strategy. \\
+All 6/6 respondents wanted to decide whether to hear more after an introduction. & Separate short introductions from visitor-requested details (DR2). \\
+Preferences split at approach (3/6 auto, 3/6 silent offer) and close viewing (2/6 auto, 2/6 silent offer, 2/6 silent). & Treat attention cues as a reason to offer help, not as consent to speak (DR1). \\
+Respondents favored a brief wrap-up (5/6) or immediate stop (1/6) when leaving; none wanted full continuation. & End active narration smoothly or immediately upon confirmed departure (DR5). \\
+During conversation, 4/6 preferred a silent cue and 2/6 preferred asking after a pause; none wanted immediate interruption. & Suppress unsolicited speech during social activity and default to silent offers (DR3, DR4). \\
+At junctions, respondents wanted options (3/6 silent arrows, 2/6 voice info, 1/6 custom menu) rather than forced routes. & Provide on-demand navigation cues without dictating the visitor's route (DR4, DR6). \\
 \bottomrule
 \end{tabular}
 \end{table}
-The most consistent theme was that a visitor wanted to choose whether to continue after the introduction. By contrast, some respondents welcomed a spoken introduction when approaching and others preferred a quiet offer. Table~\ref{tab:formative} connects those findings to interface choices. The navigation and conversation scenarios informed the design discussion; the formal comparison did not test junction guidance, detect conversations, or evaluate in-gallery behavior. The interview evidence is self-reported and was coded by one person.
 
-\section{Protocol Design}
-\subsection{Prototype and guidance rules}
-TempoGuide is a first-person desktop walkthrough implemented in Unity. The prototype uses location, facing direction, and dwell near an artwork to decide whether to offer guidance under Adaptive. A silent invitation can be accepted or ignored; visitors can also request narration without waiting for a cue. An introduction provides initial context. Details are available separately, and pause, resume, and stop controls let visitors change their minds during playback. Leaving the artwork ends the active interaction.
+Table~\ref{tab:formative} summarizes how these observations translate into six design requirements:
+\begin{enumerate}
+  \item[\textbf{DR1}] \textbf{No Interest-to-Speech Assumption:} Proximity, head orientation, or dwell alone must not trigger unsolicited speech.
+  \item[\textbf{DR2}] \textbf{User-Controlled Progression:} Brief introductions and deeper explanations must be decoupled so visitors choose whether to continue.
+  \item[\textbf{DR3}] \textbf{Context-Sensitive Interruptibility:} Focused viewing and social interaction require higher thresholds against spoken interruption than arrival or explicit help requests.
+  \item[\textbf{DR4}] \textbf{Proactive but Conservative:} When intent is uncertain, prefer low-interruption silent offers over speaking or doing nothing.
+  \item[\textbf{DR5}] \textbf{Intent-Sensitive Departure:} Distinguish brief glances away from sustained departure, ending narration cleanly once departure is confirmed.
+  \item[\textbf{DR6}] \textbf{Immediate and Persistent Repair:} Visitors must be able to pause, stop, reduce detail, snooze cues, or opt out per exhibit at any time.
+\end{enumerate}
+
+\subsection{System Architecture: SENSE--ESTIMATE--DECIDE--REPAIR}
+To address RQ2, TempoGuide uses a modular, rule-based \textsc{Sense--Estimate--Decide--Repair} loop (Figure~\ref{fig:arch}). Separating sensing, context estimation, policy decisions, and user repair keeps every intervention transparent and directly loggable.
+
+\begin{figure}[!ht]
+\centering\small
+\setlength{\fboxsep}{4pt}
+\begin{tabular}{@{}c@{}}
+\fbox{\parbox{0.88\columnwidth}{\centering\textbf{1. SENSE} (\texttt{VisitorSensorManager})\\Position, exhibit proximity, head facing angle, speed, dwell, optional VAD, explicit commands}} \\
+$\downarrow$ \\
+\fbox{\parbox{0.88\columnwidth}{\centering\textbf{2. ESTIMATE} (\texttt{VisitorContextEstimator})\\Parallel state: \texttt{exhibit\_attention}, \texttt{departure\_status}, \texttt{navigation\_need}, \texttt{social\_activity}, \texttt{receptivity}}} \\
+$\downarrow$ \\
+\fbox{\parbox{0.88\columnwidth}{\centering\textbf{3. DECIDE} (\texttt{AdaptivePolicyEngine})\\Priority-ordered rules $\rightarrow$ \texttt{Silent}, \texttt{OfferOverview}, \texttt{OfferDetail}, \texttt{OfferNavigation}, \texttt{Defer}, \texttt{Stop}}} \\
+$\downarrow$ \\
+\fbox{\parbox{0.88\columnwidth}{\centering\textbf{4. REPAIR} (\texttt{PreferenceManager} \& UI)\\Pause, Resume, Stop, Less Detail, Snooze, Exhibit Opt-Out $\rightarrow$ updates preferences and feeds back to Policy}}
+\end{tabular}
+\caption{TempoGuide's four-stage \textsc{Sense--Estimate--Decide--Repair} architecture implemented in Unity.}
+\Description{A four-stage vertical pipeline showing Sense, Estimate, Decide, and Repair modules, with Repair preferences feeding back into the Policy Engine.}
+\label{fig:arch}
+\end{figure}
+
+\paragraph{SENSE.} \texttt{VisitorSensorManager} samples low-cost behavioral signals in Unity: visitor position, planar distance to the nearest exhibit anchor, camera forward vector (viewing direction rather than eye tracking), smoothed movement speed, and explicit keyboard/UI commands. In test mode, an optional local voice activity detector (\texttt{LocalVoiceActivityDetector}) tracks binary speech presence in memory without recording or transcribing audio.
+
+\paragraph{ESTIMATE.} Rather than forcing mutually exclusive labels, \texttt{VisitorContextEstimator} maintains parallel context variables with temporal hysteresis to prevent jitter: \texttt{ExhibitAttention} (\emph{Exploring}, \emph{Approaching}, \emph{Focused}, \emph{Leaving}), \texttt{DepartureStatus} (\emph{Away}, \emph{AtExhibit}, \emph{PossiblyLeaving}, \emph{Left}), \texttt{NavigationNeed}, \texttt{SocialActivity}, and \texttt{Receptivity}. \texttt{Receptivity} is tracked independently of \texttt{ExhibitAttention}: sustained viewing shifts attention to \emph{Focused}, while receptivity stays \emph{Unknown} until the visitor explicitly opts in.
+
+\paragraph{DECIDE.} \texttt{AdaptivePolicyEngine} outputs one of six actions (\texttt{Silent}, \texttt{OfferOverview}, \texttt{OfferDetail}, \texttt{OfferNavigation}, \texttt{Defer}, or \texttt{Stop}) together with a machine-readable reason code logged by \texttt{StudyEventLog}. Decisions follow a strict priority hierarchy: (1) explicit user commands and confirmed departure override all other rules; (2) persistent suppression preferences (global off, per-exhibit opt-out, tour snooze, paused state) block proactive cues; (3) active speech suppresses unsolicited offers; (4) active playback or possible departure defers new prompts; (5) overview completion offers optional details unless \emph{Less Detail} is enabled; (6) focused viewing defaults to \texttt{Silent}; and (7) settled arrival near an artwork triggers a one-time silent \texttt{OfferOverview}.
+
+\paragraph{REPAIR.} \texttt{PreferenceManager} applies user corrections at three granularities: the current interaction (\emph{Pause}, \emph{Resume}, \emph{Stop}), the current exhibit (\emph{Never for This Exhibit}), and the broader tour (\emph{Less Detail}, 60\,s \emph{Snooze}, or global toggle).
+
+\subsection{Desktop Prototype and Guidance Strategies}
+TempoGuide is implemented as a first-person desktop walkthrough in Unity 2022.3, adapting the gallery environment, artwork meshes, and NavMesh from VirtuWander~\cite{virtu,virtucode} for keyboard-and-mouse navigation (\texttt{WASD} movement, mouse look, \texttt{Esc} cursor toggle). Figure~\ref{fig:environment} shows the gallery and virtual guide. All three study conditions share identical artwork audio scripts, subtitles, volume, and keyboard controls: \texttt{E} (play brief introduction), \texttt{R} (play detailed explanation), \texttt{P} (pause/resume), \texttt{X} (stop immediately), \texttt{N} (toggle NavMesh wayfinding arrow), and \texttt{K} (mark a quiet visit without narration).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/environment.png}
+\caption{TempoGuide's desktop Unity gallery, adapted from VirtuWander, showing the artwork displays and virtual guide. Visitors explore the environment through keyboard-and-mouse navigation.}
+\Description{A first-person view of a bright virtual museum with paintings arranged on gallery walls and a female virtual guide in the foreground.}
+\label{fig:environment}
+\end{figure}
 
 \begin{figure}[!ht]
 \centering\small
 \setlength{\fboxsep}{5pt}
 \begin{tabular}{@{}c@{}}
-\fbox{\strut Visitor stops and faces artwork ($\sim$3 s)} \\
+\fbox{\strut Visitor stops and faces artwork ($\sim$3\,s, $\leq 35^\circ$)} \\
 $\downarrow$ \\
-\fbox{\strut Guide displays a silent invitation} \\
+\fbox{\strut Guide displays a silent invitation (dismisses at $\sim$8\,s)} \\
 $\downarrow$ \\
-\fbox{\strut Accept: play intro \quad Ignore: stay quiet} \\
-\footnotesize Visitor can request narration directly at any time.
+\fbox{\strut Accept (\texttt{E}/click): play intro \quad Ignore: stay quiet} \\
+\footnotesize Visitor can request narration directly (\texttt{E}/\texttt{R}) at any time.
 \end{tabular}
-\caption{Adaptive initiation in the formal study. Viewing behavior triggers an offer, not audio playback.}
+\caption{Adaptive initiation in the formal study. Viewing behavior triggers a silent offer, never automatic audio playback.}
 \Description{Viewing context triggers a silent invitation. The visitor can accept, ignore, or bypass the invitation by requesting narration directly.}
 \label{fig:flow}
 \end{figure}
@@ -72,29 +167,37 @@ $\downarrow$ \\
 \caption{Implemented initiation rules in the formal study.}
 \label{tab:rules}
 \centering\small
-\begin{tabular}{@{}p{.19\columnwidth}p{.34\columnwidth}p{.39\columnwidth}@{}}
+\begin{tabular}{@{}p{.18\columnwidth}p{.35\columnwidth}p{.39\columnwidth}@{}}
 \toprule
-\textbf{Strategy} & \textbf{Trigger} & \textbf{Playback} \\
+\textbf{Strategy} & \textbf{Trigger} & \textbf{Playback \& Departure} \\
 \midrule
-Fixed & About 2 s in the viewing area & Automatic introduction \\
-Reactive & Explicit visitor request & Narration on request \\
-Adaptive & About 3 s stopped and facing the artwork & Silent offer; speech only with acceptance or a direct request \\
+Fixed & $\sim$2\,s inside the exhibit viewing area & Automatic introduction; ends on leaving viewing area \\
+Reactive & Explicit visitor request (\texttt{E} or \texttt{R}) & Narration only on request; ends on leaving viewing area \\
+Adaptive & $\sim$3\,s stopped and facing artwork ($\leq 35^\circ$) & Silent offer; speech only on acceptance or request; 4\,s confirmed departure with $\leq$2\,s wrap-up \\
 \bottomrule
 \end{tabular}
 \end{table}
-Table~\ref{tab:rules} specifies what changed between conditions. Each used the desktop environment, the same type of artwork content, and shared listening controls. The initiation rule was implemented without an LLM in all three study conditions. Figure~\ref{fig:flow} shows the implemented Adaptive path. The final demonstration is a separate prototype: it involves an LLM in guide decisions and illustrates the offer, visitor response, and playback sequence. We did not use the LLM-assisted prototype to collect the formal ratings.
 
-\subsection{Procedure and measures}
-The protocol consisted of practice with the desktop controls followed by three rounds, one per strategy and three artworks per round. After each round the visitor rated four statements on a 1--7 scale: whether the guide interrupted what they wanted to do, whether they could get guidance when they wanted it, whether they could control when to listen or look quietly, and whether they felt at ease viewing the artworks. Lower interruption is favorable; higher ratings are favorable on the other items. Each is a single self-report item, not a validated multi-item scale. We also collected a brief artwork recommendation and logged artwork visits, narration starts, and cue displays.
+Table~\ref{tab:rules} specifies the exact behavioral differences across conditions, and Figure~\ref{fig:flow} illustrates the Adaptive initiation flow. In the formal desktop study, Adaptive displays a high-contrast, non-modal silent invitation after 3\,s of settled viewing (speed $\leq 0.25$\,m/s, facing angle $\leq 35^\circ$) and withdraws it automatically if the visitor continues into focused viewing ($\sim$8\,s) or walks away. During playback, brief glances or steps away do not interrupt narration, whereas sustained departure ($>2$\,m for 4\,s) triggers \texttt{NarrationWrapUp} to conclude at a sentence boundary within 2\,s or fade out smoothly.
 
-\section{Experiment}
-We completed a within-participant comparison in the desktop museum. Each of the four complete formal records contributes one observation per strategy: 12 rounds in total, not 12 independent participants. The four observed orders were Fixed--Reactive--Adaptive (twice), Adaptive--Fixed--Reactive, and Reactive--Adaptive--Fixed. Artwork sets changed across rounds. The realized sample does not fully counterbalance order: every Adaptive round that was not first followed Reactive. We therefore treat condition differences as descriptive comparisons under this protocol.
+All three experimental conditions run deterministic rules with fixed audio scripts, isolating timing and initiation modality from content variation. Outside the controlled study, we also built an LLM-assisted prototype that integrates language-model decisions and response generation into the same offer--response--playback loop.
 
-The primary comparison retained complete formal three-condition records, removed identical duplicate exports, and excluded test runs, rehearsal placeholders, and incomplete sets. A separate complete record was confirmed as a real session but used the rehearsal entry point. We included it only in a sensitivity check because equivalence to the formal entry was not established. We preserved the logged order instead of relabeling incorrectly named source files or assuming that matching filenames represented matching sessions.
+\section{Experimental Setup}
+\label{sec:setup}
 
-\section{Data Analysis}
-\subsection{Analysis approach}
-We summarized each rating by condition, then subtracted each baseline rating from the Adaptive rating within each participant record. A positive difference means better only for control, access, and comfort; for interruption, a positive difference means more interruption. Condition means provide a compact overview, while paired directions show whether an average reflects a consistent pattern. Given the four matched records and incomplete counterbalancing, we did not conduct confirmatory significance testing. We repeated the descriptive comparison with the rehearsal-entry record to see whether the main interruption pattern depended on the included sample.
+\subsection{Procedure and Measures}
+The protocol consisted of practice with the desktop controls followed by three rounds, one per strategy and three artworks per round. After each round, the visitor rated four dimensions on a 1--7 scale using single self-report items: whether the guide interrupted what they wanted to do, whether they could get guidance when they wanted it, whether they could control when to listen or look quietly, and whether they felt at ease viewing the artworks. Lower interruption is favorable; higher ratings are favorable on the other three items. We also collected a brief post-round artwork recommendation and logged artwork visits, narration starts, and cue displays.
+
+\subsection{Study Design and Data Screening}
+Four participants completed all three strategies in a within-participant desktop study, yielding 12 condition rounds in total. The four observed orders were Fixed--Reactive--Adaptive (twice), Adaptive--Fixed--Reactive, and Reactive--Adaptive--Fixed, with distinct artwork sets across rounds. Because condition order was only partially counterbalanced (every non-initial Adaptive round followed Reactive), we report descriptive within-participant comparisons.
+
+Data screening retained complete three-condition sessions from the formal protocol, removing duplicate exports, pilot tests, and incomplete runs. One additional complete session ran through the rehearsal entry point rather than the formal entry; because its parity with the formal protocol was unverified, we excluded it from the primary analysis and retained it for a sensitivity check. All analyses follow the order recorded in the session logs.
+
+\section{Results and Data Analysis}
+\label{sec:results}
+
+\subsection{Analysis Approach}
+We summarized each rating by condition and computed within-participant differences by subtracting each baseline rating from the Adaptive rating. A positive difference indicates improvement for control, access, and comfort, whereas a positive difference indicates higher disruption for interruption. Condition means provide a compact overview, while paired directions show consistency across participants. Given the sample size ($n = 4$) and partial counterbalancing, we focus on descriptive statistics and paired comparisons rather than inferential significance tests. We also conducted a sensitivity check incorporating the fifth complete session (rehearsal entry) to assess the stability of the interruption ratings.
 
 \begin{table}[!ht]
 \caption{Mean single-item ratings (1--7), four records per strategy. A--F is Adaptive minus Fixed. Arrows indicate the favorable direction.}
@@ -112,38 +215,47 @@ Interruption $\downarrow$ & 3.00 & 3.00 & 3.50 & +0.50 \\
 \end{tabular}
 \end{table}
 
-\subsection{Ratings and sensitivity}
-The clearest difference favoring Adaptive over Fixed was perceived control: the mean paired difference was +0.75 points (Table~\ref{tab:ratings}), with three records higher and one lower. Reactive had the highest control mean. Comfort averaged 0.25 points higher for Adaptive than Fixed and tied Reactive; the Adaptive--Fixed paired directions were mixed (two higher, one tie, one lower).
+\subsection{Ratings and Sensitivity}
+The clearest advantage of Adaptive over Fixed was perceived control: the mean paired difference was +0.75 points (Table~\ref{tab:ratings}), with three of four participants rating Adaptive higher and one rating it lower. Reactive achieved the highest control mean (5.50). Comfort averaged 0.25 points higher for Adaptive than Fixed and tied Reactive; the Adaptive--Fixed paired directions were mixed (two higher, one tie, one lower).
 
-Adaptive did not show fewer interruptions. Its mean was 0.50 points higher than both baselines, which is worse on this item. Adding the fifth complete record in the sensitivity check brought Adaptive and Fixed to the same interruption mean (3.00), showing that the size of the observed difference depends on the included records. Guidance access was 0.50 points lower for Adaptive than either baseline in the main analysis; Adaptive tied twice and scored lower twice against each baseline.
+Adaptive did not reduce reported interruption: its mean (3.50) was 0.50 points higher (more disruptive) than both baselines (3.00). Including the fifth complete session in the sensitivity check equalized the Adaptive and Fixed interruption means at 3.00, indicating that this difference is sensitive to individual participant variance. Guidance access was 0.50 points lower for Adaptive than either baseline in the primary analysis (two ties and two lower ratings against each baseline).
 
-\subsection{Behavioral logs}
-All 12 main rounds logged each of the three artworks as visited. Fixed logged 28 narration starts, compared with 17 each for Reactive and Adaptive. Adaptive logged 10 cue displays. The narration total includes starts other than acceptances, so dividing starts by displayed cues would not estimate cue acceptance. A logged display does not establish that the visitor noticed the cue; a playback start does not establish that they listened to the end. The brief recommendations were qualitative responses, not a knowledge-retention measure.
+\subsection{Behavioral Logs}
+All 12 primary rounds logged visits to all three artworks. Fixed recorded 28 narration starts, compared with 17 each for Reactive and Adaptive, while Adaptive displayed 10 silent invitations. Because Adaptive narration starts combine cue acceptances with direct manual requests, and the logs record trigger events rather than visual attention or listening completion, these counts capture system initiation frequency rather than cue acceptance or comprehension. The post-round artwork recommendations served as open-ended engagement prompts rather than retention tests.
 
 \section{Discussion}
-\subsection{What the comparison supports}
-Adaptive gave visitors more perceived control than Fixed in most paired records, but Reactive's higher mean shows why direct requests should remain available. The combination of no observed interruption advantage and lower perceived access suggests that an optional prompt alone does not make guidance timely. Waiting for the dwell trigger, overlooking an invitation, and simply not wanting narration are different possibilities. Our logs cannot identify which explanation accounts for the access ratings. The next design goal is to preserve choice while making a wanted explanation easier to obtain.
+\label{sec:discussion}
 
-\subsection{Limitations and next test}
-This class study verified that the three strategies could be implemented and compared. The small sample, desktop setting, single-item ratings, and realized order limit the generality of the results. In particular, strategy effects cannot be fully separated from artwork and order effects. Fixed and Adaptive differ in timing, invitation modality, and requiring consent, so the results do not identify the effect of dwell timing by itself. Nor do they establish any effect of LLM-assisted decision-making, which was demonstrated separately.
+\subsection{What the Comparison Supports}
+Adaptive gave visitors greater perceived control than Fixed in three of four paired comparisons, while Reactive's higher control mean confirms that direct on-demand requests should remain continuously available. At the same time, the lack of an interruption reduction and lower perceived access show that a silent invitation alone does not guarantee timely guidance. Lower access ratings in Adaptive may stem from the 3\,s dwell delay before an offer appears, missed visual invitations, or lower demand for narration; distinguishing these mechanisms requires finer-grained attention and interaction telemetry. The next design goal is to preserve visitor choice while lowering the friction of obtaining a wanted explanation.
 
-% Balance the final two columns; remove this break if editing changes pagination.
-\newpage
+\subsection{Limitations and Next Test}
+This evaluation demonstrates the feasibility of comparing rule-based initiation strategies in a controlled desktop gallery, while several factors bound generalizability. Key limitations include the small sample ($n = 4$), desktop interaction setting, single-item self-report measures, and partial order counterbalancing, which prevent fully separating strategy effects from artwork and order effects. In addition, because Fixed and Adaptive differ simultaneously in trigger delay, visual invitation modality, and explicit consent, the current comparison evaluates these strategies as integrated designs rather than isolating dwell timing alone. Finally, the LLM-assisted prototype was developed as a separate demonstration and awaits formal empirical evaluation.
+
 A focused follow-up would vary the timing of the silent invitation while keeping artwork content, modality, consent, and controls fixed. It would counterbalance strategy order and artwork assignment and link each eligible viewing opportunity to cue onset, explicit requests, acceptance, and playback. This would help separate delayed help from unnoticed offers. Evaluating the LLM would require a separate rules-versus-LLM comparison with the same interface and outcomes.
 
-\section{Conclusion}
-TempoGuide translates interview findings into an implemented museum guide and a completed comparison of three narration strategies. The exploratory results favor opt-in guidance over unsolicited narration on perceived control, but they do not show reduced interruption or better access. Keeping speech optional while reducing friction in getting help is the clearest next step.
+\subsection{Conclusion}
+TempoGuide translates formative interview findings into an explainable \textsc{Sense--Estimate--Decide--Repair} museum guide and an empirical comparison of three narration-initiation strategies. Across our desktop evaluation, decoupling exhibit attention from consent to speak improved perceived control over unsolicited Fixed narration, though it did not reduce reported interruption or match baseline guidance access. Preserving visitor agency while lowering the friction of noticing and accepting timely offers remains the central next step for adaptive virtual museum guides.
 
-\section*{Individual Contributions}
-\textbf{Xueyin Luo:} designed the research and study protocol, conducted the formative interviews and formal evaluation, and organized and analyzed the study records.
+\section*{Author Contributions}
+\textbf{Xueyin Luo:} designed the research methodology and study protocol, conducted the formative interviews and formal user evaluation, and organized and analyzed the study records.
 
-\textbf{Yanzhe Xie:} developed the Unity prototype, implemented the guidance strategies and playback interaction, and integrated the LLM-assisted decision flow for the final demonstration.
+\textbf{Yanzhe Xie:} developed the Unity desktop museum prototype, implemented the guidance strategies and narration playback controls, and integrated the LLM-assisted decision flow for the final demonstration.
 
-\begin{thebibliography}{5}
-\bibitem{lanir} Joel Lanir, Tsvi Kuflik, Alan J. Wecker, Oliviero Stock, and Massimo Zancanaro. 2011. Examining proactiveness and choice in a location-aware mobile museum guide. \emph{Interacting with Computers} 23, 5, 513--524. \href{https://doi.org/10.1016/j.intcom.2011.05.007}{DOI}.
+\begin{thebibliography}{10}
+\bibitem{adamczyk} Piotr D. Adamczyk and Brian P. Bailey. 2004. If not now, when? The effects of interruption at different moments within task execution. In \emph{Proceedings of CHI '04}. ACM, 271--278. \href{https://doi.org/10.1145/985692.985727}{DOI}.
+\bibitem{falk} John H. Falk and Martin Storksdieck. 2005. Using the contextual model of learning to understand visitor learning from a science center exhibition. \emph{Science Education} 89, 5, 744--778. \href{https://doi.org/10.1002/sce.20078}{DOI}.
+\bibitem{horvitz} Eric Horvitz. 1999. Principles of mixed-initiative user interfaces. In \emph{Proceedings of CHI '99}. ACM, 159--166. \href{https://doi.org/10.1145/302979.303030}{DOI}.
 \bibitem{iqbal} Shamsi T. Iqbal and Brian P. Bailey. 2008. Effects of intelligent notification management on users and their tasks. In \emph{Proceedings of CHI '08}. ACM, 93--102. \href{https://doi.org/10.1145/1357054.1357070}{DOI}.
+\bibitem{lanir} Joel Lanir, Tsvi Kuflik, Alan J. Wecker, Oliviero Stock, and Massimo Zancanaro. 2011. Examining proactiveness and choice in a location-aware mobile museum guide. \emph{Interacting with Computers} 23, 5, 513--524. \href{https://doi.org/10.1016/j.intcom.2011.05.007}{DOI}.
+\bibitem{kuang2024} Emily Kuang, Minghao Li, Mingming Fan, and Kristen Shinohara. 2024. Enhancing UX Evaluation Through Collaboration with Conversational AI Assistants: Effects of Proactive Dialogue and Timing. In \emph{Proceedings of CHI '24}. ACM, Article 3, 16 pages. \href{https://doi.org/10.1145/3613904.3642168}{DOI}.
+\bibitem{liu2025} Xingyu Bruce Liu, Shitao Fang, Weiyan Shi, Chien-Sheng Wu, Takeo Igarashi, and Xiang `Anthony' Chen. 2025. Proactive Conversational Agents with Inner Thoughts. In \emph{Proceedings of CHI '25}. ACM, Article 184, 19 pages. \href{https://doi.org/10.1145/3706598.3713760}{DOI}.
+\bibitem{oh2024} Jeesun Oh, Wooseok Kim, Sungbae Kim, Hyeonjeong Im, and Sangsu Lee. 2024. Better to Ask Than Assume: Proactive Voice Assistants' Communication Strategies That Respect User Agency in a Smart Home Environment. In \emph{Proceedings of CHI '24}. ACM, Article 846, 17 pages. \href{https://doi.org/10.1145/3613904.3642193}{DOI}.
+\bibitem{pu2025} Kevin Pu, Daniel Lazaro, Ian Arawjo, Haijun Xia, Ziang Xiao, Tovi Grossman, and Yan Chen. 2025. Assistance or Disruption? Exploring and Evaluating the Design and Trade-offs of Proactive AI Programming Support. In \emph{Proceedings of CHI '25}. ACM, Article 152, 21 pages. \href{https://doi.org/10.1145/3706598.3713357}{DOI}.
+\bibitem{reitstatter} Luise Reitst\"{a}tter, Karolin Galter, and Fanni Bakondi. 2022. Looking to read: How visitors use exhibit labels in the art museum. \emph{Visitor Studies} 25, 2, 127--150. \href{https://doi.org/10.1080/10645578.2021.2018251}{DOI}.
 \bibitem{upadhyay} Anant Upadhyay, Fu-Chia Yang, and Christos Mousas. 2025. Virtual Museum Tour Agent: Effects of Responsiveness and Awareness. In \emph{Proceedings of IEEE ISMAR 2025}. 77--87. \href{https://doi.org/10.1109/ISMAR67309.2025.00021}{DOI}.
 \bibitem{virtu} Zhan Wang, Linping Yuan, Liangwei Wang, Bingchuan Jiang, and Wei Zeng. 2024. VirtuWander: Enhancing Multi-modal Interaction for Virtual Tour Guidance through Large Language Models. In \emph{Proceedings of CHI '24}. ACM, Article 612, 20 pages. \href{https://doi.org/10.1145/3613904.3642235}{DOI}.
 \bibitem{virtucode} HKUST-CIVAL. \emph{VirtuWander Unity source repository}. \url{https://github.com/HKUST-CIVAL/VirtuWander}.
 \end{thebibliography}
+
 \end{document}
