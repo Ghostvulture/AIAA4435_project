@@ -1,0 +1,17 @@
+﻿sample,comparison,metric,n,mean_difference,median_difference,adaptive_better,tied,adaptive_worse
+main_n4,Adaptive minus Fixed,被打断感↓,4,0.5,0.5,0,2,2
+main_n4,Adaptive minus Fixed,获取帮助方便↑,4,-0.5,-0.5,0,2,2
+main_n4,Adaptive minus Fixed,控制感↑,4,0.75,1.0,3,0,1
+main_n4,Adaptive minus Fixed,观赏舒适感↑,4,0.25,0.5,2,1,1
+main_n4,Adaptive minus Reactive,被打断感↓,4,0.5,0.0,0,3,1
+main_n4,Adaptive minus Reactive,获取帮助方便↑,4,-0.5,-0.5,0,2,2
+main_n4,Adaptive minus Reactive,控制感↑,4,-0.5,-0.5,1,1,2
+main_n4,Adaptive minus Reactive,观赏舒适感↑,4,0,0.0,1,2,1
+sensitivity_n5,Adaptive minus Fixed,被打断感↓,5,0,0,1,2,2
+sensitivity_n5,Adaptive minus Fixed,获取帮助方便↑,5,0,0,1,2,2
+sensitivity_n5,Adaptive minus Fixed,控制感↑,5,1,1,4,0,1
+sensitivity_n5,Adaptive minus Fixed,观赏舒适感↑,5,0.6,1,3,1,1
+sensitivity_n5,Adaptive minus Reactive,被打断感↓,5,0.4,0,0,4,1
+sensitivity_n5,Adaptive minus Reactive,获取帮助方便↑,5,-0.2,0,1,2,2
+sensitivity_n5,Adaptive minus Reactive,控制感↑,5,-0.2,0,2,1,2
+sensitivity_n5,Adaptive minus Reactive,观赏舒适感↑,5,0.2,0,2,2,1

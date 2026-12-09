@@ -1,0 +1,7 @@
+﻿id,status,background,protocol,source
+F004,included,用过VR，逛过博物馆但是没有用过语音导览,Formative PDF / desktop stimuli v1,local__F004.json
+F005,synthetic_excluded,一年逛两三次博物馆，多数和朋友一起；偶尔使用扫码语音导览，没有长期使用 VR 的经历,Formative PDF / desktop stimuli v1,local__F005.json
+F006,included,使用过VR，看过一些博物馆，会用博物馆提供的语音导航,Formative PDF / desktop stimuli v1,local__F006.json
+F001,included,无VR使用经历，有博物馆定点讲解的浏览经历,Formative PDF / desktop stimuli v1,TempoGuide-Formative__2__F001.json
+F002,included,用过VR玩游戏，用过语音导览，到地方自动讲解,Formative PDF / desktop stimuli v1,TempoGuide-Formative__5__F002.json
+F003,included,VR看视频，一版不看导览,Formative PDF / desktop stimuli v1,TempoGuide-Formative__8__F003.json

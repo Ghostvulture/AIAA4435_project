@@ -1,0 +1,133 @@
+{
+    "protocol": "Formative PDF / desktop stimuli v1",
+    "id": "F003",
+    "createdUtc": "2026-11-24T12:55:57.0666919Z",
+    "status": "complete",
+    "background": "VR看视频，一版不看导览",
+    "language": "Chinese",
+    "participationConsent": true,
+    "externalRecordingConsent": true,
+    "scenario": 6,
+    "responses": [
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                false
+            ],
+            "open": "希望能够介绍作品，并分析作品内涵",
+            "preference": "可选驱动，因为这样能有更多主动性",
+            "interpretation": "如果看的时间足够长，可以让ai提供一些可选项",
+            "repair": "",
+            "memo": "",
+            "order": [
+                0,
+                1
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                false
+            ],
+            "open": " 推荐相似作品",
+            "preference": "停下来人为决定",
+            "interpretation": "ai不要打扰",
+            "repair": "",
+            "memo": "",
+            "order": [
+                1,
+                0
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "ai闭嘴",
+            "preference": "轻微无声提示，兼顾两种优点",
+            "interpretation": "只能判断此时用户在欣赏",
+            "repair": "",
+            "memo": "",
+            "order": [
+                1,
+                0,
+                2
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "立即停止",
+            "preference": "立即停下，不要打扰",
+            "interpretation": "不确定我是立即离开还是只是大致看一下周围，所以最后是当用户离开作品一段时间后再停下",
+            "repair": "",
+            "memo": "",
+            "order": [
+                1,
+                2,
+                0
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "希望ai闭嘴，只在提问的时候回答",
+            "preference": "无声方向箭头提示；",
+            "interpretation": "什么都不能说明，ai闭嘴",
+            "repair": "",
+            "memo": "",
+            "order": [
+                2,
+                0,
+                1
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "闭嘴",
+            "preference": "只显示安静提示，闭嘴",
+            "interpretation": "不了解具体内容无法判断",
+            "repair": "",
+            "memo": "",
+            "order": [
+                2,
+                1,
+                0
+            ]
+        }
+    ],
+    "closing": [
+        "在展馆中徘徊和游荡",
+        "闭嘴",
+        "暂停；因为不想被打扰",
+        "记录位置和停留时长能帮助判断是否对展品感兴趣，视角朝向能判断在寻找什么（目光落在路牌可以表示在找路），在说话说明AI不要打扰",
+        "对作品感兴趣但无法理解时；不感兴趣作品不希望讲解",
+        "不要擅自进行讲解，保护人的主动性"
+    ]
+}

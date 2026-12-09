@@ -1,0 +1,133 @@
+{
+    "protocol": "Formative PDF / desktop stimuli v1",
+    "id": "F006",
+    "createdUtc": "2026-11-25T14:57:53.8132681Z",
+    "status": "complete",
+    "background": "使用过VR，看过一些博物馆，会用博物馆提供的语音导航",
+    "language": "Chinese",
+    "participationConsent": true,
+    "externalRecordingConsent": true,
+    "scenario": 6,
+    "responses": [
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                false
+            ],
+            "open": "给我介绍一下",
+            "preference": "第二种，因为我希望有比较及时的讲解",
+            "interpretation": "我正在看，我可能感兴趣；不知道我是否有那么感兴趣听完一整段",
+            "repair": "",
+            "memo": "",
+            "order": [
+                1,
+                0
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                false
+            ],
+            "open": "继续讲解",
+            "preference": "第二种，因为可能我听到一半丧失了兴趣了，或者只是想安静地看看",
+            "interpretation": "我还感兴趣 我还需不需要更多讲解",
+            "repair": "",
+            "memo": "",
+            "order": [
+                0,
+                1
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "和我说细节相关的东西",
+            "preference": "第三种，因为我想听细节相关",
+            "interpretation": "可能我在发呆或者真的感兴趣",
+            "repair": "",
+            "memo": "",
+            "order": [
+                2,
+                1,
+                0
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "直接结束或者再说两句就结束",
+            "preference": "第三种，因为我可能又转会去了，保留了一点余地",
+            "interpretation": "我可能有事或者不想看了都有可能",
+            "repair": "",
+            "memo": "",
+            "order": [
+                0,
+                1,
+                2
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "可以介绍两边分别有什么东西好看",
+            "preference": "第一种 无 可以告诉我两边各有什么而不是只说一边",
+            "interpretation": "可能我在忙 可能在找人 就这种情况下可能误解我",
+            "repair": "",
+            "memo": "",
+            "order": [
+                0,
+                2,
+                1
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "可能可以加入 但是不太喜欢强硬的加入",
+            "preference": "停顿后询问，因为我可能不想ai加入",
+            "interpretation": "只能判断我在说话 可能是环境音 不能判断我在讨论画",
+            "repair": "",
+            "memo": "",
+            "order": [
+                1,
+                0,
+                2
+            ]
+        }
+    ],
+    "closing": [
+        "停留 发呆和在看展品",
+        "只说一点而不是很长一段",
+        "关掉 或者稍后提醒 或者缩短 因为没那么烦",
+        "可以，我觉得不记录说话内容比较好，比较有privacy",
+        "我找不到路 我在认真自己比较久看展品的时候 因为有时候就是不想被打扰",
+        "保留客户隐私 懂得分寸"
+    ]
+}

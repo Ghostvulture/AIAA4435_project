@@ -1,0 +1,52 @@
+participant,round,set,policy,time_s,event,exhibit,value
+P002,1,B,Reactive,15.732,round_start,-1,free_order_v2
+P002,1,B,Reactive,15.734,trigger_delays,-1,0.8|1.2
+P002,1,B,Reactive,15.737,enter,3,The Scream
+P002,1,B,Reactive,21.913,intro,3,request
+P002,1,B,Reactive,35.777,visited,3,left_after_narration_started
+P002,1,B,Reactive,35.779,narration_end,3,left_zone
+P002,1,B,Reactive,35.780,exit,3,
+P002,1,B,Reactive,35.927,enter,5,Impression Sunrise
+P002,1,B,Reactive,44.486,intro,5,request
+P002,1,B,Reactive,66.893,narration_paused,5,X
+P002,1,B,Reactive,67.276,narration_end,5,left_zone
+P002,1,B,Reactive,67.279,exit,5,
+P002,1,B,Reactive,67.309,enter,3,The Scream
+P002,1,B,Reactive,67.442,exit,3,
+P002,1,B,Reactive,67.976,enter,3,The Scream
+P002,1,B,Reactive,68.193,exit,3,
+P002,1,B,Reactive,77.785,request_unavailable,-1,outside_set_or_no_target_6
+P002,1,B,Reactive,78.686,request_unavailable,-1,outside_set_or_no_target_6
+P002,1,B,Reactive,91.646,enter,3,The Scream
+P002,1,B,Reactive,99.019,request_unavailable,3,outside_set_or_no_target_3
+P002,1,B,Reactive,99.872,intro,3,request
+P002,1,B,Reactive,102.406,narration_end,3,left_zone
+P002,1,B,Reactive,102.407,exit,3,
+P002,1,B,Reactive,104.524,request_unavailable,-1,outside_set_or_no_target_6
+P002,1,B,Reactive,107.143,enter,3,The Scream
+P002,1,B,Reactive,107.543,exit,3,
+P002,1,B,Reactive,107.544,enter,5,Impression Sunrise
+P002,1,B,Reactive,114.148,exit,5,
+P002,1,B,Reactive,114.181,enter,3,The Scream
+P002,1,B,Reactive,117.051,exit,3,
+P002,1,B,Reactive,117.100,enter,5,Impression Sunrise
+P002,1,B,Reactive,117.618,exit,5,
+P002,1,B,Reactive,128.494,enter,5,Impression Sunrise
+P002,1,B,Reactive,130.196,exit,5,
+P002,1,B,Reactive,130.946,enter,5,Impression Sunrise
+P002,1,B,Reactive,132.949,request_unavailable,5,outside_set_or_no_target_5
+P002,1,B,Reactive,133.232,exit,5,
+P002,1,B,Reactive,182.314,enter,5,Impression Sunrise
+P002,1,B,Reactive,182.881,exit,5,
+P002,1,B,Reactive,183.382,enter,5,Impression Sunrise
+P002,1,B,Reactive,183.882,exit,5,
+P002,1,B,Reactive,184.034,enter,5,Impression Sunrise
+P002,1,B,Reactive,187.586,exit,5,
+P002,1,B,Reactive,187.970,enter,3,The Scream
+P002,1,B,Reactive,189.070,exit,3,
+P002,1,B,Reactive,195.208,enter,4,Guernica
+P002,1,B,Reactive,198.379,intro,4,request
+P002,1,B,Reactive,222.519,narration_end,4,finished
+P002,1,B,Reactive,222.520,visited,4,narration_finished
+P002,1,B,Reactive,264.406,exit,4,
+P002,1,B,Reactive,264.672,enter,4,Guernica

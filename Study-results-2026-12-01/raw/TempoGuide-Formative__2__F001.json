@@ -1,0 +1,133 @@
+{
+    "protocol": "Formative PDF / desktop stimuli v1",
+    "id": "F001",
+    "createdUtc": "2026-11-24T01:53:56.2826314Z",
+    "status": "complete",
+    "background": "无VR使用经历，有博物馆定点讲解的浏览经历",
+    "language": "Chinese",
+    "participationConsent": true,
+    "externalRecordingConsent": true,
+    "scenario": 6,
+    "responses": [
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                false
+            ],
+            "open": "给出该展品的大体介绍",
+            "preference": "我选展示1，因为我在博物馆中靠近一个展品，表示我对该展品有一定兴趣，此时一个较简短的简介比较合适",
+            "interpretation": "它能够推断我当前至少对这个有一定兴趣，但需要分清靠近的定义，因为有可能只是路过。",
+            "repair": "如果是路过，我不希望给出简介",
+            "memo": "",
+            "order": [
+                0,
+                1
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                false
+            ],
+            "open": "我希望能回答我的一些问题，如背景之类的，或者给我一些细节选项",
+            "preference": "我更喜欢停下来自己决定，我希望能有几个选项来选择让AI来讲解不同方面的细节",
+            "interpretation": "这能说明我目前还对该展品保持兴趣，但不能推断我目前需要或不需要AI的讲解，有可能我只是自己在欣赏",
+            "repair": "",
+            "memo": "",
+            "order": [
+                1,
+                0
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "我希望AI闭嘴",
+            "preference": "完全不出声，因为自己细看时不想要外界打扰",
+            "interpretation": "我认为此时应该对应我在仔细欣赏",
+            "repair": "",
+            "memo": "",
+            "order": [
+                0,
+                1,
+                2
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "简短收尾",
+            "preference": "简短收尾并留待",
+            "interpretation": "可以判断我对这个展品的欣赏可以结束了。",
+            "repair": "",
+            "memo": "",
+            "order": [
+                0,
+                2,
+                1
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "给出几个可以为我提供帮助的选项，比如问我是想要欣赏什么作品，想要去到什么地方",
+            "preference": "都不行，还是希望给出几个可以为我提供帮助的选项，比如问我是想要欣赏什么作品，想要去到什么地方",
+            "interpretation": "说明不了什么，此时我可能在找路，找作品，或者找人。",
+            "repair": "",
+            "memo": "",
+            "order": [
+                1,
+                0,
+                2
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "闭嘴",
+            "preference": "给出无声可选提示，这样不会打扰对话",
+            "interpretation": "只能判断对话期间不能出声打扰",
+            "repair": "最好是有人主动询问时再提供帮助",
+            "memo": "",
+            "order": [
+                1,
+                2,
+                0
+            ]
+        }
+    ],
+    "closing": [
+        "在博物馆内四处游荡，我可能会找感兴趣展览，找人或找路",
+        "希望它闭嘴",
+        "让他暂停；我选暂停/缩短和本展品不再提示，暂停表示我当前不想听这个讲解，缩短表示我可以听，但不要太占时间；本展品不再提醒表示我希望自己观赏",
+        "游荡时机可以根据视角朝向指路牌等判断是否在找路；根据位置可以判断是否在靠近/对某个展览是否感兴趣；停留时长表示是否进入了欣赏/细看模式；是否说话可以判断是否在交谈；",
+        "主要是刚接近一个展品，希望能帮助给出简介；细看时不希望被打扰",
+        "采取保守姿态，在不确定用户是否想要讲解时尽量不打扰"
+    ]
+}

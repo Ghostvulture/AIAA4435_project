@@ -1,0 +1,312 @@
+[
+  {
+    "file": "Formal-P003__0__P003-round-1.study.jsonl",
+    "source": "Formal-P003.zip!Formal-v1/P003-round-1.study.jsonl",
+    "sha256": "3eba6ae16576ee24ac4c7f677d484f9ffa9bae20b18392dd31ef374884387afc"
+  },
+  {
+    "file": "Formal-P003__1__P003-round-2.study.jsonl",
+    "source": "Formal-P003.zip!Formal-v1/P003-round-2.study.jsonl",
+    "sha256": "329601ca8765dc55f6dc92d166de9cc1e52885325c4194a7154f719eeeff63b9"
+  },
+  {
+    "file": "Formal-P003__2__P003-round-3.study.jsonl",
+    "source": "Formal-P003.zip!Formal-v1/P003-round-3.study.jsonl",
+    "sha256": "c86c21b15314d6ef0cbe74d66dd6db5a74bda08a0152ee32e356a26db2835d40"
+  },
+  {
+    "file": "Formal-P006__1__P006-round-1.study.jsonl",
+    "source": "Formal-P006.zip!Formal-v1/P006-round-1.study.jsonl",
+    "sha256": "597bc2fc0ebbf05fc1ae67dec8424c7ea43139bfd20a463d6f27c7e8fc478d6c"
+  },
+  {
+    "file": "Formal-P006__2__P006-round-2.study.jsonl",
+    "source": "Formal-P006.zip!Formal-v1/P006-round-2.study.jsonl",
+    "sha256": "6af117d6da0e287c0b798a620628be4db7e53c3445cd69c0ce7e9118c90c36a5"
+  },
+  {
+    "file": "Formal-P006__3__P006-round-3.study.jsonl",
+    "source": "Formal-P006.zip!Formal-v1/P006-round-3.study.jsonl",
+    "sha256": "b385d285d4ab0ba697c12a3d4416c2b6ffe9a9f4915b1bedfb12d1496f7834a9"
+  },
+  {
+    "file": "Formal-P008__1__P003-round-1.study.jsonl",
+    "source": "Formal-P008.zip!Formal-v1/P003-round-1.study.jsonl",
+    "sha256": "296418e7d2fdb81a92fd166c80ab37eb1692d90741ffaed0d760bc6b9574b628"
+  },
+  {
+    "file": "Formal-P008__2__P003-round-2.study.jsonl",
+    "source": "Formal-P008.zip!Formal-v1/P003-round-2.study.jsonl",
+    "sha256": "c5d0e38eed0c3923ff42281a5641f250700cd047309510e9fc43246b821909f8"
+  },
+  {
+    "file": "Formal-P008__3__P003-round-3.study.jsonl",
+    "source": "Formal-P008.zip!Formal-v1/P003-round-3.study.jsonl",
+    "sha256": "6fb8cbe2b1755686128894b1fbd85dd89bd22ab0b095524804f57929250a2371"
+  },
+  {
+    "file": "Formal-v1__1__P001-round-1.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P001-round-1.study.jsonl",
+    "sha256": "0688dad8161bbc8d5b4c61a7695fc24522dbb5acf57ff5d294c4ce0a243911e8"
+  },
+  {
+    "file": "Formal-v1__2__P001-round-2.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P001-round-2.study.jsonl",
+    "sha256": "8c4e83e64c09ecaedeb4b351f73b2b15ba79b6c27df30c66d76c583faa9c5701"
+  },
+  {
+    "file": "Formal-v1__3__P001-round-3.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P001-round-3.study.jsonl",
+    "sha256": "a9f0adb1e2a0be0266ebb9f4e49a108384a1d3808b4d5d25f82a6c2121d21156"
+  },
+  {
+    "file": "Formal-v1__4__P002-round-1.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P002-round-1.study.jsonl",
+    "sha256": "74407e459ec6ba4380f9f06c6e965af14f9b7edf32272bae13853eeba92ab5ab"
+  },
+  {
+    "file": "Formal-v1__5__P002-round-2.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P002-round-2.study.jsonl",
+    "sha256": "9273188b15153b1054a643b861c2a77c1074cc1a43966ce14cbcb3b1f1822360"
+  },
+  {
+    "file": "Formal-v1__6__P002-round-3.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P002-round-3.study.jsonl",
+    "sha256": "5ceeaed9efddcf5033c8f10fcceb6379ac167f7621683e4174ce35c3f00645d3"
+  },
+  {
+    "file": "Formal-v1__7__P003-round-1.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P003-round-1.study.jsonl",
+    "sha256": "1a0f777de85a5617239798cb27f7fdc2cf06fef4b07c816cb7b1f989e430e274"
+  },
+  {
+    "file": "Formal-v1__8__P003-round-2.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P003-round-2.study.jsonl",
+    "sha256": "c8f002b191ba48e303cc2c2636146e9e63248ba200a9a82af95a5943c3a1267e"
+  },
+  {
+    "file": "Formal-v1__9__P003-round-3.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P003-round-3.study.jsonl",
+    "sha256": "edac7531bc0bb4b9f12fd7c023541e9bebd9e9b813e3e31ade9a1bff0f9da147"
+  },
+  {
+    "file": "Formal-v1__10__P004-round-1.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P004-round-1.study.jsonl",
+    "sha256": "6a56e2e86cf88c1da1a5a02ab7846dac355538b110eee9b74603a194872840c6"
+  },
+  {
+    "file": "Formal-v1__11__P004-round-2.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P004-round-2.study.jsonl",
+    "sha256": "2dbe78e762e780503d46ac46e78917ea36eb506008133633a21b73fdbc39f014"
+  },
+  {
+    "file": "Formal-v1__12__P004-round-3.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P004-round-3.study.jsonl",
+    "sha256": "224dc2d36d0d5fd1eaa9fdff9779e0aea1468da547e05574f1efe118e191f58f"
+  },
+  {
+    "file": "Formal-v1__13__P005-round-1.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P005-round-1.study.jsonl",
+    "sha256": "da41dd6b1eef7bebe2887eded955360681c06a55509b2f45d014ba46503c5804"
+  },
+  {
+    "file": "Formal-v1__14__P005-round-2.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P005-round-2.study.jsonl",
+    "sha256": "28c89e88c4350963dc69b707bffebc06429dbffbe9b8dd62f4b72b5ecf3639af"
+  },
+  {
+    "file": "Formal-v1__15__P005-round-3.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P005-round-3.study.jsonl",
+    "sha256": "4c7e6df3826099319f14b08271faf1f4a4c496f2ae071ab4d292decb486d867d"
+  },
+  {
+    "file": "Formal-v1__16__P006-round-1.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P006-round-1.study.jsonl",
+    "sha256": "7ee184bd875880a89955e97de8f90ed6b74937f4593b4a9d1c728eca67d80225"
+  },
+  {
+    "file": "Formal-v1__17__P006-round-2.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P006-round-2.study.jsonl",
+    "sha256": "69dec1053e9089298f92ec4bb3510cb80d6166936008a3f827bd7043e3d2d06d"
+  },
+  {
+    "file": "Formal-v1__18__P006-round-3.study.jsonl",
+    "source": "Formal-v1.zip!Formal-v1/P006-round-3.study.jsonl",
+    "sha256": "f1d264ceb2d781033789ed2c047dc4d89fb7df870ba23847fd3dbba37501a3a2"
+  },
+  {
+    "file": "TempoGuide-Formative__1__F001.events.jsonl",
+    "source": "TempoGuide-Formative.zip!TempoGuide-Formative/F001.events.jsonl",
+    "sha256": "f53393f4baae12c7a47c1e0c480de0ca487c3019130ce512eb2ab6f16600e32a"
+  },
+  {
+    "file": "TempoGuide-Formative__2__F001.json",
+    "source": "TempoGuide-Formative.zip!TempoGuide-Formative/F001.json",
+    "sha256": "14e26e9ddc05db9c43eca504f3d766670777fe0a9cdf7e8167e00bf46ad8ca55"
+  },
+  {
+    "file": "TempoGuide-Formative__4__F002.events.jsonl",
+    "source": "TempoGuide-Formative.zip!TempoGuide-Formative/F002.events.jsonl",
+    "sha256": "b93e7d44a3f6d9f82949914c8a5212c5c03aedf3e02fa5c844532f01202f2f8a"
+  },
+  {
+    "file": "TempoGuide-Formative__5__F002.json",
+    "source": "TempoGuide-Formative.zip!TempoGuide-Formative/F002.json",
+    "sha256": "ab08b21801225f8d1a5bd3fef519afb29c14cbb5145f2b703c8a07e3d9aa6054"
+  },
+  {
+    "file": "TempoGuide-Formative__7__F003.events.jsonl",
+    "source": "TempoGuide-Formative.zip!TempoGuide-Formative/F003.events.jsonl",
+    "sha256": "937e80a9419a740230543f00663aa5b5e70bcbc19a176ca41b09fdd112e0d755"
+  },
+  {
+    "file": "TempoGuide-Formative__8__F003.json",
+    "source": "TempoGuide-Formative.zip!TempoGuide-Formative/F003.json",
+    "sha256": "501aae6e4dd27d39306ea2582085dd6fda70e11c61cabd464bb99121cd4b8c05"
+  },
+  {
+    "file": "local__F004.events.jsonl",
+    "source": "C:\\Users\\14483\\AppData\\LocalLow\\DefaultCompany\\CamLLM\\TempoGuide-Formative\\F004.events.jsonl",
+    "sha256": "1e9de24e61572c61bb063602ccd4fd087cd55d9a8a522579158e4340af31f06b"
+  },
+  {
+    "file": "local__F004.json",
+    "source": "C:\\Users\\14483\\AppData\\LocalLow\\DefaultCompany\\CamLLM\\TempoGuide-Formative\\F004.json",
+    "sha256": "dd48379d8b5a03e7e3482346864359a31e72fb0e756b7b9a809ff666da0eb5d2"
+  },
+  {
+    "file": "local__F005.events.jsonl",
+    "source": "C:\\Users\\14483\\AppData\\LocalLow\\DefaultCompany\\CamLLM\\TempoGuide-Formative\\F005.events.jsonl",
+    "sha256": "5958573e4a252e67b43eea4ca8004b5217722c138b9213a8d8c1524a250abf9b"
+  },
+  {
+    "file": "local__F005.json",
+    "source": "C:\\Users\\14483\\AppData\\LocalLow\\DefaultCompany\\CamLLM\\TempoGuide-Formative\\F005.json",
+    "sha256": "312c6e15eaf7e23817e09774a2341ee37057005e7eaab1bdccba179fd6c39f17"
+  },
+  {
+    "file": "local__F006.events.jsonl",
+    "source": "C:\\Users\\14483\\AppData\\LocalLow\\DefaultCompany\\CamLLM\\TempoGuide-Formative\\F006.events.jsonl",
+    "sha256": "3e4f52752f88c149c3be34708664d037bafeead63466234abf2d294af586a736"
+  },
+  {
+    "file": "local__F006.json",
+    "source": "C:\\Users\\14483\\AppData\\LocalLow\\DefaultCompany\\CamLLM\\TempoGuide-Formative\\F006.json",
+    "sha256": "dae74300f6679bf470dbc6556b255e546550db0e012c62b95250548c4f621d9a"
+  },
+  {
+    "file": "local__P001-round-1.study.jsonl",
+    "source": "C:\\Users\\14483\\AppData\\LocalLow\\DefaultCompany\\CamLLM\\TempoGuide\\Formal-v1\\P001-round-1.study.jsonl",
+    "sha256": "8a7b7a123a4a687936e6f3052d51fecd22cc696e13daf66188fb3ab78b14f1d7"
+  },
+  {
+    "file": "local__P001-round-2.study.jsonl",
+    "source": "C:\\Users\\14483\\AppData\\LocalLow\\DefaultCompany\\CamLLM\\TempoGuide\\Formal-v1\\P001-round-2.study.jsonl",
+    "sha256": "ddbad2a8c1cc38dd420f0cd4f90988ea81755d993710db6cef27edab39da16e6"
+  },
+  {
+    "file": "local__P001-round-3.study.jsonl",
+    "source": "C:\\Users\\14483\\AppData\\LocalLow\\DefaultCompany\\CamLLM\\TempoGuide\\Formal-v1\\P001-round-3.study.jsonl",
+    "sha256": "09cda4b109f5d9065f7a8f57f866e39d2f1d8d5537bc82cd9920cdbb32e505e7"
+  },
+  {
+    "file": "legacy__0cc4b3298914415581e433449890eb95.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/0cc4b3298914415581e433449890eb95.csv",
+    "sha256": "b3b428658f4aa329e03562acccab8994d7c61f39da348cf7d629e6725aee5cc2"
+  },
+  {
+    "file": "legacy__184d2639eed149589ee1906b6d90bcb1.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/184d2639eed149589ee1906b6d90bcb1.csv",
+    "sha256": "dbebc59c5e083b1302e7c164f5f1e6fcc3a68576f179680eca5af51dbf8684fe"
+  },
+  {
+    "file": "legacy__2722e98599604430a6e5b7f3fafce37c.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/2722e98599604430a6e5b7f3fafce37c.csv",
+    "sha256": "9286f2f53adeab8291a57537fb06d0cf05679f69a31ecc7dc4839137f56fd999"
+  },
+  {
+    "file": "legacy__52b2217088a94d4f975009ce6eca91b1.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/52b2217088a94d4f975009ce6eca91b1.csv",
+    "sha256": "580c42eedb9e6c85abee0e3c886c42a76de6c095191aaf60f1b1328f2197cdad"
+  },
+  {
+    "file": "legacy__6ef63961d39c4eb48893901c8d31be59.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/6ef63961d39c4eb48893901c8d31be59.csv",
+    "sha256": "5c807f81e2b2b1790cf16aef633d5282cd1fab7d1f2d701485ccdf98af6051de"
+  },
+  {
+    "file": "legacy__a26db28813a34466a83a0b43b758c7e6.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/a26db28813a34466a83a0b43b758c7e6.csv",
+    "sha256": "b1d58cc3947403982459cd3b4c0b7ae74f5b13d6d3869f2bb9292968f8b6532b"
+  },
+  {
+    "file": "legacy__b05e4edf4a6b473ab3dffe1fb2ec0b7e.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/b05e4edf4a6b473ab3dffe1fb2ec0b7e.csv",
+    "sha256": "adfc7c64835c785fef7558e3c2832ee43e81b9d5b076e9ee1aecc3b668ae2206"
+  },
+  {
+    "file": "legacy__c6a86dfb3d54432f990fd61f9e0e3085.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/c6a86dfb3d54432f990fd61f9e0e3085.csv",
+    "sha256": "c22a38dcb80292c8d288a7e2bc0036b43f56397d9d39f6405d2b602d2f9268fb"
+  },
+  {
+    "file": "legacy__ddde57d7ba0b4964825a5b8158099ad8.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/ddde57d7ba0b4964825a5b8158099ad8.csv",
+    "sha256": "da236dbe181763505987e5aa04d63e2e21981679d4fbc4eb0527e53f304b163a"
+  },
+  {
+    "file": "legacy__e56f057d095044d6b15af2baefbd3aa6.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/e56f057d095044d6b15af2baefbd3aa6.csv",
+    "sha256": "af0be638a2844c1df9999bdb3baf94cc135a5d5d8706429d883e8b9ade8ea6ad"
+  },
+  {
+    "file": "legacy__f254348479794038b0e7adcb703f2eab.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/f254348479794038b0e7adcb703f2eab.csv",
+    "sha256": "6851c019624628d5a55dc4a1a87984b52cef5606a5b8f25fef1e608594101fda"
+  },
+  {
+    "file": "legacy__f54a545d0ae9449fadd23bf81b3ae6c6.csv",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/f54a545d0ae9449fadd23bf81b3ae6c6.csv",
+    "sha256": "d4a208a85d1f143dc34d9a76e0510e8d07b0979a8feb46f293dd336ba19f0697"
+  },
+  {
+    "file": "legacy__P001-completed.txt",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/P001-completed.txt",
+    "sha256": "8d3683fbb6db70888088a711755bf712edcb676da21ff78106c53c095875f4b8"
+  },
+  {
+    "file": "legacy__P004-completed.txt",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/P004-completed.txt",
+    "sha256": "8e9d435edc0620671e75bcc3962e4de614b325d1eded210114e58f49867616fa"
+  },
+  {
+    "file": "localtest__P002-round-1.study.jsonl",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide-Test/Formal-v1/P002-round-1.study.jsonl",
+    "sha256": "82c8343cfef33e31bac5efa05aed9b446db4ca96fd1a90b2b050259681a4b37d"
+  },
+  {
+    "file": "localtest__P002-round-2.study.jsonl",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide-Test/Formal-v1/P002-round-2.study.jsonl",
+    "sha256": "2a7d15a6fd6677a13a5d28635599b76451738c38d807a4078244551090c5b5ed"
+  },
+  {
+    "file": "localtest__P002-round-3.study.jsonl",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide-Test/Formal-v1/P002-round-3.study.jsonl",
+    "sha256": "b4c2aaff615aff3a74bca3e33499b7a6f43e728cef5fd68e60d24667e34eec4e"
+  },
+  {
+    "file": "P002-round-1.study.jsonl",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/P002-round-1.study.jsonl",
+    "sha256": "82c8343cfef33e31bac5efa05aed9b446db4ca96fd1a90b2b050259681a4b37d"
+  },
+  {
+    "file": "P002-round-2.study.jsonl",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/P002-round-2.study.jsonl",
+    "sha256": "2a7d15a6fd6677a13a5d28635599b76451738c38d807a4078244551090c5b5ed"
+  },
+  {
+    "file": "P002-round-3.study.jsonl",
+    "source": "C:/Users/14483/AppData/LocalLow/DefaultCompany/CamLLM/TempoGuide/P002-round-3.study.jsonl",
+    "sha256": "b4c2aaff615aff3a74bca3e33499b7a6f43e728cef5fd68e60d24667e34eec4e"
+  }
+]

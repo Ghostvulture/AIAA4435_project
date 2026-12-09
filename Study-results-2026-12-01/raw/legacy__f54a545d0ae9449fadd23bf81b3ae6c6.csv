@@ -1,0 +1,9 @@
+participant,round,set,policy,time_s,event,exhibit,value
+P004,1,B,Fixed,13.827,round_start,-1,free_order_v3_sets_A012_B635_C478
+P004,1,B,Fixed,13.829,trigger_delays,-1,0.8|1.2
+P004,1,B,Fixed,13.835,enter,6,Wheatfield with Crows
+P004,1,B,Fixed,14.268,exit,6,
+P004,1,B,Fixed,14.269,enter,3,The Scream
+P004,1,B,Fixed,15.072,intro,3,automatic
+P004,1,B,Fixed,45.012,narration_end,3,finished
+P004,1,B,Fixed,45.013,visited,3,narration_finished

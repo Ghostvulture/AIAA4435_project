@@ -225,6 +225,9 @@ public sealed class MuseumStudy : MonoBehaviour
                 yield return new WaitUntil(() => adaptive.Cue == GuideAction.OfferOverview || Time.realtimeSinceStartup >= timeout);
                 if (!Check(adaptive.Cue == GuideAction.OfferOverview && !voice.isPlaying,
                     "Adaptive offers a silent overview after settled viewing")) yield break;
+                yield return new WaitForSecondsRealtime(activeTiming.FocusedDwell + 1f);
+                if (!Check(adaptive.Cue == GuideAction.Silent && !voice.isPlaying,
+                    "Overview invitation still hides after focused viewing")) yield break;
             }
             else
             {
@@ -403,10 +406,20 @@ public sealed class MuseumStudy : MonoBehaviour
 
     void Panel(Stage next)
     {
+        Debug.Log("STUDY_UI_PANEL " + next + " platform=" + Application.platform + " screen=" + Screen.width + "x" + Screen.height);
         stage = next;
         visitor.enabled = next == Stage.Tour || next == Stage.Walk;
         Cursor.lockState = visitor.enabled ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !visitor.enabled;
+    }
+
+    System.Collections.IEnumerator Start()
+    {
+        // The visitor's Start initially captures the cursor; open setup after it completes.
+        yield return null;
+        if (Application.platform == RuntimePlatform.OSXPlayer && stage == Stage.Walk &&
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-study-trigger-check") < 0)
+            Panel(Stage.Setup);
     }
 
     static bool IsFileError(Exception error) => error is IOException || error is UnauthorizedAccessException;
@@ -685,6 +698,8 @@ public sealed class MuseumStudy : MonoBehaviour
 
     void Update()
     {
+        if (Array.IndexOf(Environment.GetCommandLineArgs(), "-input-diagnostics") >= 0 && Input.GetMouseButtonDown(0))
+            Debug.Log("STUDY_UI_CLICK stage=" + stage + " mouse=" + Input.mousePosition + " cursor=" + Cursor.lockState + " ui=" + PointerOverRequests());
         if (stage == Stage.Walk && Input.GetKeyDown(KeyCode.F2)) Panel(Stage.Setup);
         if (!testing && (stage == Stage.Tour || stage == Stage.Survey) &&
             (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) && Input.GetKeyDown(KeyCode.F2))
@@ -1078,11 +1093,13 @@ public sealed class MuseumStudy : MonoBehaviour
     {
         var mouse = Input.mousePosition;
         var pointer = new Vector2(mouse.x, Screen.height - mouse.y);
-        return stage == Stage.Tour && GuidePanel.Contains(pointer);
+        return stage == Stage.Walk ? SetupButton.Contains(pointer) : stage == Stage.Tour && GuidePanel.Contains(pointer);
     }
 
-    Rect GuidePanel => new Rect(Screen.width - Mathf.Min(350, Screen.width / 2f) - 12, 80,
-        Mathf.Min(350, Screen.width / 2f), Mathf.Min(adaptive == null ? 145 : 345, Screen.height - 92));
+    static Rect SetupButton => new Rect(12, 105, 270, 44);
+
+    Rect GuidePanel => new Rect(Screen.width - Mathf.Min(440, Screen.width / 2f) - 12, 80,
+        Mathf.Min(440, Screen.width / 2f), Mathf.Min(adaptive == null ? 145 : 465, Screen.height - 92));
 
     bool DrawGuideControls()
     {
@@ -1124,12 +1141,33 @@ public sealed class MuseumStudy : MonoBehaviour
 
     void DrawAdaptiveCue()
     {
+        var invitationStyle = new GUIStyle(GUI.skin.button)
+        {
+            fontSize = 23,
+            wordWrap = true,
+            alignment = TextAnchor.MiddleCenter
+        };
+        Color oldBackground = GUI.backgroundColor;
+        GUI.backgroundColor = new Color(0.25f, 0.8f, 1f);
+        invitationStyle.normal.textColor = Color.white;
+        invitationStyle.hover.textColor = Color.white;
+        invitationStyle.active.textColor = Color.white;
         switch (adaptive.Cue)
         {
-            case GuideAction.OfferOverview: GUILayout.Box("Would you like a brief introduction?  [E]"); break;
-            case GuideAction.OfferDetail: GUILayout.Box("Would you like to hear more about this artwork?  [R]"); break;
-            case GuideAction.OfferNavigation: GUILayout.Box("Would you like directions to the next artwork?  [N]"); break;
+            case GuideAction.OfferOverview:
+                if (GUILayout.Button("Would you like a brief introduction?\nListen [E]", invitationStyle, GUILayout.MinHeight(104)))
+                    panelCommand = GuideCommand.Overview;
+                break;
+            case GuideAction.OfferDetail:
+                if (GUILayout.Button("Would you like more detail?\nListen [R]", invitationStyle, GUILayout.MinHeight(104)))
+                    panelCommand = GuideCommand.Detail;
+                break;
+            case GuideAction.OfferNavigation:
+                if (GUILayout.Button("Would you like directions?\nShow directions [N]", invitationStyle, GUILayout.MinHeight(104)))
+                    panelCommand = GuideCommand.RequestNavigation;
+                break;
         }
+        GUI.backgroundColor = oldBackground;
         if (adaptive.Cue != GuideAction.Silent && GUILayout.Button("Dismiss")) panelCommand = GuideCommand.DismissCue;
     }
 
@@ -1240,7 +1278,11 @@ public sealed class MuseumStudy : MonoBehaviour
 
     void OnGUI()
     {
-        if (stage == Stage.Walk) { GUI.Box(new Rect(12, 105, 210, 30), "F2  |  Experiment setup"); return; }
+        if (stage == Stage.Walk)
+        {
+            if (GUI.Button(SetupButton, "Open experiment setup [F2]")) Panel(Stage.Setup);
+            return;
+        }
         bool drawGuide = stage == Stage.Tour;
         float panelWidth = drawGuide ? Mathf.Min(570, Mathf.Max(130, GuidePanel.xMin - 24)) : Mathf.Min(570, Screen.width - 24);
         GUILayout.BeginArea(new Rect(12, drawGuide ? 80 : 12, panelWidth, Mathf.Max(180, Screen.height - (drawGuide ? 88 : 24))));

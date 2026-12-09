@@ -1,0 +1,34 @@
+﻿analysis_id,original_id,source,status,round,condition,exhibit_set,protocol,run_mode,build_id,interruption,availability,control,ease,recall_detail,duration_seconds,visited_count,narration_starts,cue_shown,event_count,file
+E01,P003,Formal-P003,main,1,Fixed,C,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,6,6,3,5,IMPREESIVE,171.48,3,6,0,261,Formal-P003__0__P003-round-1.study.jsonl
+E01,P003,Formal-P003,main,2,Reactive,A,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,7,6,4,6,FAMOUS,175.12,3,3,0,268,Formal-P003__1__P003-round-2.study.jsonl
+E01,P003,Formal-P003,main,3,Adaptive,B,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,7,5,4,7,SPECIAL,156.47,3,3,1,293,Formal-P003__2__P003-round-3.study.jsonl
+E02,P006,Formal-P006,main,1,Adaptive,A,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,1,6,6,7,do not remembeer,94.47,3,4,1,174,Formal-P006__1__P006-round-1.study.jsonl
+E02,P006,Formal-P006,main,2,Fixed,B,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,1,7,7,7,it is a powerful and iconic Expressionist painting.,33.12,3,4,0,76,Formal-P006__2__P006-round-2.study.jsonl
+E02,P006,Formal-P006,main,3,Reactive,C,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,1,7,7,7,do not remember,50.6,3,3,0,92,Formal-P006__3__P006-round-3.study.jsonl
+E03,P003,Formal-P008,main,1,Fixed,C,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,4,5,3,5,Because I think the guide voice of it is the best.,124.98,3,4,0,171,Formal-P008__1__P003-round-1.study.jsonl
+E03,P003,Formal-P008,main,2,Reactive,A,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,3,5,6,4,Its guide is a bit shorter.,161.98,3,4,0,210,Formal-P008__2__P003-round-2.study.jsonl
+E03,P003,Formal-P008,main,3,Adaptive,B,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,5,5,4,3,Do not remember.,202.56,3,5,5,287,Formal-P008__3__P003-round-3.study.jsonl
+E04,P002,Formal-v1,main,1,Reactive,B,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,1,5,5,6,because personally I like this type of artwork,171.35,3,7,0,235,Formal-v1__4__P002-round-1.study.jsonl
+E04,P002,Formal-v1,main,2,Adaptive,C,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,1,5,6,6,not remember,258.9,3,5,3,394,Formal-v1__5__P002-round-2.study.jsonl
+E04,P002,Formal-v1,main,3,Fixed,A,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,1,5,4,5,I like the great wave personally,157.69,3,14,0,321,Formal-v1__6__P002-round-3.study.jsonl
+E05,P002,localtest,sensitivity,1,Reactive,B,TempoGuide-formal-v2,rehearsal,911d279e12bc4adea070bd3524db7450,1,5,5,5,这幅画的氛围很唯美，莫奈画的很好看卡卡卡卡，我喜欢,129.99,3,6,0,205,localtest__P002-round-1.study.jsonl
+E05,P002,localtest,sensitivity,2,Adaptive,C,TempoGuide-formal-v2,rehearsal,911d279e12bc4adea070bd3524db7450,1,6,6,6,中国画好看的，很有意境，和project相关的话，这个介绍比较好，我觉得这种导览不错，如果在我走过去的时候会说话就好了,152.36,3,4,3,263,localtest__P002-round-2.study.jsonl
+E05,P002,localtest,sensitivity,3,Fixed,A,TempoGuide-formal-v2,rehearsal,911d279e12bc4adea070bd3524db7450,3,4,4,4,传世经典，笑得挺好看呐。但是你这个project，我往前走的时候你应该说话，往后走但是还看的时候你最好也说话，而不是我呆很久的时候才说话，走进了说明我感兴趣，你懂不？,79.82,3,3,0,144,localtest__P002-round-3.study.jsonl
+E06,P001,Formal-v1,rehearsal,1,Reactive,C,TempoGuide-formal-v1,formal,15bbf3475ac143b4958fa1275f30cfc0,2,3,5,,11,106.21,3,8,0,175,Formal-v1__1__P001-round-1.study.jsonl
+E06,P001,Formal-v1,rehearsal,2,Fixed,A,TempoGuide-formal-v1,formal,15bbf3475ac143b4958fa1275f30cfc0,6,5,3,,1111,63.72,3,4,0,122,Formal-v1__2__P001-round-2.study.jsonl
+E06,P001,Formal-v1,rehearsal,3,Adaptive,B,TempoGuide-formal-v1,formal,15bbf3475ac143b4958fa1275f30cfc0,3,5,6,,222,48.26,3,4,1,117,Formal-v1__3__P001-round-3.study.jsonl
+E07,P003,Formal-v1,rehearsal,1,Fixed,C,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,5,5,6,5,111,155.44,3,5,0,207,Formal-v1__7__P003-round-1.study.jsonl
+E07,P003,Formal-v1,rehearsal,2,Reactive,A,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,4,5,5,5,222,97.8,3,3,0,140,Formal-v1__8__P003-round-2.study.jsonl
+E07,P003,Formal-v1,rehearsal,3,Adaptive,B,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,6,6,5,5,333,110.73,3,3,3,169,Formal-v1__9__P003-round-3.study.jsonl
+E08,P004,Formal-v1,rehearsal,1,Fixed,B,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,3,6,6,5,111,61.48,3,22,0,195,Formal-v1__10__P004-round-1.study.jsonl
+E08,P004,Formal-v1,rehearsal,2,Adaptive,C,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,2,6,6,5,123,108.28,3,5,0,199,Formal-v1__11__P004-round-2.study.jsonl
+E08,P004,Formal-v1,rehearsal,3,Reactive,A,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,2,6,6,5,123,45.15,3,8,0,129,Formal-v1__12__P004-round-3.study.jsonl
+E09,P005,Formal-v1,rehearsal,1,Adaptive,A,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,5,5,6,6,·1223,185.53,3,4,1,341,Formal-v1__13__P005-round-1.study.jsonl
+E09,P005,Formal-v1,rehearsal,2,Reactive,B,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,5,5,6,6,beautiful,95.04,3,3,0,151,Formal-v1__14__P005-round-2.study.jsonl
+E09,P005,Formal-v1,rehearsal,3,Fixed,C,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,5,5,6,7,123,122.63,3,5,0,200,Formal-v1__15__P005-round-3.study.jsonl
+E10,P006,Formal-v1,rehearsal,1,Adaptive,A,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,2,6,6,7,123e3,60.87,3,5,0,120,Formal-v1__16__P006-round-1.study.jsonl
+E10,P006,Formal-v1,rehearsal,2,Fixed,B,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,2,5,6,5,333,30.99,3,5,0,82,Formal-v1__17__P006-round-2.study.jsonl
+E10,P006,Formal-v1,rehearsal,3,Reactive,C,TempoGuide-formal-v2,formal,c926491d627040b4a0ea353d75f1f0b8,4,5,5,4,13,39.82,3,6,0,90,Formal-v1__18__P006-round-3.study.jsonl
+E11,P001,local,rehearsal,1,Reactive,C,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,5,5,5,5,1,40.56,3,2,0,85,local__P001-round-1.study.jsonl
+E11,P001,local,rehearsal,2,Fixed,A,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,5,5,5,5,1,55.05,3,3,0,91,local__P001-round-2.study.jsonl
+E11,P001,local,rehearsal,3,Adaptive,B,TempoGuide-formal-v2,formal,911d279e12bc4adea070bd3524db7450,7,7,7,7,1,135.58,3,2,3,183,local__P001-round-3.study.jsonl

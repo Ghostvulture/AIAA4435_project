@@ -1,0 +1,21 @@
+participant,round,set,policy,time_s,event,exhibit,value
+P004,1,B,Fixed,455.990,round_start,-1,free_order_v3_sets_A012_B635_C478
+P004,1,B,Fixed,455.993,trigger_delays,-1,0.8|1.2
+P004,1,B,Fixed,455.997,enter,6,Wheatfield with Crows
+P004,1,B,Fixed,456.790,intro,6,automatic
+P004,1,B,Fixed,457.090,visited,6,left_after_narration_started
+P004,1,B,Fixed,457.091,narration_end,6,left_zone
+P004,1,B,Fixed,457.093,exit,6,
+P004,1,B,Fixed,457.093,enter,3,The Scream
+P004,1,B,Fixed,457.890,intro,3,automatic
+P004,1,B,Fixed,469.641,narration_paused,3,X
+P004,1,B,Fixed,473.257,narration_end,3,left_zone
+P004,1,B,Fixed,473.260,exit,3,
+P004,1,B,Fixed,481.231,enter,6,Wheatfield with Crows
+P004,1,B,Fixed,481.332,exit,6,
+P004,1,B,Fixed,481.681,enter,6,Wheatfield with Crows
+P004,1,B,Fixed,482.582,exit,6,
+P004,1,B,Fixed,482.884,enter,5,Impression Sunrise
+P004,1,B,Fixed,483.684,intro,5,automatic
+P004,1,B,Fixed,511.696,narration_end,5,finished
+P004,1,B,Fixed,511.697,visited,5,narration_finished

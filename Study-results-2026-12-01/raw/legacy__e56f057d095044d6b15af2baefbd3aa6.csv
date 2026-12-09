@@ -1,0 +1,8 @@
+participant,round,set,policy,time_s,event,exhibit,value
+P001,1,C,Reactive,25.241,round_start,-1,
+P001,1,C,Reactive,41.250,enter,6,Wheatfield with Crows
+P001,1,C,Reactive,47.562,intro,6,request
+P001,1,C,Reactive,52.234,narration_end,6,replaced
+P001,1,C,Reactive,52.235,detail,6,request
+P001,1,C,Reactive,57.142,narration_end,6,left_zone
+P001,1,C,Reactive,57.143,exit,6,

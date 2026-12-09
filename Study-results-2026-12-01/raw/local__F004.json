@@ -1,0 +1,133 @@
+{
+    "protocol": "Formative PDF / desktop stimuli v1",
+    "id": "F004",
+    "createdUtc": "2026-11-25T14:12:08.3873170Z",
+    "status": "complete",
+    "background": "用过VR，逛过博物馆但是没有用过语音导览",
+    "language": "Chinese",
+    "participationConsent": true,
+    "externalRecordingConsent": true,
+    "scenario": 6,
+    "responses": [
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                false
+            ],
+            "open": "介绍展品",
+            "preference": "第二种，因为在VR里面有介绍会更沉浸一点不用自己看字欧耶",
+            "interpretation": "这不应该问AI吗为什么要问我呢",
+            "repair": "",
+            "memo": "",
+            "order": [
+                1,
+                0
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                false
+            ],
+            "open": "那不就结束了吗",
+            "preference": "让我决定，因为我有时候可能不想听",
+            "interpretation": "我有点兴趣，可能是我在发呆",
+            "repair": "",
+            "memo": "",
+            "order": [
+                0,
+                1
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "根据我眼睛看的地方直接帮我介绍那个细节有什么特别之处",
+            "preference": "自动解释，比较沉浸",
+            "interpretation": "我可能感兴趣，也可能是在发呆",
+            "repair": "",
+            "memo": "",
+            "order": [
+                1,
+                2,
+                0
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "直接结束！",
+            "preference": "第一种，我觉得他考虑了我的感受",
+            "interpretation": "我不喜欢，我可能想了解一点",
+            "repair": "",
+            "memo": "",
+            "order": [
+                2,
+                0,
+                1
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "发现我正在犹豫并且告诉我岔路两边有什么有意思的",
+            "preference": "第三种吧，第三种会让我改变选择，但是我觉得他应该跟我说两边各有什么而不是替我选择",
+            "interpretation": "可能知道我在犹豫并且对当前的画不感兴趣，有可能误解我我只是在原地打电话",
+            "repair": "",
+            "memo": "",
+            "order": [
+                2,
+                1,
+                0
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "这不能说话了吧",
+            "preference": "第二种最合适，第一种一点礼貌都没有，第二种给我一种他也在和我讨论的感觉，不错，第三种很普通啊",
+            "interpretation": "能够判断他不应该说话，不能判断有没有和这幅画有关",
+            "repair": "",
+            "memo": "",
+            "order": [
+                0,
+                1,
+                2
+            ]
+        }
+    ],
+    "closing": [
+        "靠近，因为我有可能只是路过",
+        "我希望他问我想不想听，不要插嘴",
+        "直接关闭，我有可能直接把耳机摘了",
+        "是否正在说话比较重要，然后位置-朝向-时长应该作为一个整体来判断",
+        "就是在我停着很久或者一直转圈的时候，AI能给我额外的信息，我在说话的时候别打扰我，我在一直走路的时候不要打扰我",
+        "在合适的时候说话，简单地说话，合适地询问"
+    ]
+}

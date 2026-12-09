@@ -1,0 +1,12 @@
+participant,round,set,policy,time_s,event,exhibit,value
+P001,3,B,Adaptive,184.850,round_start,-1,
+P001,3,B,Adaptive,187.633,enter,3,The Scream
+P001,3,B,Adaptive,195.154,intro,3,stationary_and_facing
+P001,3,B,Adaptive,197.527,narration_end,3,left_zone
+P001,3,B,Adaptive,197.528,exit,3,
+P001,3,B,Adaptive,202.949,enter,4,Guernica
+P001,3,B,Adaptive,206.969,intro,4,stationary_and_facing
+P001,3,B,Adaptive,209.410,narration_end,4,left_zone
+P001,3,B,Adaptive,209.411,exit,4,
+P001,3,B,Adaptive,213.447,enter,5,Impression Sunrise
+P001,3,B,Adaptive,214.663,exit,5,

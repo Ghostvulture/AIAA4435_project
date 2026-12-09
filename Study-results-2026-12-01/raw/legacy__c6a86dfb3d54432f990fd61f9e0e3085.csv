@@ -1,0 +1,15 @@
+participant,round,set,policy,time_s,event,exhibit,value
+P001,1,C,Reactive,23.116,round_start,-1,
+P001,1,C,Reactive,55.911,enter,6,Wheatfield with Crows
+P001,1,C,Reactive,58.701,intro,6,request
+P001,1,C,Reactive,72.013,narration_end,6,left_zone
+P001,1,C,Reactive,72.014,exit,6,
+P001,1,C,Reactive,82.839,enter,7,The Birth of Venus
+P001,1,C,Reactive,83.840,intro,7,request
+P001,1,C,Reactive,88.448,narration_end,7,left_zone
+P001,1,C,Reactive,88.449,exit,7,
+P001,1,C,Reactive,94.169,enter,8,Travelers Among Mountains and Streams
+P001,1,C,Reactive,94.488,intro,8,request
+P001,1,C,Reactive,102.031,narration_end,8,round_end
+P001,1,C,Reactive,102.032,tour_end,8,
+P001,1,C,Reactive,107.071,ratings,8,1|1|1

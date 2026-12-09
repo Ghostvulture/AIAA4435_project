@@ -1,0 +1,133 @@
+{
+    "protocol": "Formative PDF / desktop stimuli v1",
+    "id": "F002",
+    "createdUtc": "2026-11-24T03:05:39.9416581Z",
+    "status": "complete",
+    "background": "用过VR玩游戏，用过语音导览，到地方自动讲解",
+    "language": "Chinese",
+    "participationConsent": true,
+    "externalRecordingConsent": true,
+    "scenario": 6,
+    "responses": [
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                false
+            ],
+            "open": "介绍作品的背景信息和小故事",
+            "preference": "自己选择；不是所有作品都需要AI",
+            "interpretation": "只知道在看这个作品",
+            "repair": "",
+            "memo": "",
+            "order": [
+                1,
+                0
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                false
+            ],
+            "open": "希望能够讲解展品的细节",
+            "preference": "更喜欢给出更多细节选项",
+            "interpretation": "能说明还在看这个作品，不能说明此时还需要ai介入",
+            "repair": "希望能够人自己去发问是否需要ai讲解",
+            "memo": "",
+            "order": [
+                0,
+                1
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "闭嘴",
+            "preference": "喜欢轻微无声提示；因为人有更多主动权",
+            "interpretation": "想要自己品味作品",
+            "repair": "",
+            "memo": "",
+            "order": [
+                0,
+                2,
+                1
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "做个简短收尾",
+            "preference": "简短收尾，因为不会干扰看新的作品，同时也不会突兀地结束",
+            "interpretation": "对此展品不感兴趣了",
+            "repair": "一两句话快速结束",
+            "memo": "",
+            "order": [
+                1,
+                0,
+                2
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "告诉你现在大致的位置和后面要观赏的展区",
+            "preference": "无声方向箭头",
+            "interpretation": "目的无法区分",
+            "repair": "就是虚拟箭头或虚拟路牌",
+            "memo": "",
+            "order": [
+                1,
+                2,
+                0
+            ]
+        },
+        {
+            "baselineSeen": true,
+            "completed": true,
+            "shown": [
+                true,
+                true,
+                true
+            ],
+            "open": "闭嘴",
+            "preference": "无声可选提示",
+            "interpretation": "能判断要闭嘴",
+            "repair": "只在人主动提问时ai加入比较好",
+            "memo": "",
+            "order": [
+                2,
+                0,
+                1
+            ]
+        }
+    ],
+    "closing": [
+        "闲逛，可能代表找路或者扫一遍展品",
+        "闭嘴",
+        "缩短/本展品不再提醒； 不希望被干扰欣赏艺术",
+        "判断注意力点和兴趣所在",
+        "人发起疑问时再帮忙，安静欣赏时闭嘴",
+        "非必要不主动"
+    ]
+}

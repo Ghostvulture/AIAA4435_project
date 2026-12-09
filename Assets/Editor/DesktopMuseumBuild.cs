@@ -1,9 +1,11 @@
 using System;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
+using UnityEditor.Build;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.SceneManagement;
 
 public static class DesktopMuseumBuild
 {
@@ -25,8 +27,34 @@ public static class DesktopMuseumBuild
     [MenuItem("Museum/Build Windows Formal Study")]
     public static void BuildFormal() => BuildAt("Builds/FormalStudy-v2/AIAA4435_project.exe", BuildOptions.None);
 
-    static void BuildAt(string path, BuildOptions options)
+    [MenuItem("Museum/Build macOS Formal Study")]
+    public static void BuildFormalMac()
     {
+        string platform = BuildPipeline.GetBuildTargetName(BuildTarget.StandaloneOSX);
+        string previous = EditorUserBuildSettings.GetPlatformSettings(platform, "Architecture");
+        var excluded = new System.Collections.Generic.List<PluginImporter>();
+        try
+        {
+            foreach (var plugin in PluginImporter.GetAllImporters())
+                if (plugin.assetPath.StartsWith("Assets/Oculus/LipSync/Plugins/", StringComparison.Ordinal))
+                {
+                    plugin.SetIncludeInBuildDelegate(_ => false);
+                    excluded.Add(plugin);
+                }
+            EditorUserBuildSettings.SetPlatformSettings(platform, "Architecture", "x64ARM64");
+            BuildAt("Builds/FormalStudy-macOS/TempoGuide.app", BuildOptions.None, BuildTarget.StandaloneOSX);
+        }
+        finally
+        {
+            foreach (var plugin in excluded) plugin.SetIncludeInBuildDelegate(null);
+            EditorUserBuildSettings.SetPlatformSettings(platform, "Architecture", previous);
+        }
+    }
+
+    static void BuildAt(string path, BuildOptions options, BuildTarget target = BuildTarget.StandaloneWindows64)
+    {
+        if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
+            throw new Exception("Install the Unity build support module for " + target + " first.");
         var scene = EditorSceneManager.OpenScene("Assets/Scenes/DesktopMuseum.unity");
         if (Camera.main == null || UnityEngine.Object.FindObjectOfType<DesktopMuseumController>() == null)
             throw new Exception("Desktop camera/controller is missing.");
@@ -42,11 +70,25 @@ public static class DesktopMuseumBuild
         {
             scenes = new[] { "Assets/Scenes/DesktopMuseum.unity" },
             locationPathName = path,
-            target = BuildTarget.StandaloneWindows64,
+            target = target,
             options = options
         });
         if (report.summary.result != BuildResult.Succeeded)
             throw new Exception("Desktop build failed: " + report.summary.result);
         Debug.Log("DESKTOP_MUSEUM_BUILD_OK");
+    }
+}
+
+// Strip unused avatar lipsync only from the built desktop Mac scene, not the source scene.
+public sealed class MacStudySceneProcessor : IProcessSceneWithReport
+{
+    public int callbackOrder => 0;
+    public void OnProcessScene(Scene scene, BuildReport report)
+    {
+        if (report == null || report.summary.platform != BuildTarget.StandaloneOSX || scene.name != "DesktopMuseum") return;
+        foreach (var root in scene.GetRootGameObjects())
+            foreach (var component in root.GetComponentsInChildren<MonoBehaviour>(true))
+                if (component != null && component.GetType().Name.StartsWith("OVRLipSync", StringComparison.Ordinal))
+                    UnityEngine.Object.DestroyImmediate(component);
     }
 }

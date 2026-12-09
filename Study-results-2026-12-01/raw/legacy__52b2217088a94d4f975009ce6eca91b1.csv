@@ -1,0 +1,11 @@
+participant,round,set,policy,time_s,event,exhibit,value
+P002,1,B,Reactive,12.844,round_start,-1,free_order_v2
+P002,1,B,Reactive,12.846,trigger_delays,-1,0.8|1.2
+P002,1,B,Reactive,12.851,enter,3,The Scream
+P002,1,B,Reactive,26.849,intro,3,request
+P002,1,B,Reactive,32.457,silence_requested,3,
+P002,1,B,Reactive,32.458,narration_end,3,user
+P002,1,B,Reactive,32.459,visited,3,user_skip
+P002,1,B,Reactive,33.191,exit,3,
+P002,1,B,Reactive,33.307,enter,5,Impression Sunrise
+P002,1,B,Reactive,33.708,exit,5,

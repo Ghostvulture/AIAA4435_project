@@ -1,0 +1,5 @@
+﻿file,participant,round,condition,ratings,status
+legacy__2722e98599604430a6e5b7f3fafce37c.csv,P001,2,Fixed,1|1|1,排除：旧版本；P001明确为测试，P004仅一轮且来源待确认
+legacy__b05e4edf4a6b473ab3dffe1fb2ec0b7e.csv,P004,1,Fixed,6|2|2,排除：旧版本；P001明确为测试，P004仅一轮且来源待确认
+legacy__c6a86dfb3d54432f990fd61f9e0e3085.csv,P001,1,Reactive,1|1|1,排除：旧版本；P001明确为测试，P004仅一轮且来源待确认
+legacy__f254348479794038b0e7adcb703f2eab.csv,P001,3,Adaptive,1|1|1,排除：旧版本；P001明确为测试，P004仅一轮且来源待确认

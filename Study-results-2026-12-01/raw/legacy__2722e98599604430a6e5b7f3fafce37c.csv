@@ -1,0 +1,13 @@
+participant,round,set,policy,time_s,event,exhibit,value
+P001,2,A,Fixed,111.078,round_start,-1,
+P001,2,A,Fixed,113.542,enter,0,Mona Lisa
+P001,2,A,Fixed,115.542,intro,0,automatic
+P001,2,A,Fixed,137.649,narration_end,0,finished
+P001,2,A,Fixed,142.036,exit,0,
+P001,2,A,Fixed,150.075,enter,1,The Last Supper
+P001,2,A,Fixed,150.308,exit,1,
+P001,2,A,Fixed,165.890,enter,2,The Great Wave
+P001,2,A,Fixed,167.890,intro,2,automatic
+P001,2,A,Fixed,178.925,narration_end,2,round_end
+P001,2,A,Fixed,178.926,tour_end,2,
+P001,2,A,Fixed,182.495,ratings,2,1|1|1

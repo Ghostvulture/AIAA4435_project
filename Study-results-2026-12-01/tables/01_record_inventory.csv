@@ -1,0 +1,12 @@
+﻿analysis_id,source,original_id,status,rounds,sequence,note
+E01,Formal-P003,P003,main,3,Fixed → Reactive → Adaptive,正式记录；不同来源作为不同记录集，见原编号映射
+E02,Formal-P006,P006,main,3,Adaptive → Fixed → Reactive,正式记录；不同来源作为不同记录集，见原编号映射
+E03,Formal-P008,P003,main,3,Fixed → Reactive → Adaptive,正式记录；不同来源作为不同记录集，见原编号映射
+E04,Formal-v1,P002,main,3,Reactive → Adaptive → Fixed,正式记录；不同来源作为不同记录集，见原编号映射
+E05,localtest,P002,sensitivity,3,Reactive → Adaptive → Fixed,用户确认真实受试者，但日志为 rehearsal；仅敏感性分析
+E06,Formal-v1,P001,rehearsal,3,Reactive → Fixed → Adaptive,用户确认占位答案为彩排，整套排除
+E07,Formal-v1,P003,rehearsal,3,Fixed → Reactive → Adaptive,用户确认占位答案为彩排，整套排除
+E08,Formal-v1,P004,rehearsal,3,Fixed → Adaptive → Reactive,用户确认占位答案为彩排，整套排除
+E09,Formal-v1,P005,rehearsal,3,Adaptive → Reactive → Fixed,用户确认占位答案为彩排，整套排除
+E10,Formal-v1,P006,rehearsal,3,Adaptive → Fixed → Reactive,用户确认占位答案为彩排，整套排除
+E11,local,P001,rehearsal,3,Reactive → Fixed → Adaptive,用户确认占位答案为彩排，整套排除

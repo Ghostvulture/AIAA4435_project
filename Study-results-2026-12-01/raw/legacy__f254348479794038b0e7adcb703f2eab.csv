@@ -1,0 +1,19 @@
+participant,round,set,policy,time_s,event,exhibit,value
+P001,3,B,Adaptive,49.642,round_start,-1,
+P001,3,B,Adaptive,60.036,enter,3,The Scream
+P001,3,B,Adaptive,67.512,intro,3,request
+P001,3,B,Adaptive,89.852,silence_requested,3,
+P001,3,B,Adaptive,89.854,narration_end,3,user
+P001,3,B,Adaptive,89.855,visited,3,user_skip
+P001,3,B,Adaptive,93.539,exit,3,
+P001,3,B,Adaptive,94.022,enter,5,Impression Sunrise
+P001,3,B,Adaptive,105.216,intro,5,stationary_and_facing
+P001,3,B,Adaptive,133.241,narration_end,5,finished
+P001,3,B,Adaptive,133.242,visited,5,narration_finished
+P001,3,B,Adaptive,164.412,exit,5,
+P001,3,B,Adaptive,166.648,enter,4,Guernica
+P001,3,B,Adaptive,171.923,intro,4,stationary_and_facing
+P001,3,B,Adaptive,196.099,narration_end,4,finished
+P001,3,B,Adaptive,196.100,visited,4,narration_finished
+P001,3,B,Adaptive,220.328,tour_end,4,
+P001,3,B,Adaptive,290.303,ratings,4,1|1|1
